@@ -11,3 +11,7 @@
 - An initial browser startup error in injected selector code was corrected before validation. All eight selectors subsequently ran successfully.
 - Not tested: physical Pi/touchscreen, full accessibility audit, HA/Immich/voice or application Bun checks. Only standalone prototype changed.
 - Next: user can review colors in the top-right settings. Port approved design into React separately with the application verification gates. Color themes should not tint actual Immich photos.
+
+## Bright Morning orange refinement
+
+User requested a sunset-orange primary accent to distinguish Bright Morning from Evergreen. Updated only Bright Morning light/dark tokens and its palette swatch, plus the project brief. Day uses orange #ab4d16 on cream; night uses apricot #f2b36f on warm charcoal. Other palettes remain unchanged. Selected text contrast pairs passed (minimum day 5.01:1, night 6.84:1). Browser inspected both appearances and verified unchanged 1920×1080 stage bounds. No live app deployment.
