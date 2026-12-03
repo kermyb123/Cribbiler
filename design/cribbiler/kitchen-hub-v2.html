@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-palette="evergreen">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cribbiler · kitchen hub concept</title>
 <style>
 /* Prototype uses semantic token roles from design/tokens.css with proposed fork values.
@@ -14,6 +14,15 @@ dialog{border:1px solid var(--line);border-radius:28px;background:var(--surface)
 #frame{position:absolute;inset:0;z-index:20;background:#080c0a;color:#fff;display:none;cursor:pointer;touch-action:manipulation}#frame.visible{display:block}.frame-photo{position:absolute;inset:0;background-position:center;background-size:cover;opacity:1;transition:opacity .65s}.frame-overlay{position:absolute;inset:0;background:linear-gradient(transparent 55%,#0009)}.frame-info{position:absolute;left:70px;bottom:65px}.frame-info time{font-size:105px;font-weight:400;letter-spacing:-5px}.frame-info p{font-size:27px;margin:8px 0}.frame-hint{position:absolute;bottom:70px;right:70px;font-size:25px;background:#0005;border:1px solid #fff6;padding:20px 27px;border-radius:50px}.night-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}:root[data-theme="dark"] .night-dim{opacity:.28}.frame-tag{position:absolute;top:40px;left:50px;font-size:21px;opacity:.85}body[data-empty="true"] .populated{display:none!important}body[data-empty="true"] .empty-copy{display:block}.empty-copy{display:none;color:var(--ink-2);padding:30px;font-size:27px;line-height:1.5}.prototype{font-size:18px;letter-spacing:.4px;color:var(--ink-2);margin-top:5px}#note-empty{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .split>.card{display:flex;flex-direction:column;min-height:0}.split .rows{overflow-y:auto;min-height:0}.card-header,.panel-foot{flex-shrink:0}.message-grid{overflow-y:auto;grid-auto-rows:100%;align-content:start}
+
+/* Color palette and appearance are independent. Evergreen retains the original tokens above. */
+:root[data-palette="cool-blue"][data-theme="light"]{--bg:#edf2f8;--surface:#fcfdff;--surface-2:#eff3f8;--ink:#26394e;--ink-2:#52677d;--line:#d4dfea;--accent:#345e88;--on-accent:#ffffff;--blue:#3b648e;--amber:#805c2c;--rose:#8b5365;--green:#3f685d;--soft-blue:#e8f0fa;--soft-green:#eaf3ee;--soft-amber:#f5efdf}
+:root[data-palette="cool-blue"][data-theme="dark"]{--bg:#101a28;--surface:#1a293b;--surface-2:#23354b;--ink:#eef4fc;--ink-2:#b8cadf;--line:#3d526b;--accent:#accbed;--on-accent:#14263d;--blue:#b4d3f5;--amber:#efd09e;--rose:#ebbacd;--green:#b2d6c6;--soft-blue:#243b54;--soft-green:#263e37;--soft-amber:#3c3528}
+:root[data-palette="bright-morning"][data-theme="light"]{--bg:#f7f4e8;--surface:#fffef8;--surface-2:#f5f4e8;--ink:#28423d;--ink-2:#576c61;--line:#dce1ce;--accent:#21685e;--on-accent:#ffffff;--blue:#426d88;--amber:#805d20;--rose:#935849;--green:#466c37;--soft-blue:#eaf4f7;--soft-green:#edf5df;--soft-amber:#fbf0c9}
+:root[data-palette="bright-morning"][data-theme="dark"]{--bg:#122320;--surface:#1b302b;--surface-2:#263e34;--ink:#f3f4df;--ink-2:#c3d2b8;--line:#43584b;--accent:#b4d8a0;--on-accent:#1c301f;--blue:#b7dce5;--amber:#ecd68b;--rose:#ebc0a6;--green:#b8d89b;--soft-blue:#263e46;--soft-green:#2d4430;--soft-amber:#403c25}
+:root[data-palette="sunset"][data-theme="light"]{--bg:#f6eee8;--surface:#fffaf6;--surface-2:#f7efe9;--ink:#493631;--ink-2:#795f55;--line:#e6d7cd;--accent:#97513e;--on-accent:#ffffff;--blue:#556e91;--amber:#80562d;--rose:#8c5263;--green:#4d6c53;--soft-blue:#edf0f8;--soft-green:#edf2e7;--soft-amber:#fae9dc}
+:root[data-palette="sunset"][data-theme="dark"]{--bg:#241a1b;--surface:#322527;--surface-2:#403034;--ink:#fbede6;--ink-2:#dac1b6;--line:#61484a;--accent:#efb197;--on-accent:#39211b;--blue:#c1cfea;--amber:#f0c795;--rose:#efb6c8;--green:#bad2b0;--soft-blue:#303747;--soft-green:#303d31;--soft-amber:#49362a}
+.palette-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 26px}.palette-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;min-height:108px;text-align:left;font-size:22px;padding:16px}.swatches{display:flex;gap:6px;pointer-events:none}.swatches i{height:16px;width:32px;border-radius:6px;border:1px solid #80808050;display:block}.palette-option[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -67,7 +76,7 @@ dialog{border:1px solid var(--line);border-radius:28px;background:var(--surface)
 </main></div>
 <input type="file" id="photo-files" accept="image/*" multiple hidden>
 <dialog id="settings"><div class="dialog-title"><h2>Make the screen feel at home</h2><button data-close="settings" aria-label="Close display settings"><svg class="icon"><use href="#i-close"/></svg></button></div>
-<div class="setting"><div><strong>Appearance</strong><p>Auto uses this device's clock: light 7 AM–7 PM.</p></div><select id="theme"><option value="auto">Auto</option><option value="light">Day · light</option><option value="dark">Night · dark</option></select></div>
+<div><strong id="palette-heading">Color theme</strong><p class="small muted" style="margin:8px 0">Each palette has a matching day and night appearance.</p><div class="palette-options" role="group" aria-labelledby="palette-heading"><button class="palette-option" data-palette-choice="evergreen" aria-pressed="true"><span class="swatches" aria-hidden="true"><i style="background:#eeeee8"></i><i style="background:#315f4f"></i><i style="background:#add5bc"></i></span><span>Evergreen</span></button><button class="palette-option" data-palette-choice="cool-blue" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#edf2f8"></i><i style="background:#345e88"></i><i style="background:#accbed"></i></span><span>Cool Blue</span></button><button class="palette-option" data-palette-choice="bright-morning" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#f7f4e8"></i><i style="background:#21685e"></i><i style="background:#ecd68b"></i></span><span>Bright Morning</span></button><button class="palette-option" data-palette-choice="sunset" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#f6eee8"></i><i style="background:#97513e"></i><i style="background:#efb197"></i></span><span>Sunset</span></button></div></div><div class="setting"><div><strong><label for="theme">Appearance</label></strong><p>Auto uses this device's clock: light 7 AM–7 PM.</p></div><select id="theme"><option value="auto">Auto</option><option value="light">Day · light</option><option value="dark">Night · dark</option></select></div>
 <div class="setting"><div><strong>Return to photos after</strong><p>No slideshow while composing a message.</p></div><select id="idle"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="5">5 seconds · test</option><option value="0">Never · testing</option></select></div>
 <div class="setting"><div><strong>Change photo every</strong><p>Demo artwork until you choose sample photos.</p></div><select id="slide-seconds"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div>
 <div class="setting"><div><strong>Try your own images</strong><p>Browser-only preview. Images are not uploaded.</p></div><button id="settings-photos">Choose photos</button></div>
@@ -83,6 +92,14 @@ const art=(sky,a,b,c,sun)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponen
 let photos=[art('#c9d9d6','#8ca59a','#597c6a','#294f43',90),art('#c9cde0','#9b95a5','#74778d','#434e69',75),art('#c5dce6','#a4b8aa','#6d927a','#3f6854',100)];
 function resize(){stage.style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
 addEventListener('resize',resize);resize();
+const paletteIds=['evergreen','cool-blue','bright-morning','sunset'];
+const preferenceKey='cribbiler.display.v1';
+let palette='evergreen';
+function saveDisplayPreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({palette,appearance:theme}))}catch{}}
+function applyPalette(value){palette=paletteIds.includes(value)?value:'evergreen';document.documentElement.dataset.palette=palette;$$('[data-palette-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paletteChoice===palette)))}
+try{const saved=JSON.parse(localStorage.getItem(preferenceKey)||'null');if(saved&&typeof saved==='object'){if(paletteIds.includes(saved.palette))palette=saved.palette;if(['auto','light','dark'].includes(saved.appearance))theme=saved.appearance}}catch{}
+applyPalette(palette);$('#theme').value=theme;
+$$('[data-palette-choice]').forEach(b=>b.addEventListener('click',()=>{applyPalette(b.dataset.paletteChoice);saveDisplayPreferences()}));
 function applyTheme(){const hour=new Date().getHours();document.documentElement.dataset.theme=theme==='auto'?(hour>=7&&hour<19?'light':'dark'):theme}
 function updateTime(){const now=new Date();const time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('#clock').textContent=time;$('#frame-clock').textContent=time;$('#date').textContent=now.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});$('#frame-date').textContent=now.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});applyTheme()}
 updateTime();setInterval(updateTime,10000);
@@ -100,7 +117,7 @@ setInterval(()=>{const now=Date.now();if(now-lastSlide>slideSeconds*1000){photoI
 function openDialog(id){$(id).showModal();lastActivity=Date.now()}
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).close()));
 $$('dialog').forEach(d=>d.addEventListener('close',()=>lastActivity=Date.now()));
-$('#open-settings').addEventListener('click',()=>openDialog('#settings'));$('#theme').addEventListener('change',e=>{theme=e.target.value;applyTheme()});
+$('#open-settings').addEventListener('click',()=>openDialog('#settings'));$('#theme').addEventListener('change',e=>{theme=e.target.value;applyTheme();saveDisplayPreferences()});
 $('#idle').addEventListener('change',e=>{idleSeconds=Number(e.target.value);lastActivity=Date.now()});$('#slide-seconds').addEventListener('change',e=>slideSeconds=Number(e.target.value));
 $('#voice').addEventListener('click',()=>openDialog('#voice-dialog'));
 function pickPhotos(){$('#photo-files').click()}$('#choose-photos').addEventListener('click',pickPhotos);$('#settings-photos').addEventListener('click',pickPhotos);

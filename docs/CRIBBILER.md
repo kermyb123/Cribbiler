@@ -23,7 +23,7 @@ Idle behavior: full-screen photo slideshow, touch to return to the home page; ad
 Prototype supports light/dark/clock-based auto, demo list completion, browser-session typed and drawn notes, and optional local image selection (not uploaded). No live devices, calendars, microphone, Immich, or voice endpoints are connected.
 Auto appearance currently uses device-local time (7 AM–7 PM light), and dark slideshow uses a visual dimming overlay. HA sun/ambient light integration and monitor backlight control are future implementation work; neither is claimed to be implemented.
 Media (YouTube/Plex) and video/voice calling remain later possibilities. Preserve existing modules until the user chooses removals.
-No specific replacement layout has been approved for production.
+The user liked the clean prototype. Retain its current light/dark palette as Evergreen (default), and offer Cool Blue, Bright Morning and Sunset. Color theme is independent of Light/Dark/Auto appearance; all four palettes need matching light and dark variants. Keep layout and controls stable across palettes. The new selectors are implemented in the standalone prototype; production React integration remains pending.
 
 ## Next decisions
 
@@ -42,3 +42,7 @@ Do not reseed a real database or modify HA services as part of a visual change.
 ## Latest direction
 
 UI references have arrived, along with confirmed 27-inch size, day/night, touch-friendly navigation and idle slideshow requirements. Review the updated kitchen-hub prototype before wiring production React.
+
+## Color-theme prototype
+
+Theme choices and appearance are stored locally in this browser under `cribbiler.display.v1`, with a guarded fallback to Evergreen + Auto if storage is unavailable or invalid. Only display preferences are persisted; this does not synchronize settings between devices. Production preference scope (per wall/device versus per account) remains to be decided.
