@@ -48,3 +48,5 @@ UI references have arrived, along with confirmed 27-inch size, day/night, touch-
 Theme choices and appearance are stored locally in this browser under `cribbiler.display.v1`, with a guarded fallback to Evergreen + Auto if storage is unavailable or invalid. Only display preferences are persisted; this does not synchronize settings between devices. Production preference scope (per wall/device versus per account) remains to be decided.
 
 Bright Morning refinement: replace its green/teal primary accent with warm orange (day) and apricot (night), with cream and warm charcoal surfaces. Preserve Evergreen as the original green palette. Semantic event/status colors remain distinguishable; photographs are not tinted.
+
+Note readability: handwritten and typed note editors/cards use white paper and dark ink in all palettes and modes. Saved drawings must include an opaque white backing so strokes cannot disappear when the appearance changes. Keep other screen surfaces themed.
