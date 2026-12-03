@@ -4,7 +4,9 @@ A personal family wall dashboard, built on [The Burrow](https://github.com/theNe
 
 Start with the [project brief](docs/CRIBBILER.md) and [collaboration guide](docs/COLLABORATION.md). Work and home GPT sessions coordinate through branches, pull requests, and [handoff notes](docs/handoffs/).
 
-The [first home-screen design draft](design/cribbiler/home-draft.html) is a standalone HTML prototype. Download it and open it in a browser to compare three appearances and populated/empty states. Sample data and controls are illustrative; they are not connected to Home Assistant or the database. The application still uses the original interface.
+The [current kitchen-hub prototype](design/cribbiler/kitchen-hub-v2.html) demonstrates day/night modes, labeled touch navigation, an idle slideshow, and typed/handwritten messages. See [its validation and handoff](docs/handoffs/2026-12-03-kitchen-hub-v2.md). It uses browser-only demo state and is not connected to your home.
+
+The [first home-screen design draft](design/cribbiler/home-draft.html) is archived exploration. It is a standalone HTML prototype. Download it and open it in a browser to compare three appearances and populated/empty states. Sample data and controls are illustrative; they are not connected to Home Assistant or the database. The application still uses the original interface.
 
 ## Upstream documentation
 

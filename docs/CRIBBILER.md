@@ -4,7 +4,7 @@ Cribbiler is a personal family dashboard based on [The Burrow](https://github.co
 
 ## Confirmed decisions — December 3, 2026
 
-- Landscape wall touchscreen; 1920 × 1080 is the initial design canvas. Actual monitor model, physical size, and resolution are not yet confirmed.
+- 27-inch landscape touch monitor. 1920 × 1080 is the initial design canvas; actual monitor model and native resolution remain unconfirmed.
 - Existing Raspberry Pi 5 with 8GB RAM will drive the browser, touch, microphone, speakers, and voice satellite.
 - Plan to host the Cribbiler application on a home server. Exact host and installation method remain to be confirmed.
 - Home Assistant Cloud currently supplies speech-to-text.
@@ -15,10 +15,15 @@ Cribbiler is a personal family dashboard based on [The Burrow](https://github.co
 
 ## Design status
 
-The original visual design is not the desired direction. The user selected a combination of clean modern and warm minimalist styling. No specific replacement layout has been approved.
-The first standalone prototype is at `design/cribbiler/home-draft.html`. It offers modern light, dark, and warm palettes, and populated/empty example states. It does not operate devices, save chores, or invoke voice.
-Primary use: an Immich photo display in the kitchen, shared by multiple household members. Core functions: Home Assistant control, calendar, tasks, shopping lists, voice, household information, and a message board supporting both an on-screen keyboard and finger handwriting. The prototype prioritizes a large photo area with adjacent information cards; its message input and integration buttons are placeholders, not implemented features. YouTube/Plex playback and video/voice calling are possible later features requiring separate feasibility work, not current commitments.
-Retain other existing modules until the user chooses what to display or remove.
+Clean modern styling with warm minimalist colors; explicit day/light and night/dark modes. UI references supplied December 3 favor clear card headers, readable status and weather, and large controls. Borrow their clarity without their dense all-in-one layouts.
+The current standalone prototype is `design/cribbiler/kitchen-hub-v2.html`; the earlier `home-draft.html` is archived exploration, not the current proposal.
+Primary use is an Immich photo display in the kitchen, shared by multiple household members. Core features: HA controls, calendar, tasks, shopping lists, voice, household information, and typed/finger-written messages.
+Navigation uses five labeled tabs; horizontal touch swipes are an additional path. Keep controls at least 64 × 64 CSS pixels at the 1920 × 1080 canvas, with 20px or larger body text. Prefer separate pages over crowding the home view.
+Idle behavior: full-screen photo slideshow, touch to return to the home page; adjustable idle and slide intervals. Suspend idle takeover while composing or using dialogs.
+Prototype supports light/dark/clock-based auto, demo list completion, browser-session typed and drawn notes, and optional local image selection (not uploaded). No live devices, calendars, microphone, Immich, or voice endpoints are connected.
+Auto appearance currently uses device-local time (7 AM–7 PM light), and dark slideshow uses a visual dimming overlay. HA sun/ambient light integration and monitor backlight control are future implementation work; neither is claimed to be implemented.
+Media (YouTube/Plex) and video/voice calling remain later possibilities. Preserve existing modules until the user chooses removals.
+No specific replacement layout has been approved for production.
 
 ## Next decisions
 
@@ -36,4 +41,4 @@ Do not reseed a real database or modify HA services as part of a visual change.
 
 ## Latest direction
 
-The user is gathering UI reference designs. Hold further visual design and production interface changes until those references arrive. The standalone draft is exploratory, not an approved direction.
+UI references have arrived, along with confirmed 27-inch size, day/night, touch-friendly navigation and idle slideshow requirements. Review the updated kitchen-hub prototype before wiring production React.
