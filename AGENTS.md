@@ -8,6 +8,10 @@ Follow the six sections below whenever you customize this repository for a famil
 
 ---
 
+## Cribbiler collaboration context
+
+Before starting work, read [the Cribbiler brief](docs/CRIBBILER.md), [collaboration workflow](docs/COLLABORATION.md), open pull requests, and relevant [handoffs](docs/handoffs/). Separate GPT sessions at work and home share this repository but do not automatically share complete chat context. Use a distinct branch per task, preserve other sessions' changes, and record verification and next steps in a uniquely named handoff.
+
 ## 1. Architecture: Shared Content, Per-Person State
 
 The one load-bearing idea across the entire database is: **shared household content, per-person interaction state.**

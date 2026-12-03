@@ -1,0 +1,44 @@
+# Cribbiler project brief
+
+Cribbiler is a personal family dashboard based on [The Burrow](https://github.com/theNetworkChuck/the-burrow). Retain the useful functionality while replacing the original graphics, theme, terminology, and layout. Preserve upstream license and attribution.
+
+## Confirmed decisions — December 3, 2026
+
+- 27-inch landscape touch monitor. 1920 × 1080 is the initial design canvas; actual monitor model and native resolution remain unconfirmed.
+- Existing Raspberry Pi 5 with 8GB RAM will drive the browser, touch, microphone, speakers, and voice satellite.
+- Plan to host the Cribbiler application on a home server. Exact host and installation method remain to be confirmed.
+- Home Assistant Cloud currently supplies speech-to-text.
+- Pocket TTS already runs on the Home Assistant server.
+- An existing LLM is connected for general requests. Its exact integration/pipeline configuration has not been inspected.
+- Reuse the existing HA voice pipeline; local STT is an optional future investigation.
+- Work occurs in separate GPT sessions at work and home. GitHub is the shared source of project state; chats do not automatically synchronize their complete context.
+
+## Design status
+
+Clean modern styling with warm minimalist colors; explicit day/light and night/dark modes. UI references supplied December 3 favor clear card headers, readable status and weather, and large controls. Borrow their clarity without their dense all-in-one layouts.
+The current standalone prototype is `design/cribbiler/kitchen-hub-v2.html`; the earlier `home-draft.html` is archived exploration, not the current proposal.
+Primary use is an Immich photo display in the kitchen, shared by multiple household members. Core features: HA controls, calendar, tasks, shopping lists, voice, household information, and typed/finger-written messages.
+Navigation uses five labeled tabs; horizontal touch swipes are an additional path. Keep controls at least 64 × 64 CSS pixels at the 1920 × 1080 canvas, with 20px or larger body text. Prefer separate pages over crowding the home view.
+Idle behavior: full-screen photo slideshow, touch to return to the home page; adjustable idle and slide intervals. Suspend idle takeover while composing or using dialogs.
+Prototype supports light/dark/clock-based auto, demo list completion, browser-session typed and drawn notes, and optional local image selection (not uploaded). No live devices, calendars, microphone, Immich, or voice endpoints are connected.
+Auto appearance currently uses device-local time (7 AM–7 PM light), and dark slideshow uses a visual dimming overlay. HA sun/ambient light integration and monitor backlight control are future implementation work; neither is claimed to be implemented.
+Media (YouTube/Plex) and video/voice calling remain later possibilities. Preserve existing modules until the user chooses removals.
+No specific replacement layout has been approved for production.
+
+## Next decisions
+
+1. Review the home prototype: hierarchy, palette, cards, and navigation.
+2. Confirm screen dimensions and main-screen priorities.
+3. Confirm app host and installation method.
+4. Inspect the existing HA Assist pipeline and selected microphone/speaker hardware.
+5. Implement the approved interface in React, then validate touch and voice on the Pi.
+
+## Scope boundaries
+
+Do not commit credentials, tokens, real family rosters, calendars, photos, voice recordings, database files, or private network configuration.
+Keep runtime environment names such as BURROW_HASS_URL compatible until a deliberate migration is implemented.
+Do not reseed a real database or modify HA services as part of a visual change.
+
+## Latest direction
+
+UI references have arrived, along with confirmed 27-inch size, day/night, touch-friendly navigation and idle slideshow requirements. Review the updated kitchen-hub prototype before wiring production React.
