@@ -16,7 +16,7 @@ Cribbiler is a personal family dashboard based on [The Burrow](https://github.co
 ## Design status
 
 Clean modern styling with warm minimalist colors; explicit day/light and night/dark modes. UI references supplied December 3 favor clear card headers, readable status and weather, and large controls. Borrow their clarity without their dense all-in-one layouts.
-The current standalone prototype is `design/cribbiler/kitchen-hub-v2.html`; the earlier `home-draft.html` is archived exploration, not the current proposal.
+The current user-confirmed standalone prototype is `design/cribbiler/cribbiler-preview-3.html`. The user confirmed its note-contrast fix with "That worked." Earlier `home-draft.html` and `kitchen-hub-v2.html` are older iterations; start further fine-tuning from Preview 3. Read root `CONTINUE_HERE.md` for branch/PR status and the full work-to-home handoff.
 Primary use is an Immich photo display in the kitchen, shared by multiple household members. Core features: HA controls, calendar, tasks, shopping lists, voice, household information, and typed/finger-written messages.
 Navigation uses five labeled tabs; horizontal touch swipes are an additional path. Keep controls at least 64 × 64 CSS pixels at the 1920 × 1080 canvas, with 20px or larger body text. Prefer separate pages over crowding the home view.
 Idle behavior: full-screen photo slideshow, touch to return to the home page; adjustable idle and slide intervals. Suspend idle takeover while composing or using dialogs.

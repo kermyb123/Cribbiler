@@ -10,7 +10,7 @@ Follow the six sections below whenever you customize this repository for a famil
 
 ## Cribbiler collaboration context
 
-Before starting work, read [the Cribbiler brief](docs/CRIBBILER.md), [collaboration workflow](docs/COLLABORATION.md), open pull requests, and relevant [handoffs](docs/handoffs/). Separate GPT sessions at work and home share this repository but do not automatically share complete chat context. Use a distinct branch per task, preserve other sessions' changes, and record verification and next steps in a uniquely named handoff.
+Before starting work, read [CONTINUE_HERE.md](CONTINUE_HERE.md) for the canonical preview and current work-to-home handoff, then [the Cribbiler brief](docs/CRIBBILER.md), [collaboration workflow](docs/COLLABORATION.md), open pull requests, and relevant [handoffs](docs/handoffs/). Separate GPT sessions at work and home share this repository but do not automatically share complete chat context. Use a distinct branch per task, preserve other sessions' changes, and record verification and next steps in a uniquely named handoff.
 
 ## 1. Architecture: Shared Content, Per-Person State
 

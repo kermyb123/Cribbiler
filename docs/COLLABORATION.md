@@ -40,4 +40,6 @@ Do not put credentials, personal data, or private host addresses in handoff note
 
 ## Home-session starting prompt
 
-"Continue work on https://github.com/kermyb123/Cribbiler. Read AGENTS.md, docs/CRIBBILER.md, docs/COLLABORATION.md, open pull requests, and the latest relevant docs/handoffs/ notes first. The kickoff branch is codex/cribbiler-kickoff-20261203; inspect its PR if it has not merged. Preserve other sessions' work and use a separate branch for your task. Report the current project state before making changes."
+"Continue Cribbiler using https://github.com/kermyb123/Cribbiler/blob/codex/cribbiler-color-themes-20261203/CONTINUE_HERE.md. Read that handoff, AGENTS.md, the project brief, collaboration guide and current open PRs before making changes. Start from the user-confirmed Preview 3 and use a separate task branch. Preserve both sessions' work, keep previews visibly versioned, and save a handoff before stopping."
+
+Read the branch explicitly while PRs remain unmerged; main alone does not contain the custom work at the time of this handoff.
