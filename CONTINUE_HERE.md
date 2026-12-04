@@ -1,12 +1,24 @@
 # Continue Cribbiler here
 
-Updated December 4, 2026.
+Updated December 4, 2026, at the Pi work-to-home transfer.
+
+## Resume the Pi at home first
+
+Read [the Pi work-to-home handoff](docs/handoffs/2026-12-04-pi-home-transfer.md) before doing anything else. This is a continuation on the **same configured Pi**, not a new installation. User is taking it home and changing networks; discover its new DHCP address locally and reconnect using the existing account. Private addresses/credentials are deliberately omitted from this public repository.
+
+**Selected architecture: the Pi 5 hosts the app/backend/SQLite/cache AND the touchscreen browser/voice satellite.** HA/LLM/Immich stay on existing services. A separate Cribbiler server is not required. Earlier home-server assumptions are superseded.
+
+**Actual Pi checkpoint:** Trixie 64-bit Desktop; Debian 13.8; aarch64; kernel 6.18.65+rpt-rpi-2712. Seeed v1-specific ReSpeaker overlay installed and raw mic recording/playback confirmed good. Keep HDMI as the intended default output for the home/final audio-capable monitor; the HAT jack was temporary. Its headphone volume reset to zero after reboot despite ALSA restore succeeding; manual restore brought sound back. Exact cause and permanent jack-volume fix remain unresolved and deferred. Do not change to a HAT speaker default or disable desktop audio to mask it.
+
+**Next:** home network/SSH → verify HAT capture and actual HDMI playback → recovery checkpoint/NAS backup setup → continue application implementation. No Bun/Cribbiler/voice application installation on the Pi is yet verified. The user accepts **Preview 7 as the beta design baseline**, but it remains a standalone demo, not an integrated production deployment. Use short command blocks; large pastes were difficult.
+
+NAS primary backups + encrypted Google Drive off-site copies + milestone SD images and a spare-card restore test are planned, **not configured or tested**. Preserve the clean behind-screen mounting plan and test acoustics with the actual display later.
 
 ## Current review source: Preview 7
 
 Open [design/cribbiler/cribbiler-preview-7.html](design/cribbiler/cribbiler-preview-7.html). Download raw HTML and open in Chrome/Edge; no installation is required. F11 gives full-screen. Previous previews remain unchanged.
 
-Current branch: `codex/cribbiler-preview7-20261204`, based on `030c81d37b643f216c43360dbaf5be04c8a71160` from `codex/cribbiler-preview6-20261204` (PR #4). Earlier dependency chain: kickoff PR #1 → color-themes PR #2 → home-continuation PR #3 → Preview 6 PR #4. All were open/unmerged at the latest inspections. Inspect current refs/PRs before further work; do not assume main has custom changes. Main remains upstream until integration. Preserve other sessions' work; no force-push or data reseeding. Merge and deployment are separate.
+Current branch: `codex/cribbiler-preview7-20261204`, based on `030c81d37b643f216c43360dbaf5be04c8a71160` from `codex/cribbiler-preview6-20261204` (PR #4). PR #5 tracks this Preview 7 branch. Dependency chain: kickoff PR #1 → color-themes PR #2 → home-continuation PR #3 → Preview 6 PR #4 → Preview 7 PR #5. All were open/unmerged at the latest inspections. Inspect current refs/PRs before further work; do not assume main has custom changes. Main remains upstream until integration. Preserve other sessions' work; no force-push or data reseeding. Merge and deployment are separate.
 
 ## Preview 7 feedback and changes
 
@@ -27,7 +39,7 @@ Settings access: gear → Quick display settings → Parent settings → Connect
 - Cribbiler is based on NetworkChuck's The Burrow; retain MIT license/attribution and compatible runtime environment names.
 - Multi-person, photo-first kitchen hub; clean modern/warm minimal direction; five labeled Home / Calendar / Tasks & shopping / Messages / House tabs. Do not crowd the home view.
 - 27-inch landscape touchscreen, initial 1920×1080 canvas; actual monitor/native resolution still unconfirmed. Large readable text and touch targets. Original fixed white-paper note contrast remains required in every palette/mode.
-- Existing Raspberry Pi 5, 8GB is the browser/touch/voice client; user has a 128GB microSD. No Pi installation was requested or performed. Proposed host remains a home server, exact machine/install method unconfirmed.
+- Raspberry Pi 5, 8GB with 128GB microSD will host Cribbiler itself and drive the browser/touch/voice functions. Standard Trixie Desktop is now installed; ReSpeaker v1 raw audio works. See the Pi transfer handoff for exact commands, routing, reboot caveat and recovery plan.
 - Existing HA voice uses HA Cloud STT, connected LLM and Pocket TTS. Inspect and reuse it before integration; do not assume Piper or local Whisper is needed.
 - Auto appearance uses the device clock (7 AM–7 PM light). Slideshow night overlay is visual dimming, not monitor backlight control. Ambient-light/sun-based appearance remains future work.
 - YouTube/Plex and calling are future possibilities, not current commitments.
@@ -36,6 +48,6 @@ Settings access: gear → Quick display settings → Parent settings → Connect
 
 Preview 7 passed inline JS syntax, 166 unique IDs with valid label/description targets, and 14 isolated jsdom interaction checks. Covered keyboard text/structured entry and invalid dates, settings people/ordering/assignment, photo/initial rendering and stale reads, temporal boundaries/24-hour cutoff, calendar views/CRUD/duration, room/type expansion/quick-control limit, thermostat entry and frame task rotation. Canvas/dialog/timer/file-reading are shimmed. This is not rendered browser or physical-touch validation.
 
-The previous remote browser could not reach the localhost preview and its error-page read was policy-blocked. No repeated browser attempt or bypass was made for this revision. Visual layout, date/time native-picker interaction, touch typing/drawing/swipes, actual local file chooser, mobile keyboard layout and Pi hardware still need review. Production Bun checks were not run; only standalone HTML/docs changed. No live services, application installation or deployment.
+The previous remote browser could not reach the localhost preview and its error-page read was policy-blocked. No repeated browser attempt or bypass was made for this revision. Visual layout, date/time native-picker interaction, touch typing/drawing/swipes, actual local file chooser, mobile keyboard layout and integrated application/voice behavior on the Pi still need review. Raw HAT audio has since been verified separately. Production Bun checks were not run; only standalone HTML/docs changed. No Cribbiler or voice application installation/deployment or live home integrations have been performed; OS and raw HAT audio setup are recorded in the Pi transfer handoff.
 
-See [Preview 7 handoff](docs/handoffs/2026-12-04-preview-7.md). User should review on the intended touchscreen, especially keyboard height/scroll behavior, person picture selection and House expanded controls. Next delivered revision: Preview 8. Before production integration confirm host and real service interfaces, then follow AGENTS.md gates. Save/push a unique handoff before switching computers.
+See [Preview 7 handoff](docs/handoffs/2026-12-04-preview-7.md). User should review on the intended touchscreen, especially keyboard height/scroll behavior, person picture selection and House expanded controls. Next delivered revision: Preview 8. Before production integration verify the selected Pi host and inspect real service interfaces, then follow AGENTS.md gates. Save/push a unique handoff before switching computers.

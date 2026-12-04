@@ -1,12 +1,14 @@
 # Cribbiler
 
-**Continuing from another computer? Start with [CONTINUE_HERE.md](CONTINUE_HERE.md). Latest review: [Preview 7](design/cribbiler/cribbiler-preview-7.html) (touch keyboard, household identities, current/next agenda and expanded room/device controls), on `codex/cribbiler-preview7-20261204`. Last user-confirmed visual baseline: [Preview 3](design/cribbiler/cribbiler-preview-3.html). Custom work is on the color-themes branch until PRs #1 and #2 integrate.**
+**Continuing from another computer? Start with [CONTINUE_HERE.md](CONTINUE_HERE.md). Latest review: [Preview 7](design/cribbiler/cribbiler-preview-7.html) (touch keyboard, household identities, current/next agenda and expanded room/device controls), on `codex/cribbiler-preview7-20261204`. Preview 7 is the accepted beta design baseline; Preview 3 is the earlier note-contrast checkpoint. Custom changes remain on stacked branches/PRs #1–#5 and are not merged into main.**
+
+**Taking the configured Pi home? Read the [Pi setup and home-network handoff](docs/handoffs/2026-12-04-pi-home-transfer.md). The Pi itself is the selected app host; Preview 7 is the accepted beta design, and application integration is still pending.**
 
 A personal family wall dashboard, built on [The Burrow](https://github.com/theNetworkChuck/the-burrow).
 
 Start with the [project brief](docs/CRIBBILER.md) and [collaboration guide](docs/COLLABORATION.md). Work and home GPT sessions coordinate through branches, pull requests, and [handoff notes](docs/handoffs/).
 
-The [current kitchen-hub prototype](design/cribbiler/cribbiler-preview-7.html) demonstrates day/night modes, labeled touch navigation, an idle slideshow, and typed/handwritten messages. See [its validation and handoff](docs/handoffs/2026-12-03-kitchen-hub-v2.md). It uses browser-only demo state and is not connected to your home.
+The [current kitchen-hub prototype](design/cribbiler/cribbiler-preview-7.html) demonstrates day/night modes, labeled touch navigation, an idle slideshow, and typed/handwritten messages. See [its validation and handoff](docs/handoffs/2026-12-04-preview-7.md). It uses browser-only demo state and is not connected to your home.
 
 The [first home-screen design draft](design/cribbiler/home-draft.html) is archived exploration. It is a standalone HTML prototype. Download it and open it in a browser to compare three appearances and populated/empty states. Sample data and controls are illustrative; they are not connected to Home Assistant or the database. The application still uses the original interface.
 
