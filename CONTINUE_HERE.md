@@ -2,6 +2,14 @@
 
 Updated December 4, 2026, at the Pi work-to-home transfer.
 
+## Home backup preparation — December 4
+
+A manual Windows helper is now available at [tools/Backup-CribbilerPi.ps1](tools/Backup-CribbilerPi.ps1) on `codex/pi-backup-checkpoint-20261204`, based on Preview 7. See [backup instructions](docs/PI-CONFIG-BACKUPS.md) and [the preparation handoff](docs/handoffs/2026-12-04-pi-config-backup-helper.md).
+
+At home, Git is on the Pi PATH; Bun and Chromium were not found. Home HDMI playback has been confirmed by the user, comfortable at 95% for that monitor. The Windows PC is the temporary backup destination; user created a dedicated Cribbiler-Backups folder. The helper defaults to `D:\\Cribbiler-Backups` and accepts another path/UNC share. No private addresses/credentials are embedded in the helper or public notes.
+
+**Backup status: helper prepared and tested with offline fixtures; no real Pi backup has been run/verified yet.** It prompts for SSH credentials in the user's own Windows terminal because direct SSH from this assistant session is blocked. It collects selected boot/audio files, uses matching SHA-256 hashes and archive-member checks, and marks only successful transfers verified. This is not a full-card image, application/database backup, scheduled job or restore test. NAS/Google Drive and full imaging remain pending. App/prototype/Pi configuration remains unchanged.
+
 ## Resume the Pi at home first
 
 Read [the Pi work-to-home handoff](docs/handoffs/2026-12-04-pi-home-transfer.md) before doing anything else. This is a continuation on the **same configured Pi**, not a new installation. User is taking it home and changing networks; discover its new DHCP address locally and reconnect using the existing account. Private addresses/credentials are deliberately omitted from this public repository.
