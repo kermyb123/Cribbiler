@@ -50,3 +50,17 @@ Theme choices and appearance are stored locally in this browser under `cribbiler
 Bright Morning refinement: replace its green/teal primary accent with warm orange (day) and apricot (night), with cream and warm charcoal surfaces. Preserve Evergreen as the original green palette. Semantic event/status colors remain distinguishable; photographs are not tinted.
 
 Note readability: handwritten and typed note editors/cards use white paper and dark ink in all palettes and modes. Saved drawings must include an opaque white backing so strokes cannot disappear when the appearance changes. Keep other screen surfaces themed.
+
+
+## Parent Settings direction — Preview 4
+
+The user agreed to one parent Settings area with Connections, Household and Display, plus quick display controls on the kitchen screen. The gear opens quick controls and a Parent settings entry. The installed app should also expose a direct parent settings page from phones/computers and enforce existing parent authentication on both pages and APIs. Prototype access is openly labeled and is not a security implementation.
+
+Latest review source: `design/cribbiler/cribbiler-preview-4.html`, derived from unchanged Preview 3 on `codex/cribbiler-home-continuation-20261203`. Preview 3 remains the last user-confirmed visual baseline. Parent Settings has responsive phone/desktop CSS, sample service setup and simulated test outcomes, sample household visibility choices, and synchronized display controls. Real album discovery, credentials, Google authorization, HA entity discovery, voice pairing and authentication remain production work. Do not assume the underlying integrations are wired to the new screen.
+
+Only palette/appearance persist. Connection samples, household choices and timing controls reset on reload; household choices do not alter wall content. No service calls, microphone access or secrets are used. Preview 4 passed static checks but local browser navigation was blocked by browser policy, so visual/interactive validation remains pending.
+
+
+## Photo frame refinement — Preview 5
+
+Latest review source is `design/cribbiler/cribbiler-preview-5.html`, derived from Preview 4. Requested clock/date reduction is 30% (105 → 73.5px clock; 27 → 18.9px date). Photo-frame daily high/low is below the date, currently explicitly labeled sample weather (36°F / 24°F), pending live HA weather. The touch hint is 50% smaller in text/padding and 40% more transparent (opacity 0.6); full-frame touch/click behavior remains. Prior previews, notes, palettes and Parent Settings are retained. Static checks pass; browser appearance and physical touch remain unverified.
