@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-palette="evergreen">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cribbiler · Preview 7 — everyday living</title>
+<style>
+/* Prototype uses semantic token roles from design/tokens.css with proposed fork values.
+   No production styles or live integrations are changed. */
+:root{--bg:#eeeee8;--surface:#fffefb;--surface-2:#f3f3ed;--ink:#263b36;--ink-2:#596b64;--line:#d9dfd6;--accent:#315f4f;--on-accent:#fff;--blue:#456c95;--amber:#86602e;--rose:#915851;--green:#426947;--soft-blue:#edf3f9;--soft-green:#ecf3ea;--soft-amber:#fbf1df;--shadow:0 12px 35px #34473c08;--radius:24px;--body:Arial,Helvetica,sans-serif}
+:root[data-theme="dark"]{--bg:#111b1c;--surface:#1b2829;--surface-2:#243334;--ink:#edf1e9;--ink-2:#bdcac3;--line:#3b4c4c;--accent:#add5bc;--on-accent:#16261c;--blue:#b6d2f2;--amber:#f0cc91;--rose:#efb5a9;--green:#b1d2ac;--soft-blue:#243442;--soft-green:#283b2e;--soft-amber:#3e3525;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:26px var(--body);overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;min-height:72px;min-width:72px;border:1px solid var(--line);border-radius:17px;padding:14px 22px;background:var(--surface);color:var(--ink);touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--accent);outline-offset:4px}button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}button.quiet{background:var(--surface-2)}button[aria-pressed="true"]{border:3px solid var(--accent)}button:disabled{opacity:.6;cursor:default}svg{display:block}.icon{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;pointer-events:none}.with-icon{display:flex;align-items:center;justify-content:center;gap:13px}
+#viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}#stage{width:1920px;height:1080px;flex-shrink:0;transform-origin:center;position:relative;overflow:hidden;background:var(--bg);padding:32px 44px;display:grid;grid-template-rows:104px 1fr 104px;gap:24px}header{display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:14px;margin-right:auto}.brand-mark{height:58px;width:58px;background:var(--accent);color:var(--on-accent);border-radius:18px;display:grid;place-items:center;font-size:38px;font-weight:700}.brand h1{font-size:32px;letter-spacing:-1px;margin:0}.brand p{font-size:20px;color:var(--ink-2);margin:7px 0 0}.clock{min-width:175px;text-align:right}.clock strong{font-size:36px;font-weight:500;letter-spacing:-1px}.clock p{font-size:20px;color:var(--ink-2);margin:6px 0 0}.divider{height:52px;width:1px;background:var(--line);margin:0 8px}header button{font-size:23px}header .theme-toggle{padding:12px 18px}.page{min-height:0;display:none}.page.active{display:block}.page-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px}.page-title h2{font-size:38px;margin:0;letter-spacing:-1px}.page-title p{margin:8px 0 0;color:var(--ink-2);font-size:23px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.card-header{padding:20px 26px;display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--surface-2);border-bottom:1px solid var(--line)}.card-header h2,.card-header h3{margin:0;font-size:27px;letter-spacing:-.4px}.label{font-size:19px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--ink-2)}.muted{color:var(--ink-2)}.small{font-size:22px}.badge{display:inline-block;padding:7px 12px;border-radius:9px;font-size:19px;font-weight:700;background:var(--surface-2);color:var(--ink-2)}.home-grid{height:100%;display:grid;grid-template-columns:1.35fr 1fr;gap:26px}.photo-card{position:relative;background:#344d45}.photo-fill{position:absolute;inset:0;background-position:center;background-size:cover}.photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0003,transparent 30%,transparent 50%,#071a14b3)}.photo-top{position:absolute;top:27px;left:28px;color:white;display:flex;align-items:center;gap:10px;font-size:20px}.photo-bottom{position:absolute;bottom:34px;left:36px;right:36px;color:white;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.photo-bottom h2{font-size:42px;margin:0 0 12px;letter-spacing:-1px}.photo-bottom p{font-size:22px;margin:0;opacity:.9}.photo-bottom button{border:1px solid #ffffff66;background:#122e2588;color:#fff}.home-side{display:grid;grid-template-rows:1fr 196px;gap:22px;min-height:0}.overview-content{padding:8px 26px}.agenda{display:grid;grid-template-columns:114px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.agenda:last-child{border:0}.agenda-time{color:var(--ink-2);font-size:23px;padding-top:3px}.agenda-info{border-left:5px solid var(--blue);padding-left:18px}.agenda-info.green{border-color:var(--green)}.agenda-info.amber{border-color:var(--amber)}.agenda h3{font-size:27px;margin:0 0 8px;font-weight:600}.agenda p{font-size:22px;margin:0;color:var(--ink-2)}.quick-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}.quick{padding:23px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}.quick .icon{height:33px;width:33px}.quick strong{font-size:27px;display:block}.quick span{font-size:22px;color:var(--ink-2);display:block;margin-top:7px}.quick.note{background:var(--soft-amber);border-color:var(--line)}.count-pill{font-size:21px;padding:7px 11px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+nav{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:23px;padding:10px;gap:12px}nav button{flex:1;min-height:80px;background:transparent;border-color:transparent;display:flex;align-items:center;justify-content:center;gap:13px;font-size:25px;color:var(--ink-2)}nav button[aria-current="page"]{background:var(--accent);color:var(--on-accent)}nav .nav-label{pointer-events:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:calc(100% - 92px)}.rows{padding:8px 25px}.item{display:flex;gap:17px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}.item:last-child{border-bottom:0}.item strong{display:block;font-size:27px}.item p{font-size:22px;color:var(--ink-2);margin:7px 0 0}.item .check{padding:0;border-radius:50%;width:72px;flex-shrink:0;font-size:30px;background:var(--surface-2)}.item .check[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}.item.done strong{text-decoration:line-through;color:var(--ink-2)}.panel-foot{padding:20px 25px;border-top:1px solid var(--line);font-size:22px;color:var(--ink-2)}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;height:calc(100% - 92px)}.day-card .card-header{display:block}.day-card h3{font-size:26px}.day-card .date-number{font-size:44px;display:block;margin-top:8px}.day-card.today{border:2px solid var(--accent)}.calendar-entry{margin:18px;padding:20px 16px;background:var(--soft-blue);border-radius:14px;border-left:5px solid var(--blue)}.calendar-entry h4{font-size:25px;margin:12px 0;line-height:1.2}.calendar-entry p{font-size:22px;margin:0;color:var(--ink-2)}.empty-day{padding:25px;color:var(--ink-2);font-size:23px;line-height:1.5}.message-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;height:calc(100% - 92px)}.message-card{padding:28px;display:flex;flex-direction:column;gap:22px}.message-card .message-body{font-size:32px;line-height:1.45;flex:1;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}.message-card img{max-height:350px;width:100%;object-fit:contain;flex:1}.message-card .meta{font-size:21px;color:var(--ink-2)}.house-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;height:calc(100% - 92px)}.room-grid{padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.room{min-height:150px;text-align:left;background:var(--surface-2)}.room strong{display:block;margin-top:16px;font-size:27px}.room span{font-size:22px;color:var(--ink-2);display:block;margin-top:8px}.room[aria-pressed="true"]{background:var(--soft-amber);border:2px solid var(--amber)}.weather-main{padding:26px;display:flex;align-items:center;gap:30px}.weather-main strong{font-size:78px;font-weight:400}.weather-main p{font-size:24px;margin:10px 0}.weather-days{display:flex;justify-content:space-around;padding:26px 10px;border-top:1px solid var(--line)}.weather-days div{text-align:center;font-size:22px;line-height:1.8}.notice{padding:22px 26px;color:var(--ink-2);font-size:22px;line-height:1.5}.view-actions{display:flex;gap:15px}
+dialog{border:1px solid var(--line);border-radius:28px;background:var(--surface);color:var(--ink);padding:30px;width:1000px;max-width:92vw;max-height:96vh;overflow:auto;font-size:25px}dialog::backdrop{background:#061615a6}.dialog-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}dialog h2{font-size:33px;margin:0}.dialog-actions{display:flex;justify-content:flex-end;gap:16px;margin-top:20px}textarea,input,select{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:72px}textarea{width:100%;height:155px;resize:none;font-size:30px}#keyboard{margin-top:18px;display:flex;flex-direction:column;gap:9px}.key-row{display:flex;gap:9px;justify-content:center}.key-row button{font-size:25px;min-width:0;flex:1;padding:10px;min-height:68px}.key-row button.space{flex:5}.setting{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.setting p{font-size:21px;color:var(--ink-2);margin:8px 0}.setting select{min-width:220px}#drawing{width:100%;height:350px;background:#ffffff;border:2px solid var(--line);border-radius:16px;touch-action:none;display:block}#toast{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);max-width:1100px;background:var(--ink);color:var(--surface);padding:22px 30px;border-radius:18px;font-size:25px;z-index:10;box-shadow:var(--shadow)}#toast:empty{display:none}
+#frame{position:absolute;inset:0;z-index:20;background:#080c0a;color:#fff;display:none;cursor:pointer;touch-action:manipulation}#frame.visible{display:block}.frame-photo{position:absolute;inset:0;background-position:center;background-size:cover;opacity:1;transition:opacity .65s}.frame-overlay{position:absolute;inset:0;background:linear-gradient(transparent 55%,#0009)}.frame-info{position:absolute;left:70px;bottom:65px}.frame-info time{font-size:73.5px;font-weight:400;letter-spacing:-3.5px}.frame-info p{font-size:18.9px;margin:8px 0}.frame-hint{position:absolute;bottom:70px;right:70px;font-size:12.5px;background:#0005;border:1px solid #fff6;padding:10px 13.5px;border-radius:25px;opacity:.6}.night-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}:root[data-theme="dark"] .night-dim{opacity:.28}.frame-tag{position:absolute;top:40px;left:50px;font-size:21px;opacity:.85}body[data-empty="true"] .populated{display:none!important}body[data-empty="true"] .empty-copy{display:block}.empty-copy{display:none;color:var(--ink-2);padding:30px;font-size:27px;line-height:1.5}.prototype{font-size:18px;letter-spacing:.4px;color:var(--ink-2);margin-top:5px}#note-empty{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.split>.card{display:flex;flex-direction:column;min-height:0}.split .rows{overflow-y:auto;min-height:0}.card-header,.panel-foot{flex-shrink:0}.message-grid{overflow-y:auto;grid-auto-rows:100%;align-content:start}
+
+/* Color palette and appearance are independent. Evergreen retains the original tokens above. */
+:root[data-palette="cool-blue"][data-theme="light"]{--bg:#edf2f8;--surface:#fcfdff;--surface-2:#eff3f8;--ink:#26394e;--ink-2:#52677d;--line:#d4dfea;--accent:#345e88;--on-accent:#ffffff;--blue:#3b648e;--amber:#805c2c;--rose:#8b5365;--green:#3f685d;--soft-blue:#e8f0fa;--soft-green:#eaf3ee;--soft-amber:#f5efdf}
+:root[data-palette="cool-blue"][data-theme="dark"]{--bg:#101a28;--surface:#1a293b;--surface-2:#23354b;--ink:#eef4fc;--ink-2:#b8cadf;--line:#3d526b;--accent:#accbed;--on-accent:#14263d;--blue:#b4d3f5;--amber:#efd09e;--rose:#ebbacd;--green:#b2d6c6;--soft-blue:#243b54;--soft-green:#263e37;--soft-amber:#3c3528}
+:root[data-palette="bright-morning"][data-theme="light"]{--bg:#faf3e7;--surface:#fffdf7;--surface-2:#faf0df;--ink:#49372b;--ink-2:#755f4b;--line:#e8d9c3;--accent:#ab4d16;--on-accent:#ffffff;--blue:#426d88;--amber:#855a20;--rose:#935849;--green:#466c37;--soft-blue:#edf3f6;--soft-green:#eef3e4;--soft-amber:#fce8c9}
+:root[data-palette="bright-morning"][data-theme="dark"]{--bg:#261c15;--surface:#33271e;--surface-2:#443326;--ink:#fff1dd;--ink-2:#dfc5a4;--line:#64503b;--accent:#f2b36f;--on-accent:#352011;--blue:#b7dce5;--amber:#f0cf8d;--rose:#ebc0a6;--green:#b8d89b;--soft-blue:#2b3b43;--soft-green:#34402b;--soft-amber:#49371f}
+:root[data-palette="sunset"][data-theme="light"]{--bg:#f6eee8;--surface:#fffaf6;--surface-2:#f7efe9;--ink:#493631;--ink-2:#795f55;--line:#e6d7cd;--accent:#97513e;--on-accent:#ffffff;--blue:#556e91;--amber:#80562d;--rose:#8c5263;--green:#4d6c53;--soft-blue:#edf0f8;--soft-green:#edf2e7;--soft-amber:#fae9dc}
+:root[data-palette="sunset"][data-theme="dark"]{--bg:#241a1b;--surface:#322527;--surface-2:#403034;--ink:#fbede6;--ink-2:#dac1b6;--line:#61484a;--accent:#efb197;--on-accent:#39211b;--blue:#c1cfea;--amber:#f0c795;--rose:#efb6c8;--green:#bad2b0;--soft-blue:#303747;--soft-green:#303d31;--soft-amber:#49362a}
+.palette-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 26px}.palette-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;min-height:108px;text-align:left;font-size:22px;padding:16px}.swatches{display:flex;gap:6px;pointer-events:none}.swatches i{height:16px;width:32px;border-radius:6px;border:1px solid #80808050;display:block}.palette-option[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* Notes keep a fixed paper/ink pair so saved handwriting remains legible in every theme. */
+:root{--note-paper:#ffffff;--note-ink:#17212b;--note-muted:#475569;--note-line:#cbd5e1;--note-field:#f1f5f9}
+#drawing{background:var(--note-paper);border-color:var(--note-line)}
+#note-text{background:var(--note-paper);color:var(--note-ink);caret-color:var(--note-ink);border-color:var(--note-line)}
+#note-text::placeholder{color:var(--note-muted);opacity:1}
+.message-card{background:var(--note-paper);color:var(--note-ink);--ink:var(--note-ink);--ink-2:var(--note-muted);--surface:var(--note-paper);--surface-2:var(--note-field);--line:var(--note-line)}
+.message-card img{background:var(--note-paper);border-radius:12px}
+/* Parent settings adapts to a phone, laptop or the kitchen touchscreen. */
+[hidden]{display:none!important}
+body.parent-mode{overflow:auto;min-height:100dvh}
+body.parent-mode #viewport{display:none}
+#parent-settings{max-width:1280px;margin:auto;padding:32px 40px 60px;font-size:22px;line-height:1.5}
+.parent-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.parent-header h1{font-size:34px;margin:0;letter-spacing:-1px}
+.parent-header p{margin:4px 0 0;color:var(--ink-2);font-size:20px}
+.parent-intro{margin:0 0 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);padding:18px 22px;font-size:20px;color:var(--ink-2)}
+.parent-intro strong{color:var(--ink)}
+.parent-tabs{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+.parent-tabs button{flex:1;font-size:23px}
+.parent-tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.parent-panel h2{font-size:30px;margin:0 0 6px}
+.parent-panel>p{color:var(--ink-2);margin:0 0 24px}
+.connection-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.connection-card{padding:26px;display:flex;flex-direction:column;gap:18px}
+.connection-card h3{font-size:27px;margin:0}
+.connection-card p{font-size:21px;color:var(--ink-2);margin:0;flex:1}
+.connection-top{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.connection-status{font-size:20px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.connection-card button{text-align:left}
+.parent-box{padding:26px;margin-bottom:22px}
+.parent-box h3{font-size:26px;margin:0 0 14px}
+.parent-box p{color:var(--ink-2);font-size:21px;margin:8px 0 20px}
+.parent-field{display:flex;flex-direction:column;gap:10px;margin:20px 0;font-size:22px}
+.parent-field input,.parent-field select{width:100%;min-width:0;font-size:22px}
+.parent-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.parent-result{border-left:5px solid var(--accent);background:var(--surface-2);border-radius:10px;padding:18px 22px;margin-top:22px;font-size:21px}
+.parent-result:empty{display:none}
+.parent-meta{font-size:20px;color:var(--ink-2)}
+.household-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.household-row strong{font-size:23px}
+.household-row p{margin:3px 0 0;font-size:20px}
+.household-row button{min-width:110px}
+#parent-settings .palette-options{margin-bottom:0}
+#parent-settings .setting{align-items:center}
+#parent-settings .setting:last-child{border:0}
+.parent-version{font-size:20px;color:var(--ink-2);margin:28px 0 0}
+@media(max-width:700px){
+ #parent-settings{padding:20px 18px 36px}
+ .parent-header{align-items:flex-start;gap:12px}
+ .parent-header h1{font-size:29px}
+ .parent-header button{font-size:20px;padding:12px;min-width:88px}
+ .parent-tabs{gap:6px}
+ .parent-tabs button{font-size:20px;padding:10px 6px;min-width:0;min-height:64px}
+ .connection-grid{grid-template-columns:1fr}
+ .connection-card,.parent-box{padding:22px}
+ #parent-settings .setting{align-items:stretch;flex-direction:column;gap:10px}
+ #parent-settings .setting select{width:100%}
+ #parent-settings .palette-options{grid-template-columns:1fr 1fr}
+ .parent-actions button{flex:1}
+ .household-row{gap:12px}
+}
+
+/* Preview 7: a brighter morning and richer everyday tools. */
+:root[data-palette="bright-morning"][data-theme="light"]{--bg:#fff9ed;--surface:#ffffff;--surface-2:#fff4d9;--ink:#453328;--ink-2:#72533d;--line:#e9cfaa;--accent:#b84d0b;--on-accent:#fff;--soft-amber:#fff0cb}
+:root[data-palette="bright-morning"][data-theme="dark"]{--bg:#30251c;--surface:#403126;--surface-2:#503e2d;--ink:#fff8eb;--ink-2:#f1d7b1;--line:#82664a;--accent:#ffc078;--on-accent:#352011;--soft-amber:#554022}
+.frame-info{width:max-content;max-width:650px}
+.frame-info time{display:block;font-size:36px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-bottom:8px}
+.frame-info p{font-size:23px;line-height:1.35}
+.frame-weather{display:flex;align-items:center;gap:12px}
+.weather-icon{display:inline-block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none;flex-shrink:0}
+.frame-sample{font-size:18px;opacity:.8}
+.agenda-button{display:grid;width:100%;text-align:left;background:transparent;border:0;border-radius:0;min-height:124px;padding:20px 0}
+.agenda-button:hover,.agenda-button:focus-visible{background:var(--surface-2)}
+.overview-content{max-height:100%;overflow:auto}
+.home-side>article:first-child{display:flex;flex-direction:column;min-height:0}
+.calendar-layout{height:100%;display:flex;flex-direction:column;gap:15px}
+.calendar-layout .page-title{margin:0;flex-shrink:0}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.calendar-actions,.segmented{display:flex;gap:10px;align-items:center}
+.segmented button{min-width:100px}
+.segmented button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+#calendar-body{flex:1;min-height:0;overflow:auto}
+.calendar-day{padding:24px;height:100%;overflow:auto}
+.calendar-event{display:flex;align-items:center;gap:22px;width:100%;text-align:left;margin-bottom:14px;background:var(--soft-blue);border:1px solid var(--line);padding:20px}
+.calendar-event time{min-width:125px;font-size:23px;color:var(--ink-2)}
+.calendar-event strong{font-size:27px;display:block}
+.calendar-event small{display:block;font-size:21px;color:var(--ink-2);margin-top:7px}
+.calendar-week{height:100%;min-height:450px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.calendar-week article{padding:14px;overflow:auto}
+.calendar-date{width:100%;padding:10px;min-height:80px;text-align:left;font-size:21px}
+.calendar-date strong{display:block;font-size:32px}
+.week-event{display:block;width:100%;font-size:21px;line-height:1.25;text-align:left;margin-top:12px;padding:14px 10px;background:var(--soft-blue);overflow-wrap:anywhere}
+.week-event small{font-size:20px;display:block;margin-bottom:6px;color:var(--ink-2)}
+.calendar-month{height:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:32px repeat(6,minmax(64px,1fr));gap:6px}
+.month-weekday{font-size:20px;color:var(--ink-2);text-align:center}
+.month-day{min-width:0;min-height:64px;padding:8px 12px;font-size:21px;display:flex;align-items:flex-start;gap:10px;text-align:left;overflow:hidden}
+.month-day .month-summary{font-size:20px;line-height:1.2;max-height:66px;overflow:hidden;overflow-wrap:anywhere}
+.month-day.other-month{color:var(--ink-2);background:var(--surface-2)}
+.month-day.today,.calendar-week .today .calendar-date{border:2px solid var(--accent)}
+.edit-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edit-form label{display:flex;flex-direction:column;gap:9px;font-size:22px}
+.edit-form input,.edit-form select{width:100%;min-width:0}
+.edit-form .wide{grid-column:1/-1}
+.editor-help{font-size:21px;color:var(--ink-2);line-height:1.4}
+.editor-delete{margin-right:auto;color:var(--rose)}
+.list-head{display:flex;gap:12px;align-items:center;margin:0 0 15px}
+.list-head select{flex:1;min-width:0;font-size:23px}
+.list-column{min-height:0;display:flex;flex-direction:column}
+.list-column .rows{flex:1;min-height:0;overflow:auto}
+.list-title-button{padding:0;background:none;border:0;text-align:left;flex:1;min-width:0;font-size:26px}
+.list-title-button span{display:block;font-size:22px;margin-top:6px;color:var(--ink-2)}
+.task-avatar{font-size:31px;min-width:54px;text-align:center}
+.check{width:72px;flex-shrink:0}
+.list-column .item{gap:12px}
+.list-column .item.done .list-title-button{text-decoration:line-through;color:var(--ink-2)}
+.list-column .panel-foot{font-size:20px;padding:14px 24px}
+.icon-choices{display:flex;gap:10px;flex-wrap:wrap}
+.icon-choices button{font-size:30px;min-width:72px;padding:10px}
+.ink-toolbar{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.ink-toolbar button{width:64px;height:64px;min-width:64px;min-height:64px;padding:10px;display:grid;place-items:center}
+.ink-chip{width:30px;height:30px;border-radius:50%;background:var(--pen);border:2px solid #64748b;pointer-events:none}
+.ink-toolbar button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.house-grid{grid-template-columns:4fr 1fr;gap:22px}
+.house-main{display:flex;flex-direction:column;min-height:0}
+.house-strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:22px;padding:22px;flex:1;min-height:0;touch-action:pan-x;overscroll-behavior-x:contain}
+.room-card{scroll-snap-align:start;flex:0 0 calc((100% - 44px)/3);min-width:300px;border:1px solid var(--line);background:var(--surface-2);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:22px}
+.room-card h3{font-size:30px;margin:0}.room-card>p{font-size:22px;color:var(--ink-2);margin:0}
+.device-control{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.device-control button{min-height:100px;font-size:24px;text-align:left}
+.device-control button[aria-pressed="true"]{background:var(--soft-amber);border-color:var(--amber)}
+.device-control span{display:block;font-size:21px;color:var(--ink-2);margin-top:5px}
+.room-scroll-buttons{display:flex;gap:10px}
+.compact-weather{padding:24px;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.compact-weather h3{font-size:26px;margin:0}.compact-weather strong{font-size:52px;font-weight:500}.compact-weather p{font-size:22px;color:var(--ink-2);margin:0}.compact-weather .weather-icon{height:52px;width:52px}
+.compact-weather .weather-demo{font-size:20px;margin-top:auto}
+#frame-tasks{position:absolute;inset:110px 380px 180px;border:1px solid var(--line);border-radius:28px;padding:38px;background:var(--surface);color:var(--ink);box-shadow:0 20px 100px #0007;overflow:hidden}
+#frame-tasks h2{font-size:36px;margin:0 0 12px}
+#frame-tasks p{font-size:22px;color:var(--ink-2);margin:0 0 18px}
+.frame-task-row{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;font-size:27px}
+.frame-task-row span:first-child{font-size:32px}.frame-task-row small{font-size:21px;color:var(--ink-2);margin-left:auto}
+#frame.showing-tasks .frame-info{display:none}
+.frame-task-empty{font-size:30px;padding:35px 0}
+.prototype-note{font-size:20px;color:var(--ink-2)}
+
+/* Shared touchscreen keyboard and household identities. */
+.touch-keyboard{position:sticky;bottom:0;z-index:50;clear:both;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px;margin-top:18px;box-shadow:0 -8px 30px #0002;max-width:1100px;width:100%;font-size:22px}
+#parent-settings>.touch-keyboard{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100vw - 24px));max-height:70dvh;overflow:auto}
+dialog .touch-keyboard{max-height:70dvh;overflow:auto}
+.touch-keyboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.touch-keyboard-head strong{font-size:22px}
+.touch-keyboard-preview{font-size:25px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:90px;overflow:auto;margin-bottom:10px;min-height:60px}
+.touch-keyboard-preview.selected{outline:3px solid var(--accent)}
+.touch-key-row{display:flex;gap:6px;margin:6px 0;justify-content:center}
+.touch-key-row button{min-width:0;min-height:64px;padding:9px 4px;flex:1;border-radius:10px;font-size:24px}
+.touch-key-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.touch-key-actions button{flex:1;min-width:64px;min-height:64px;padding:10px;font-size:21px}
+.touch-key-actions .wide-key{flex:2}
+.touch-keyboard-error{color:var(--rose);font-size:20px;margin:6px 0;min-height:0}
+.member-avatar{display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;min-width:68px;flex-shrink:0;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:39px;overflow:hidden;border:2px solid var(--line);line-height:1}
+.member-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.member-row{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.member-row .member-name{flex:1;min-width:0}.member-name strong{font-size:25px}.member-name p{font-size:20px;margin:4px 0;color:var(--ink-2)}
+.member-order{display:flex;gap:8px}.member-order button{min-width:64px;min-height:64px;padding:10px}
+#member-avatar-preview .member-avatar{width:100px;height:100px;font-size:58px}
+.member-avatar-caption{font-size:20px;color:var(--ink-2);margin:0}
+.event-current{border:3px solid var(--accent)!important;background:var(--soft-green)!important;font-weight:700!important}
+.event-next{border:3px solid var(--blue)!important;background:var(--soft-blue)!important;font-weight:700!important}
+.event-state{display:inline-block;font-size:20px;font-weight:700;color:var(--accent);padding:3px 8px;border:1px solid var(--accent);border-radius:7px;margin-left:10px}
+.event-next .event-state{color:var(--blue);border-color:var(--blue)}
+#frame-agenda{margin-top:14px;max-width:660px}
+#frame-agenda p{font-size:22px;font-weight:700;line-height:1.3;max-width:660px;overflow-wrap:anywhere;margin:8px 0}
+.frame-task-row .member-avatar{width:56px;height:56px;min-width:56px;font-size:32px}
+.task-assignee-label{font-weight:700;color:var(--ink-2);font-size:20px}
+.room-card{gap:14px;padding:20px}.room-card h3{font-size:28px}.room-card>p{font-size:21px}.room-card .device-control button{min-height:84px;padding:12px 18px}
+.compact-weather{gap:10px;padding:20px}.compact-weather h3{font-size:23px}.compact-weather strong{font-size:40px}.compact-weather #house-weather-icon,.compact-weather .weather-extra,.compact-weather .weather-demo{display:none}.compact-weather .house-tools{gap:6px;padding-top:10px}.compact-weather .house-tools strong{font-size:22px!important}.compact-weather .house-tools button{min-height:64px;padding:8px;font-size:20px}
+@media(max-width:700px){.member-row{flex-wrap:wrap;gap:12px}.member-row .member-name{min-width:120px}.member-order{margin-left:auto}.touch-key-row{flex-wrap:wrap}.touch-key-row button{min-width:64px;min-height:64px;flex:1 0 64px;max-width:90px;font-size:20px;padding:6px 1px}.touch-keyboard{padding:8px}.touch-key-actions button{font-size:19px}.touch-keyboard-preview{font-size:22px}}
+
+.house-tools{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:18px}.house-tools button{font-size:21px;min-height:64px;padding:10px}#device-browser{width:1440px}#device-browser-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-height:65vh;overflow:auto;margin-top:20px}.device-browser-filters{display:flex;gap:18px}.device-browser-filters label{flex:1;min-width:0}.device-browser-filters select{width:100%}.expanded-device{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--surface-2);display:flex;flex-direction:column;gap:14px}.expanded-device h3{font-size:27px;margin:0}.expanded-device>button{font-size:23px;text-align:left}.expanded-device>button span{display:block;font-size:21px;color:var(--ink-2);margin-top:6px}.device-field{display:flex;flex-direction:column;gap:8px;font-size:22px}.device-field input,.device-field select{width:100%;min-width:0}.device-field input[type=range]{min-height:64px;padding:8px;accent-color:var(--accent)}@media(max-width:800px){#device-browser-grid{grid-template-columns:1fr}.device-browser-filters{flex-direction:column}.member-order{flex-wrap:wrap}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H4V10m5 10v-7h6v7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m3 2h10M3 14l2 2 3-4m3 2h10m-10 6h10"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M20 12v8H4V4h9m0 11 8-8-4-4-8 8-1 5z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 6-5 4 3 4-6 5 7"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M8 15a6 6 0 1 1 8 0l-1 3H9zm1 6h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<div id="viewport"><main id="stage">
+<header><div class="brand"><div class="brand-mark">c</div><div><h1>cribbiler</h1><p>Your home, together.</p></div></div>
+<button class="with-icon quiet" id="open-frame"><svg class="icon"><use href="#i-photo"/></svg>Photo frame</button>
+<button class="with-icon primary" id="voice"><svg class="icon"><use href="#i-mic"/></svg>Talk to home</button>
+<div class="divider"></div><div class="clock"><strong id="clock"></strong><p id="date"></p></div>
+<button class="theme-toggle" id="open-settings" aria-label="Quick display settings"><svg class="icon"><use href="#i-settings"/></svg></button></header>
+<section id="page-home" class="page active" aria-label="Home">
+<div class="home-grid">
+<div class="card photo-card"><div id="home-photo" class="photo-fill"></div><div class="photo-shade"></div><div class="photo-top"><svg class="icon"><use href="#i-photo"/></svg><span>Family moments · demo artwork</span></div><div class="photo-bottom"><div><h2>A place for your memories.</h2><p>Immich albums will fill this space.</p></div><button class="with-icon" id="choose-photos"><svg class="icon"><use href="#i-photo"/></svg>Try photos</button></div></div>
+<div class="home-side">
+<article class="card"><div class="card-header"><h2>Today, at a glance</h2><span class="badge">Sample day</span></div><div class="overview-content populated">
+<div class="agenda"><div class="agenda-time">4:30 PM</div><div class="agenda-info"><h3>Basketball practice</h3><p>Child A · School gym</p></div></div>
+<div class="agenda"><div class="agenda-time">5:15 PM</div><div class="agenda-info green"><h3>Music lesson</h3><p>Child B · Pick up at 6:00</p></div></div>
+<div class="agenda"><div class="agenda-time">6:30 PM</div><div class="agenda-info amber"><h3>Chicken tacos tonight</h3><p>Everyone · Dinner at home</p></div></div>
+</div><div class="empty-copy">A clear day ahead.<br>Your next events will appear here.</div></article>
+<div class="quick-row"><button class="card quick" data-go="lists"><div style="display:flex;justify-content:space-between"><svg class="icon"><use href="#i-list"/></svg><span class="count-pill">3 to do</span></div><div><strong>Tasks & shopping</strong><span>One place for the little things</span></div></button><button class="card quick note" data-go="messages"><svg class="icon"><use href="#i-note"/></svg><div><strong>Family messages</strong><span>Leave a note, your way</span></div></button></div>
+</div></div></section>
+<section id="page-calendar" class="page" aria-label="Calendar"><div class="calendar-layout">
+ <div class="page-title"><div><h2 id="calendar-title">Your calendar</h2><p>Plans for the day, room for the month.</p></div><button id="calendar-add" class="primary">+ Add event</button></div>
+ <div class="calendar-toolbar"><div class="calendar-actions"><button id="calendar-prev" aria-label="Previous calendar period">←</button><button id="calendar-today">Today</button><button id="calendar-next" aria-label="Next calendar period">→</button></div><span class="badge">Demo calendar · edits last until reload</span><div class="segmented" role="group" aria-label="Calendar view"><button data-calendar-view="day" aria-pressed="true">Day</button><button data-calendar-view="week" aria-pressed="false">Week</button><button data-calendar-view="month" aria-pressed="false">Month</button></div></div>
+ <div id="calendar-body"></div>
+</div></section>
+<section id="page-lists" class="page" aria-label="Tasks and shopping"><div class="page-title"><div><h2>Little things, together</h2><p>Your people. Your stores. Your way.</p></div><span class="badge">Demo lists · edits last until reload</span></div><div class="split">
+ <article class="card list-column"><div class="card-header"><h2>Today's tasks</h2><button id="add-task">+ Add task</button></div><div class="rows" id="task-rows"></div><div class="panel-foot">Tap a task to choose who it belongs to or edit its details.</div></article>
+ <article class="card list-column"><div class="card-header"><h2>Shopping</h2><button id="add-item" class="primary">+ Add item</button></div><div class="list-head" style="padding:18px 24px 0"><label for="store-list" class="label">List</label><select id="store-list"></select><button id="manage-lists">Manage</button></div><div class="rows" id="shop-rows"></div><div class="panel-foot">Separate lists for each store. Tap an item to edit.</div></article>
+</div></section>
+<section id="page-messages" class="page" aria-label="Family message board"><div class="page-title"><div><h2>A note for everyone</h2><p>Type it, or write it with your finger. <span class="badge">Preview 7 · Parent settings</span></p></div><div class="view-actions"><button id="write-note" class="with-icon"><svg class="icon"><use href="#i-note"/></svg>Handwrite</button><button id="type-note" class="primary">+ Type a note</button></div></div><div class="message-grid" id="message-cards"></div></section>
+<section id="page-house" class="page" aria-label="House controls"><div class="page-title"><div><h2>Make yourself at home</h2><p>Quick room controls. Expand a room, or browse by type.</p></div><span class="badge">Demo controls · no devices connected</span></div><div class="house-grid">
+ <article class="card house-main"><div class="card-header"><h2>Rooms · quick controls</h2><div class="room-scroll-buttons"><button id="rooms-prev" aria-label="Previous room cards">←</button><button id="rooms-next" aria-label="Next room cards">→</button></div></div><div id="house-strip" class="house-strip" aria-label="Room and device cards"></div><div class="panel-foot">Swipe sideways or use the arrows · sample switches only</div></article>
+ <article class="card compact-weather"><h3>Outside · sample</h3><div id="house-weather-icon"></div><strong>34°F</strong><p id="house-condition">Partly cloudy</p><p>High 36°<br>Low 24°</p><p class="weather-extra">Feels like 28°<br>NW 6 mph</p><p class="weather-demo">Sample weather</p><div class="house-tools"><strong style="font-size:23px">Browse devices</strong><button data-device-shortcut="lights">Lights</button><button data-device-shortcut="fans">Fans</button><button data-device-shortcut="climate">Climate</button><button data-device-shortcut="media">Media</button><button data-device-shortcut="all">All devices</button></div></article>
+</div></section>
+<nav aria-label="Main pages"><button data-tab="home" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span class="nav-label">Home</span></button><button data-tab="calendar"><svg class="icon"><use href="#i-cal"/></svg><span class="nav-label">Calendar</span></button><button data-tab="lists"><svg class="icon"><use href="#i-list"/></svg><span class="nav-label">Tasks & shopping</span></button><button data-tab="messages"><svg class="icon"><use href="#i-note"/></svg><span class="nav-label">Messages</span></button><button data-tab="house"><svg class="icon"><use href="#i-light"/></svg><span class="nav-label">House</span></button></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="frame" role="button" tabindex="-1" aria-label="Photo slideshow. Touch to open your home hub."><div class="frame-photo" id="frame-photo"></div><div class="frame-overlay"></div><div class="night-dim"></div><span class="frame-tag">CRIBBILER · PREVIEW 7 · <span id="frame-source">DEMO ARTWORK</span></span><div class="frame-info"><time id="frame-clock"></time><p id="frame-date"></p><p class="frame-weather">High 36°F · Low 24°F <span id="frame-weather-icon"></span></p><p class="frame-sample">Today · Sample weather</p><div id="frame-agenda" hidden></div></div><div id="frame-tasks" hidden><h2>A little reminder</h2><p>Today’s tasks · back to your photos shortly</p><div id="frame-task-rows"></div></div><div class="frame-hint">Touch anywhere to open your home</div></div>
+</main></div>
+<input type="file" id="photo-files" accept="image/*" multiple hidden>
+<dialog id="settings"><div class="dialog-title"><h2>Quick display settings</h2><button data-close="settings" aria-label="Close display settings"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div class="setting" style="padding-top:0"><div><strong>Parent settings</strong><p>Connections, household and display.</p></div><button class="primary" id="open-parent-settings">Parent settings</button></div><div><strong id="palette-heading">Color theme</strong><p class="small muted" style="margin:8px 0">Each palette has a matching day and night appearance.</p><div class="palette-options" role="group" aria-labelledby="palette-heading"><button class="palette-option" data-palette-choice="evergreen" aria-pressed="true"><span class="swatches" aria-hidden="true"><i style="background:#eeeee8"></i><i style="background:#315f4f"></i><i style="background:#add5bc"></i></span><span>Evergreen</span></button><button class="palette-option" data-palette-choice="cool-blue" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#edf2f8"></i><i style="background:#345e88"></i><i style="background:#accbed"></i></span><span>Cool Blue</span></button><button class="palette-option" data-palette-choice="bright-morning" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fff9ed"></i><i style="background:#b84d0b"></i><i style="background:#f2b36f"></i></span><span>Bright Morning</span></button><button class="palette-option" data-palette-choice="sunset" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#f6eee8"></i><i style="background:#97513e"></i><i style="background:#efb197"></i></span><span>Sunset</span></button></div></div><div class="setting"><div><strong><label for="theme">Appearance</label></strong><p>Auto uses this device's clock: light 7 AM–7 PM.</p></div><select id="theme"><option value="auto">Auto</option><option value="light">Day · light</option><option value="dark">Night · dark</option></select></div>
+<div class="setting"><div><strong>Return to photos after</strong><p>No slideshow while composing a message.</p></div><select id="idle"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="5">5 seconds · test</option><option value="0">Never · testing</option></select></div>
+<div class="setting"><div><strong>Change photo every</strong><p>Demo artwork until you choose sample photos.</p></div><select id="slide-seconds"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div>
+<div class="setting"><div><strong><label for="task-photo-interval">Show tasks between photos</label></strong><p>A brief reminder, then back to your memories.</p></div><select id="task-photo-interval"><option value="0">Never</option><option value="3">Every 3 photos</option><option value="5">Every 5 photos</option><option value="10">Every 10 photos</option><option value="20">Every 20 photos</option></select></div><div class="setting"><div><strong><label for="task-card-seconds">Keep tasks on screen for</label></strong><p>Touch anywhere to return home.</p></div><select id="task-card-seconds"><option value="8">8 seconds</option><option value="12">12 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div><div class="setting"><div><strong><label for="sample-weather">Try a weather icon</label></strong><p>Sample weather only, until Home Assistant is connected.</p></div><select id="sample-weather"><option value="partly">Partly cloudy</option><option value="sun">Sun</option><option value="cloud">Cloud</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="sleet">Sleet / ice</option></select></div><div class="setting"><div><strong>Try your own images</strong><p>Browser-only preview. Images are not uploaded.</p></div><button id="settings-photos">Choose photos</button></div>
+<div class="setting"><div><strong>Preview empty data</strong><p>Switch between sample and empty lists.</p></div><button id="empty-state" aria-pressed="false">Show empty</button></div>
+<p class="notice">Concept for a 27-inch landscape touch display. Auto brightness and switching from a room light sensor or Home Assistant sun state require later integration. Dark mode dims slideshow imagery in this preview; it does not change monitor backlight.</p><div class="dialog-actions"><button data-close="settings" class="primary">Done</button></div></dialog>
+<dialog id="composer"><div class="dialog-title"><h2 id="composer-title">Leave a little note</h2><button data-close="composer" aria-label="Close note editor"><svg class="icon"><use href="#i-close"/></svg></button></div><textarea id="note-text" maxlength="240" aria-label="Message text" placeholder="What would you like everyone to know?"></textarea><canvas id="drawing" width="1200" height="500" aria-label="Handwrite a message with your finger"></canvas><div class="ink-toolbar" id="ink-toolbar" role="group" aria-label="Drawing ink colors"></div><div id="keyboard" aria-label="On-screen keyboard"></div><p class="small muted" id="compose-help">Demo messages stay in this browser until reload.</p><div class="dialog-actions"><button id="clear-drawing">Clear drawing</button><button data-close="composer">Cancel</button><button id="save-note" class="primary">Post message</button></div></dialog>
+<dialog id="voice-dialog"><div class="dialog-title"><h2>Talk to your home</h2><button data-close="voice-dialog" aria-label="Close voice preview"><svg class="icon"><use href="#i-close"/></svg></button></div><p style="font-size:30px;line-height:1.5">A place for your existing Home Assistant voice assistant.</p><p class="muted" style="line-height:1.6">The Pi will capture your voice and play the reply. Your HA Cloud speech recognition, LLM, and Pocket TTS stay on the existing pipeline.</p><p class="notice">Visual preview only. The microphone is not active and no request is sent.</p><div class="dialog-actions"><button class="primary" data-close="voice-dialog">Got it</button></div></dialog>
+<dialog id="event-editor" aria-labelledby="event-editor-title"><form id="event-form"><div class="dialog-title"><h2 id="event-editor-title">Add event</h2><button type="button" data-close="event-editor" aria-label="Close event editor">✕</button></div><div class="edit-form"><label class="wide">Event title<input id="event-title" maxlength="90" required autocomplete="off"></label><label>Date<input id="event-date" type="date" required></label><label>Time<input id="event-time" type="time" required></label><label>Duration<select id="event-duration"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">90 minutes</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="480">8 hours</option></select></label><label class="wide">Location / details<input id="event-details" maxlength="150" autocomplete="off"></label></div><p class="editor-help">Demo calendar only. Nothing is sent to Google or Home Assistant.</p><div class="dialog-actions"><button type="button" id="event-delete" class="editor-delete">Remove event</button><button type="button" data-close="event-editor">Cancel</button><button type="submit" class="primary">Save event</button></div></form></dialog>
+<dialog id="list-editor" aria-labelledby="list-editor-title"><form id="list-item-form"><div class="dialog-title"><h2 id="list-editor-title">Add task</h2><button type="button" data-close="list-editor" aria-label="Close list item editor">✕</button></div><div class="edit-form"><label class="wide">Title<input id="list-item-title" maxlength="90" required autocomplete="off"></label><label class="wide"><span id="list-detail-label">When / reminder</span><input id="list-item-detail" maxlength="100" autocomplete="off"></label><label class="wide" id="task-icon-area">Assigned to<select id="task-member"></select><span class="prototype-note">Pictures and initials are managed in Parent settings → Household.</span></label></div><p class="editor-help">Preview edits stay in this session until reload.</p><div class="dialog-actions"><button type="button" id="list-item-delete" class="editor-delete">Remove</button><button type="button" data-close="list-editor">Cancel</button><button type="submit" class="primary">Save</button></div></form></dialog>
+<dialog id="store-editor" aria-labelledby="store-editor-title"><form id="store-form"><div class="dialog-title"><h2 id="store-editor-title">Your shopping lists</h2><button type="button" data-close="store-editor" aria-label="Close shopping list editor">✕</button></div><label class="parent-field">List name<input id="store-name" maxlength="45" required autocomplete="off"></label><p class="editor-help" id="store-help">Create a store list, or rename the selected list.</p><div class="dialog-actions"><button type="button" id="store-delete" class="editor-delete">Delete this list</button><button type="button" id="store-new">+ New list</button><button type="submit" class="primary">Save list</button></div><p id="store-error" role="status" class="editor-help"></p></form></dialog>
+<dialog id="confirm-remove" aria-labelledby="confirm-remove-title"><div class="dialog-title"><h2 id="confirm-remove-title">Remove this item?</h2></div><p id="confirm-remove-copy" class="editor-help"></p><div class="dialog-actions"><button data-close="confirm-remove">Keep it</button><button id="confirm-remove-go" class="primary">Remove</button></div></dialog>
+
+<dialog id="member-editor" aria-labelledby="member-editor-title"><form id="member-form"><div class="dialog-title"><h2 id="member-editor-title">Household member</h2><button type="button" data-close="member-editor" aria-label="Close member editor">✕</button></div><div class="edit-form"><label class="wide">Display name<input id="member-name" maxlength="40" required autocomplete="off"></label><label>Initial override (optional)<input id="member-initial" maxlength="1" autocomplete="off"></label><div id="member-avatar-preview"></div></div><p class="member-avatar-caption">Without a picture, a bold initial represents this person.</p><div class="parent-actions"><button type="button" id="member-photo-choose">Choose picture</button><button type="button" id="member-photo-clear">Use initial instead</button></div><p class="editor-help" id="member-photo-help">PNG, JPEG or WebP · up to 5 MB · stays in this browser session</p><div class="dialog-actions"><button type="button" id="member-remove" class="editor-delete">Remove member</button><button type="button" data-close="member-editor">Cancel</button><button type="submit" class="primary">Save member</button></div></form></dialog>
+<input id="member-photo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<section id="touch-keyboard" class="touch-keyboard" aria-label="On-screen keyboard" hidden><div class="touch-keyboard-head"><strong id="touch-keyboard-label">Keyboard</strong><span class="prototype-note" id="touch-keyboard-format"></span></div><div id="touch-keyboard-preview" class="touch-keyboard-preview" role="status" aria-live="polite"></div><div id="touch-keyboard-keys"></div><p id="touch-keyboard-error" class="touch-keyboard-error" role="alert"></p><div class="touch-key-actions"><button type="button" data-key-action="shift">Shift</button><button type="button" data-key-action="mode">123 / symbols</button><button type="button" data-key-action="space" class="wide-key">Space</button><button type="button" data-key-action="backspace" aria-label="Backspace">⌫</button><button type="button" data-key-action="select">Select all</button><button type="button" data-key-action="clear">Clear</button><button type="button" data-key-action="done" class="primary">Done</button></div></section>
+<dialog id="device-browser" aria-labelledby="device-browser-title"><div class="dialog-title"><div><h2 id="device-browser-title">Explore your home</h2><p id="device-browser-count" class="prototype-note"></p></div><button data-close="device-browser" aria-label="Close device browser">✕</button></div><div class="device-browser-filters"><label class="parent-field">Room<select id="device-room-filter"><option value="all">All rooms</option></select></label><label class="parent-field">Device type<select id="device-type-filter"><option value="all">All device types</option><option value="lights">Lights &amp; dimmers</option><option value="fans">Fans</option><option value="climate">Climate</option><option value="media">Media</option><option value="other">Other</option></select></label></div><p class="prototype-note">Sample controls only · choose up to two quick controls per room · no real devices connected</p><div id="device-browser-grid"></div></dialog>
+<section id="parent-settings" aria-label="Parent settings" hidden>
+ <div class="parent-header"><div><h1>Parent settings</h1><p>cribbiler · A home that works your way.</p></div><button id="parent-exit">Back to home</button></div>
+ <p class="parent-intro"><strong>Preview 7 · Settings walkthrough</strong><br>Explore with sample details. Nothing connects to your services. Parent sign-in will protect this area in the installed app; this preview is open.</p>
+ <div class="parent-tabs" role="navigation" aria-label="Settings sections"><button data-parent-tab="connections" aria-current="page">Connections</button><button data-parent-tab="household">Household</button><button data-parent-tab="display">Display</button></div>
+ <section id="parent-connections" class="parent-panel" aria-labelledby="connections-heading">
+  <div id="connection-overview"><h2 id="connections-heading" tabindex="-1">Bring your home together</h2><p>Choose a service to explore its setup.</p><div id="connection-cards" class="connection-grid"></div><p class="parent-meta">Each connection stands on its own. You can add the others later.</p></div>
+  <div id="connection-detail" hidden><button id="connection-back">Back to connections</button><div class="card parent-box" style="margin-top:22px"><h2 id="connection-heading" tabindex="-1"></h2><p id="connection-description"></p><p class="connection-status" id="connection-detail-status"></p><label class="parent-field"><span id="connection-address-label">Server address · sample</span><input id="connection-address" type="text" readonly aria-describedby="connection-credentials"></label><p id="connection-credentials"></p><div class="parent-actions"><button class="primary" id="connection-draft">Use sample setup</button><button id="connection-reset">Clear sample setup</button></div></div>
+   <div class="card parent-box"><h3>Try a connection check</h3><p>This check is simulated. Choose an outcome to see how Cribbiler would explain it.</p><label class="parent-field">Sample result<select id="connection-outcome"><option value="success">Service responds</option><option value="offline">Service unavailable</option><option value="denied">Access denied</option></select></label><button id="connection-test" class="primary">Run demo test</button><div id="connection-result" class="parent-result" role="status" aria-live="polite"></div></div>
+  </div>
+ </section>
+ <section id="parent-household" class="parent-panel" aria-labelledby="household-heading" hidden>
+  <h2 id="household-heading" tabindex="-1">Who and what appears</h2><p>Sample choices for a shared kitchen screen. Changes here last until reload.</p>
+  <div class="card parent-box"><h3>People &amp; task identities</h3><p>Choose a picture or bold initial for each person. Move them into your preferred order. These are session-only display identities, not login accounts.</p><div id="household-people"></div><button id="member-add" class="primary">+ Add person</button></div>
+  <div class="card parent-box"><h3>Calendars on the wall</h3><p>Choose which connected calendars appear in the shared view.</p><div class="household-row"><div><strong>Family calendar</strong><p>Shared plans and appointments</p></div><button data-household-choice="Family calendar" aria-pressed="true">Shown</button></div><div class="household-row"><div><strong>Work calendar</strong><p>Optional work appointments</p></div><button data-household-choice="Work calendar" aria-pressed="false">Hidden</button></div></div>
+  <div class="card parent-box"><h3>Room controls</h3><p>Browse every sample room/device type and choose the quick controls shown on room cards.</p><button id="manage-house-devices">Choose room quick controls</button></div>
+  <button id="household-save" class="primary">Review sample choices</button><div id="household-result" class="parent-result" role="status" aria-live="polite"></div>
+ </section>
+ <section id="parent-display" class="parent-panel" aria-labelledby="display-heading" hidden>
+  <h2 id="display-heading" tabindex="-1">Make the screen feel at home</h2><p>These controls change this preview. Color and appearance are remembered in this browser.</p>
+  <div class="card parent-box"><h3>Color theme</h3><div id="parent-palette-options" class="palette-options" role="group" aria-label="Color theme"></div><div class="setting"><div><strong><label for="parent-theme">Appearance</label></strong><p>Auto uses this device's clock: light 7 AM–7 PM.</p></div><select id="parent-theme"><option value="auto">Auto</option><option value="light">Day · light</option><option value="dark">Night · dark</option></select></div></div>
+  <div class="card parent-box"><h3>Photos and idle time</h3><label class="parent-field">Photo source<select id="parent-photo-source"><option value="demo">Demo artwork</option><option value="immich">Immich albums · setup needed</option><option value="local">Try images from this device</option></select></label><p id="parent-photo-help" role="status">Demo artwork is showing. Immich album choices will appear after connection.</p><button id="parent-photos">Choose local photos</button><div class="setting"><div><strong><label for="parent-idle">Return to photos after</label></strong><p>Paused while composing or using Settings.</p></div><select id="parent-idle"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="5">5 seconds · test</option><option value="0">Never · testing</option></select></div><div class="setting"><div><strong><label for="parent-slide-seconds">Change photo every</label></strong><p>Timing choices last until reload.</p></div><select id="parent-slide-seconds"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div></div>
+  <div class="card parent-box"><h3>Task reminders in the photo frame</h3><div class="setting"><div><strong><label for="parent-task-photo-interval">Show tasks between photos</label></strong><p>A brief reminder, then back to your memories.</p></div><select id="parent-task-photo-interval"><option value="0">Never</option><option value="3">Every 3 photos</option><option value="5">Every 5 photos</option><option value="10">Every 10 photos</option><option value="20">Every 20 photos</option></select></div><div class="setting"><div><strong><label for="parent-task-card-seconds">Keep tasks on screen for</label></strong><p>Touch anywhere to return home.</p></div><select id="parent-task-card-seconds"><option value="8">8 seconds</option><option value="12">12 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div></div><p class="parent-meta">These reminder settings are remembered in this browser. Task content remains session-only.</p>
+  <p class="parent-meta">Night mode changes the screen colors and visually dims the slideshow. Monitor brightness and automatic switching from Home Assistant remain future settings.</p>
+ </section>
+ <p class="parent-version">Preview 7 · Parent settings · Sample household</p>
+</section>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], stage=$('#stage'),pages=['home','calendar','lists','messages','house'];
+let page='home',lastActivity=Date.now(),idleSeconds=60,slideSeconds=15,lastSlide=Date.now(),photoIndex=0,theme='auto',objectUrls=[],toastTimer,composeMode='text',drawingHasInk=false,restoreFocus=null;
+const art=(sky,a,b,c,sun)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="#f5dca9"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1600v1200H0z"/><circle fill="#fff1c9" cx="1180" cy="260" r="'+sun+'"/><path fill="'+a+'" d="m0 700 370-330 330 300 330-220 570 280v470H0z"/><path fill="'+b+'" d="m0 850 330-160 470 210 340-230 460 170v360H0z"/><path fill="'+c+'" d="m0 1030 400-170 420 150 340-110 440 90v210H0z"/></svg>');
+let photos=[art('#c9d9d6','#8ca59a','#597c6a','#294f43',90),art('#c9cde0','#9b95a5','#74778d','#434e69',75),art('#c5dce6','#a4b8aa','#6d927a','#3f6854',100)];
+function resize(){stage.style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+addEventListener('resize',resize);resize();
+const paletteIds=['evergreen','cool-blue','bright-morning','sunset'];
+const preferenceKey='cribbiler.display.v1';
+let palette='evergreen';
+function saveDisplayPreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({palette,appearance:theme}))}catch{}}
+function applyPalette(value){palette=paletteIds.includes(value)?value:'evergreen';document.documentElement.dataset.palette=palette;$$('[data-palette-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paletteChoice===palette)))}
+try{const saved=JSON.parse(localStorage.getItem(preferenceKey)||'null');if(saved&&typeof saved==='object'){if(paletteIds.includes(saved.palette))palette=saved.palette;if(['auto','light','dark'].includes(saved.appearance))theme=saved.appearance}}catch{}
+applyPalette(palette);$('#theme').value=theme;
+$$('[data-palette-choice]').forEach(b=>b.addEventListener('click',()=>{applyPalette(b.dataset.paletteChoice);saveDisplayPreferences()}));
+function applyTheme(){const hour=new Date().getHours();document.documentElement.dataset.theme=theme==='auto'?(hour>=7&&hour<19?'light':'dark'):theme}
+function updateTime(){const now=new Date();const time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('#clock').textContent=time;$('#frame-clock').textContent=time;$('#date').textContent=now.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});$('#frame-date').textContent=now.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});applyTheme()}
+updateTime();setInterval(updateTime,10000);
+function showPage(name){if(!pages.includes(name))return;page=name;$$('.page').forEach(e=>e.classList.toggle('active',e.id==='page-'+name));$$('[data-tab]').forEach(e=>{if(e.dataset.tab===name)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});lastActivity=Date.now()}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.tab)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+function toast(t){clearTimeout(toastTimer);$('#toast').textContent=t;toastTimer=setTimeout(()=>$('#toast').textContent='',4500)}
+function paintPhoto(){const p=photos[photoIndex%photos.length];$('#home-photo').style.backgroundImage='url("'+p+'")';$('#frame-photo').style.backgroundImage='url("'+p+'")'}
+paintPhoto();
+function enterFrame(){if($('dialog[open]'))return;resetFrameRotation();restoreFocus=document.activeElement;[...stage.children].forEach(el=>{if(el.id!=='frame')el.inert=true});$('#frame').classList.add('visible');$('#frame').tabIndex=0;$('#frame').focus();lastSlide=Date.now()}
+function exitFrame(){if(!$('#frame').classList.contains('visible'))return;hideFrameTasks();[...stage.children].forEach(el=>el.inert=false);$('#frame').classList.remove('visible');$('#frame').tabIndex=-1;lastActivity=Date.now();showPage('home');$('#open-frame').focus()}
+$('#frame').addEventListener('click',exitFrame);$('#frame').addEventListener('keydown',e=>{if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();exitFrame()}});
+$('#open-frame').addEventListener('click',enterFrame);
+['pointerdown','keydown','input'].forEach(type=>document.addEventListener(type,()=>lastActivity=Date.now(),{passive:true}));
+setInterval(()=>{const now=Date.now();if(now-lastSlide>(frameTaskVisible?taskCardSeconds:slideSeconds)*1000){nextFrameSlide();lastSlide=now}if(idleSeconds>0&&!document.body.classList.contains('parent-mode')&&!$('#frame').classList.contains('visible')&&!$('dialog[open]')&&now-lastActivity>idleSeconds*1000)enterFrame()},500);
+function openDialog(id){$(id).showModal();lastActivity=Date.now()}
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).close()));
+$$('dialog').forEach(d=>d.addEventListener('close',()=>lastActivity=Date.now()));
+$('#open-settings').addEventListener('click',()=>openDialog('#settings'));$('#theme').addEventListener('change',e=>{theme=e.target.value;applyTheme();saveDisplayPreferences()});
+$('#idle').addEventListener('change',e=>{idleSeconds=Number(e.target.value);lastActivity=Date.now()});$('#slide-seconds').addEventListener('change',e=>slideSeconds=Number(e.target.value));
+$('#voice').addEventListener('click',()=>openDialog('#voice-dialog'));
+function pickPhotos(){$('#photo-files').click()}$('#choose-photos').addEventListener('click',pickPhotos);$('#settings-photos').addEventListener('click',pickPhotos);
+$('#photo-files').addEventListener('change',e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;objectUrls.forEach(u=>URL.revokeObjectURL(u));objectUrls=files.map(f=>URL.createObjectURL(f));photos=[...objectUrls];photoIndex=0;paintPhoto();$('#frame-source').textContent='BROWSER PHOTO PREVIEW';toast('Your selected photos stay in this browser. Nothing was uploaded.')});
+let composerPurpose='note';
+
+const canvas=$('#drawing'),ctx=canvas.getContext('2d');ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(canvas).getPropertyValue('--note-ink').trim();let penDown=false;
+function exportDrawing(){const paper=document.createElement('canvas');paper.width=canvas.width;paper.height=canvas.height;const ink=paper.getContext('2d');ink.fillStyle=getComputedStyle(canvas).getPropertyValue('--note-paper').trim();ink.fillRect(0,0,paper.width,paper.height);ink.drawImage(canvas,0,0);return paper.toDataURL('image/png')}
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);drawingHasInk=false}$('#clear-drawing').addEventListener('click',clearCanvas);
+function penPoint(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);penDown=true;const [x,y]=penPoint(e);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();drawingHasInk=true});
+canvas.addEventListener('pointermove',e=>{if(!penDown)return;const [x,y]=penPoint(e);ctx.lineTo(x,y);ctx.stroke()});['pointerup','pointercancel','lostpointercapture'].forEach(t=>canvas.addEventListener(t,()=>penDown=false));
+function compose(mode,purpose='note'){composeMode=mode;composerPurpose=purpose;$('#note-text').value='';clearCanvas();const write=mode==='draw';canvas.style.display=write?'block':'none';$('#ink-toolbar').style.display=write?'flex':'none';$('#clear-drawing').style.display=write?'block':'none';$('#note-text').style.display=write?'none':'block';$('#keyboard').style.display='none';$('#composer-title').textContent=purpose==='shopping'?'Add to the shopping list':write?'Write a little note':'Leave a little note';$('#save-note').textContent=purpose==='shopping'?'Add item':'Post message';openDialog('#composer');if(!write)$('#note-text').focus()}
+$('#type-note').addEventListener('click',()=>compose('text'));$('#write-note').addEventListener('click',()=>compose('draw'));
+function addMessage(text,image){const card=document.createElement('article');card.className='card message-card';const label=document.createElement('span');label.className='label';label.textContent=image?'A handwritten hello':'For everyone';card.append(label);if(image){const img=document.createElement('img');img.src=image;img.alt='Handwritten family note';card.append(img)}else{const p=document.createElement('div');p.className='message-body';p.textContent=text;card.append(p)}const footer=document.createElement('div');footer.style.cssText='display:flex;justify-content:space-between;align-items:center';const meta=document.createElement('span');meta.className='meta';meta.textContent='Demo note · this session';const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>card.remove());footer.append(meta,remove);card.append(footer);$('#message-cards').prepend(card);}
+addMessage('Practice pickup is at the side entrance today. See you at 6!');addMessage('Movie night tomorrow. Leave your suggestions here.');
+$('#save-note').addEventListener('click',()=>{if(composeMode==='draw'){if(!drawingHasInk){toast('Write something on the board first.');return}addMessage('',exportDrawing())}else{const text=$('#note-text').value.trim();if(!text){$('#note-text').focus();return}addMessage(text)}$('#composer').close();toast(composerPurpose==='shopping'?'Added to this demo shopping list.':'Posted to this demo message board.')});
+$$('.room').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent='Lights '+(on?'on':'off')}));
+$('#empty-state').addEventListener('click',()=>{const on=document.body.dataset.empty!=='true';document.body.dataset.empty=String(on);$('#empty-state').setAttribute('aria-pressed',String(on));$('#empty-state').textContent=on?'Show samples':'Show empty'});
+let swipeStart=null;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||e.target.closest('button,input,textarea,select,canvas,dialog,#frame,#house-strip'))return;swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId}});
+stage.addEventListener('pointerup',e=>{if(!swipeStart||swipeStart.id!==e.pointerId)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>90&&Math.abs(dx)>Math.abs(dy)*1.7){const index=pages.indexOf(page);showPage(pages[(index+(dx<0?1:-1)+pages.length)%pages.length])}});
+stage.addEventListener('pointercancel',()=>swipeStart=null);
+addEventListener('beforeunload',()=>objectUrls.forEach(u=>URL.revokeObjectURL(u)));
+// Standalone parent-settings walkthrough. No service requests or credentials.
+const demoPhotos=[...photos];
+const connectionExamples={
+ ha:{name:'Home Assistant',summary:'Rooms, lights and weather, all in one place.',address:'https://home-assistant.example.invalid',addressLabel:'Server address · sample',credentials:'Installed setup will ask for your Home Assistant address and access token. Tokens stay on the server.',note:'A successful real check would confirm access before you choose rooms and devices.'},
+ immich:{name:'Immich',summary:'Your photos, ready for the kitchen screen.',address:'https://immich.example.invalid',addressLabel:'Server address · sample',credentials:'Installed setup will ask for your Immich address and API key. Then you can choose albums for the slideshow.',note:'A successful real check would make your available albums ready to choose.'},
+ calendar:{name:'Google Calendar',summary:'Shared plans without the extra clutter.',address:'Family calendar · sample account',addressLabel:'Calendar selection · sample',credentials:'Installed setup will guide you through Google authorization and calendar selection. This preview does not open Google or request account access.',note:'A successful real check would confirm access to the calendars you selected.'},
+ voice:{name:'Home voice',summary:'Use the assistant you already have.',address:'Existing Home Assistant Assist pipeline',addressLabel:'Voice source · sample',credentials:'Use your existing HA Cloud speech recognition, connected LLM and Pocket TTS. The Pi microphone and speakers will be checked during installation.',note:'This sample check does not activate a microphone, speak or test the Pi.'}
+};
+const connectionState=Object.fromEntries(Object.keys(connectionExamples).map(id=>[id,{draft:false,status:'Not configured'}]));
+let selectedConnection=null;
+function paintConnectionCards(){
+ const host=$('#connection-cards');host.replaceChildren();
+ for(const [id,example] of Object.entries(connectionExamples)){
+  const card=document.createElement('article');card.className='card connection-card';
+  const top=document.createElement('div');top.className='connection-top';
+  const h=document.createElement('h3');h.textContent=example.name;
+  const status=document.createElement('span');status.className='connection-status';status.textContent=connectionState[id].status;
+  top.append(h,status);const p=document.createElement('p');p.textContent=example.summary;
+  const b=document.createElement('button');b.textContent='Explore setup';b.setAttribute('aria-label','Explore '+example.name+' setup');b.addEventListener('click',()=>openConnection(id));
+  card.append(top,p,b);host.append(card);
+ }
+}
+function openConnection(id){
+ selectedConnection=id;const example=connectionExamples[id];
+ $('#connection-overview').hidden=true;$('#connection-detail').hidden=false;
+ $('#connection-heading').textContent=example.name;$('#connection-description').textContent=example.summary;
+ $('#connection-detail-status').textContent=connectionState[id].status;
+ $('#connection-address-label').textContent=example.addressLabel;$('#connection-address').value=example.address;
+ $('#connection-credentials').textContent=example.credentials;$('#connection-result').textContent='';$('#connection-outcome').value='success';$('#connection-heading').focus();
+}
+function connectionOverview(){selectedConnection=null;$('#connection-overview').hidden=false;$('#connection-detail').hidden=true;paintConnectionCards()}
+$('#connection-back').addEventListener('click',()=>{connectionOverview();$('#connections-heading').focus()});
+$('#connection-draft').addEventListener('click',()=>{
+ connectionState[selectedConnection]={draft:true,status:'Sample setup ready'};
+ $('#connection-detail-status').textContent='Sample setup ready';
+ $('#connection-result').textContent='Sample details are ready for a demo check. No connection has been made. This setup lasts until reload.';
+});
+$('#connection-reset').addEventListener('click',()=>{
+ connectionState[selectedConnection]={draft:false,status:'Not configured'};
+ $('#connection-detail-status').textContent='Not configured';$('#connection-result').textContent='Sample setup cleared. No real service was changed.';
+});
+$('#connection-test').addEventListener('click',()=>{
+ const state=connectionState[selectedConnection];
+ if(!state.draft){$('#connection-result').textContent='Choose Use sample setup first, then run the demo test.';return}
+ const outcomes={success:['Demo test passed','Sample service responded. '+connectionExamples[selectedConnection].note],offline:['Demo: unavailable','Sample service could not be reached. In the installed app, check the server address and network, then try again.'],denied:['Demo: access denied','Sample service refused access. In the installed app, check its credentials or account permissions, then try again.']};
+ const [status,message]=outcomes[$('#connection-outcome').value];state.status=status;$('#connection-detail-status').textContent=status;$('#connection-result').textContent=message+' Simulated result only.';
+});
+const parentSections=['connections','household','display'];
+function parentRoute(){
+ const match=location.hash.match(/^#parent-settings(?:\/(connections|household|display))?$/);
+ const open=Boolean(match);document.body.classList.toggle('parent-mode',open);$('#parent-settings').hidden=!open;
+ if(open){
+  $$('dialog[open]').forEach(d=>d.close());if($('#frame').classList.contains('visible'))exitFrame();
+  const section=match[1]||'connections';
+  parentSections.forEach(id=>{$('#parent-'+id).hidden=id!==section});
+  $$('[data-parent-tab]').forEach(b=>{if(b.dataset.parentTab===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(section==='connections')connectionOverview();syncParentDisplay();window.scrollTo(0,0);$('#'+(section==='connections'?'connections':section)+'-heading').focus();
+ }else{lastActivity=Date.now();if(document.activeElement?.closest('#parent-settings'))$('#open-settings').focus()}
+}
+function syncParentDisplay(){
+ for(const id of ['theme','idle','slide-seconds'])$('#parent-'+id).value=$('#'+id).value;
+ $$('[data-parent-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.parentPalette===palette)));
+}
+for(const original of $$('.palette-option')){
+ const b=original.cloneNode(true);b.removeAttribute('data-palette-choice');b.dataset.parentPalette=original.dataset.paletteChoice;
+ b.addEventListener('click',()=>{applyPalette(b.dataset.parentPalette);saveDisplayPreferences();syncParentDisplay()});$('#parent-palette-options').append(b);
+}
+for(const id of ['theme','idle','slide-seconds']){
+ $('#parent-'+id).addEventListener('change',()=>{$('#'+id).value=$('#parent-'+id).value;$('#'+id).dispatchEvent(new Event('change'));syncParentDisplay()});
+ $('#'+id).addEventListener('change',syncParentDisplay);
+}
+$$('[data-palette-choice]').forEach(b=>b.addEventListener('click',syncParentDisplay));
+$('#open-parent-settings').addEventListener('click',()=>{location.hash='parent-settings/connections'});
+$$('[data-parent-tab]').forEach(b=>b.addEventListener('click',()=>{const next='parent-settings/'+b.dataset.parentTab;if(location.hash==='#'+next)parentRoute();else location.hash=next}));
+$('#parent-exit').addEventListener('click',()=>{location.hash='';showPage('home')});
+$$('[data-household-choice]').forEach(b=>b.addEventListener('click',()=>{const shown=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(shown));b.textContent=shown?'Shown':'Hidden';$('#household-result').textContent=''}));
+$('#household-save').addEventListener('click',()=>{const shown=$$('[data-household-choice]').filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.householdChoice);$('#household-result').textContent=(shown.length?'Selected: '+shown.join(', ')+'.':'Nothing selected.')+' Sample choices only; the wall data has not changed.'});
+$('#parent-photo-source').addEventListener('change',()=>{
+ const value=$('#parent-photo-source').value;
+ if(value==='local'){$('#parent-photo-help').textContent='Choose images below. They stay on this device and are not uploaded.';pickPhotos()}
+ else if(value==='immich'){$('#parent-photo-help').textContent='Connect Immich in the installed app to choose albums. Current preview photos stay in place.'}
+ else {objectUrls.forEach(u=>URL.revokeObjectURL(u));objectUrls=[];photos=[...demoPhotos];photoIndex=0;paintPhoto();$('#frame-source').textContent='DEMO ARTWORK';$('#parent-photo-help').textContent='Demo artwork is showing. Immich album choices will appear after connection.'}
+});
+$('#parent-photos').addEventListener('click',pickPhotos);
+$('#photo-files').addEventListener('change',e=>{if([...e.target.files].some(f=>f.type.startsWith('image/'))){$('#parent-photo-source').value='local';$('#parent-photo-help').textContent='Local images are showing in the preview. Nothing was uploaded. Reload clears them.'}});
+addEventListener('hashchange',parentRoute);paintConnectionCards();syncParentDisplay();parentRoute();
+
+// Preview 7 interactive demo. Household content remains session-only.
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12)};
+const shifted=(d,n)=>{const next=new Date(d);next.setDate(next.getDate()+n);return next};
+const todayKey=()=>dateKey(new Date());
+const prettyTime=t=>{const [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
+let nextDemoId=100;
+const newId=()=>String(nextDemoId++);
+let calendarFocus=fromKey(todayKey()),calendarView='day',editingEvent=null;
+let events=[
+ {id:'e1',date:todayKey(),time:'16:30',title:'Basketball practice',details:'School gym · Use the side entrance'},
+ {id:'e2',date:todayKey(),time:'17:15',title:'Music lesson',details:'Pick up at 6:00'},
+ {id:'e3',date:todayKey(),time:'18:30',title:'Chicken tacos tonight',details:'Everyone · Dinner at home'},
+ {id:'e4',date:dateKey(shifted(calendarFocus,1)),time:'19:00',title:'Movie night',details:'Choose a family favorite'},
+ {id:'e5',date:dateKey(shifted(calendarFocus,3)),time:'16:00',title:'Library visit',details:'Return the books'}
+];
+function visibleEvents(key){return document.body.dataset.empty==='true'?[]:events.filter(e=>e.date===key).sort((a,b)=>a.time.localeCompare(b.time))}
+function leaveEmptyPreview(){document.body.dataset.empty='false';$('#empty-state').setAttribute('aria-pressed','false');$('#empty-state').textContent='Show empty'}
+function showDay(key){calendarFocus=fromKey(key);calendarView='day';renderCalendar();showPage('calendar')}
+function renderHomeAgenda(){
+ const box=$('#page-home .overview-content');box.replaceChildren();
+ const list=visibleEvents(todayKey());
+ for(const e of list.slice(0,3)){
+  const b=make('button','agenda agenda-button');b.setAttribute('aria-label',e.title+' · Open full day calendar');
+  b.append(make('div','agenda-time',prettyTime(e.time)));const info=make('div','agenda-info');info.append(make('h3','',e.title),make('p','',e.details||'Tap to view the day'));b.append(info);highlightEvent(b,e);b.addEventListener('click',()=>showDay(todayKey()));box.append(b);
+ }
+ if(!list.length){const b=make('button','agenda-button','A clear day. Open today’s calendar →');b.addEventListener('click',()=>showDay(todayKey()));box.append(b)}
+ if(list.length>3){const more=make('button','quiet',`View all ${list.length} events →`);more.addEventListener('click',()=>showDay(todayKey()));box.append(more)}
+}
+function eventButton(e,compact=false){
+ const b=make('button',compact?'week-event':'calendar-event');b.setAttribute('aria-label','Edit '+e.title);
+ if(compact){b.append(make('small','',prettyTime(e.time)),make('span','',e.title))}
+ else{const info=make('div');info.append(make('strong','',e.title),make('small','',e.details||'No additional details'));b.append(make('time','',prettyTime(e.time)),info)}
+ highlightEvent(b,e);b.addEventListener('click',()=>openEvent(e));return b;
+}
+function renderCalendar(){
+ const host=$('#calendar-body');host.replaceChildren();const focusKey=dateKey(calendarFocus);
+ $$('[data-calendar-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.calendarView===calendarView)));
+ if(calendarView==='day'){
+  $('#calendar-title').textContent=calendarFocus.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+  const card=make('article','card calendar-day');const list=visibleEvents(focusKey);
+  list.forEach(e=>card.append(eventButton(e)));if(!list.length)card.append(make('p','notice','A clear day. Add an event whenever you need one.'));host.append(card);
+ }else if(calendarView==='week'){
+  const start=shifted(calendarFocus,-((calendarFocus.getDay()+6)%7));const end=shifted(start,6);
+  $('#calendar-title').textContent=start.toLocaleDateString([],{month:'short',day:'numeric'})+' – '+end.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'});
+  const grid=make('div','calendar-week');
+  for(let i=0;i<7;i++){const d=shifted(start,i),key=dateKey(d),card=make('article','card'+(key===todayKey()?' today':'')),date=make('button','calendar-date');date.append(make('span','',d.toLocaleDateString([],{weekday:'short'})),make('strong','',String(d.getDate())));date.addEventListener('click',()=>showDay(key));card.append(date);const list=visibleEvents(key);list.forEach(e=>card.append(eventButton(e,true)));if(!list.length)card.append(make('p','prototype-note','No plans'));grid.append(card)}host.append(grid);
+ }else{
+  $('#calendar-title').textContent=calendarFocus.toLocaleDateString([],{month:'long',year:'numeric'});
+  const first=new Date(calendarFocus.getFullYear(),calendarFocus.getMonth(),1,12),start=shifted(first,-((first.getDay()+6)%7));const grid=make('div','calendar-month');
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(s=>grid.append(make('div','month-weekday',s)));
+  for(let i=0;i<42;i++){const d=shifted(start,i),key=dateKey(d),list=visibleEvents(key),b=make('button','month-day'+(d.getMonth()!==first.getMonth()?' other-month':'')+(key===todayKey()?' today':''));b.append(make('strong','',String(d.getDate())));if(list.length)b.append(make('span','month-summary',list[0].title+(list.length>1?` · +${list.length-1}`:'')));const temporal=temporalEvents();if(list.some(e=>e.id===temporal.current?.id))b.classList.add('event-current');else if(list.some(e=>e.id===temporal.next?.id))b.classList.add('event-next');b.setAttribute('aria-label',d.toLocaleDateString([],{month:'long',day:'numeric'})+`: ${list.length} events. Open day`);b.addEventListener('click',()=>showDay(key));grid.append(b)}host.append(grid);
+ }
+}
+function openEvent(e=null){editingEvent=e?.id||null;$('#event-editor-title').textContent=e?'Edit event':'Add event';$('#event-title').value=e?.title||'';$('#event-date').value=e?.date||dateKey(calendarFocus);$('#event-time').value=e?.time||'09:00';$('#event-duration').value=String(e?.duration||60);$('#event-details').value=e?.details||'';$('#event-delete').hidden=!e;openDialog('#event-editor');$('#event-title').focus()}
+$('#calendar-add').addEventListener('click',()=>openEvent());
+$$('[data-calendar-view]').forEach(b=>b.addEventListener('click',()=>{calendarView=b.dataset.calendarView;renderCalendar()}));
+function moveCalendar(amount){if(calendarView==='month'){calendarFocus=new Date(calendarFocus.getFullYear(),calendarFocus.getMonth()+amount,1,12)}else calendarFocus=shifted(calendarFocus,amount*(calendarView==='week'?7:1));renderCalendar()}
+$('#calendar-prev').addEventListener('click',()=>moveCalendar(-1));$('#calendar-next').addEventListener('click',()=>moveCalendar(1));$('#calendar-today').addEventListener('click',()=>{calendarFocus=fromKey(todayKey());renderCalendar()});
+$('#event-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#event-title').value.trim();if(!title){$('#event-title').setCustomValidity('Enter an event title.');$('#event-title').reportValidity();return}const item={id:editingEvent||newId(),date:$('#event-date').value,time:$('#event-time').value,duration:Number($('#event-duration').value),title,details:$('#event-details').value.trim()};if(editingEvent)events=events.map(x=>x.id===editingEvent?item:x);else events.push(item);leaveEmptyPreview();calendarFocus=fromKey(item.date);renderCalendar();renderHomeAgenda();renderFrameAgenda();$('#event-editor').close();toast('Saved to this demo calendar.')});
+$('#event-title').addEventListener('input',()=>$('#event-title').setCustomValidity(''));
+let pendingRemoval=null;
+function askRemove(copy,action){$('#confirm-remove-copy').textContent=copy;pendingRemoval=action;openDialog('#confirm-remove')}
+$('#confirm-remove-go').addEventListener('click',()=>{const action=pendingRemoval;pendingRemoval=null;$('#confirm-remove').close();action?.()});
+$('#event-delete').addEventListener('click',()=>askRemove('Remove this event from the demo calendar?',()=>{events=events.filter(x=>x.id!==editingEvent);$('#event-editor').close();renderCalendar();renderHomeAgenda();renderFrameAgenda();toast('Event removed from the demo calendar.')}));
+// Personal icons and independent store lists.
+let householdMembers=[{id:'p1',name:'Parent A',initial:'A',photo:''},{id:'p2',name:'Parent B',initial:'B',photo:''},{id:'p3',name:'Member C',initial:'C',photo:''}];
+let demoTasks=[{id:'t1',title:'Unload dishwasher',detail:'After school',memberId:'p1',done:false},{id:'t2',title:'Feed the pets',detail:'Before dinner',memberId:'p3',done:false},{id:'t3',title:'Take out recycling',detail:'This evening',memberId:'p2',done:false}];
+let storeLists=[{id:'s1',name:'Groceries',items:[{id:'i1',title:'Milk',detail:'1 gallon',done:false},{id:'i2',title:'Tortillas',detail:'For tonight',done:false},{id:'i3',title:'Avocados',detail:'2 ripe',done:false}]},{id:'s2',name:'Hardware store',items:[{id:'i4',title:'Picture hooks',detail:'1 pack',done:false}]},{id:'s3',name:'Warehouse club',items:[{id:'i5',title:'Paper towels',detail:'Bulk pack',done:false}]}];
+let activeStore='s1',editingItem=null,editingKind='task',selectedMemberId='anyone',storeEditing=null;
+const currentStore=()=>storeLists.find(s=>s.id===activeStore);
+function updateTaskCount(){const n=document.body.dataset.empty==='true'?0:demoTasks.filter(t=>!t.done).length;$('#page-home .count-pill').textContent=n+' to do'}
+function listRow(item,kind){
+ const row=make('div','item'+(item.done?' done':'')),check=make('button','check',item.done?'✓':'○');check.setAttribute('aria-pressed',String(item.done));check.setAttribute('aria-label',(item.done?'Mark incomplete: ':'Complete: ')+item.title);check.addEventListener('click',()=>{item.done=!item.done;renderLists();renderFrameTasks()});row.append(check);
+ if(kind==='task')row.append(memberAvatar(item.memberId));
+ const edit=make('button','list-title-button',item.title);edit.append(make('span','', (kind==='task'?memberById(item.memberId).name+' · ':'')+(item.detail||'Tap to add details')));edit.setAttribute('aria-label','Edit '+item.title);edit.addEventListener('click',()=>openListItem(kind,item));row.append(edit);return row;
+}
+function renderLists(){
+ $('#task-rows').replaceChildren();$('#shop-rows').replaceChildren();const empty=document.body.dataset.empty==='true';
+ const tasks=empty?[]:demoTasks;if(tasks.length)tasks.forEach(t=>$('#task-rows').append(listRow(t,'task')));else $('#task-rows').append(make('p','notice','All clear. Add a task when you need one.'));
+ const picker=$('#store-list');picker.replaceChildren();storeLists.forEach(s=>{const o=make('option','',s.name);o.value=s.id;picker.append(o)});picker.value=activeStore;
+ const items=empty?[]:currentStore().items;if(items.length)items.forEach(t=>$('#shop-rows').append(listRow(t,'shopping')));else $('#shop-rows').append(make('p','notice','Ready for your next shopping trip. Add an item.'));
+ updateTaskCount();
+}
+function openListItem(kind,item=null){editingKind=kind;editingItem=item?.id||null;$('#list-editor-title').textContent=(item?'Edit ':'Add ')+(kind==='task'?'task':'shopping item');$('#list-item-title').value=item?.title||'';$('#list-item-title').setCustomValidity('');$('#list-item-detail').value=item?.detail||'';$('#list-detail-label').textContent=kind==='task'?'When / reminder':'Quantity / notes';$('#task-icon-area').hidden=kind!=='task';selectedMemberId=item?.memberId||'anyone';fillMemberChoices(selectedMemberId);$('#list-item-delete').hidden=!item;openDialog('#list-editor');$('#list-item-title').focus()}
+$('#add-task').addEventListener('click',()=>openListItem('task'));$('#add-item').addEventListener('click',()=>openListItem('shopping'));
+$('#list-item-title').addEventListener('input',()=>$('#list-item-title').setCustomValidity(''));
+$('#list-item-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#list-item-title').value.trim();if(!title){$('#list-item-title').setCustomValidity('Enter a title.');$('#list-item-title').reportValidity();return}const array=editingKind==='task'?demoTasks:currentStore().items;const old=array.find(x=>x.id===editingItem),item={id:editingItem||newId(),title,detail:$('#list-item-detail').value.trim(),done:old?.done||false};if(editingKind==='task')item.memberId=$('#task-member').value;if(old)array.splice(array.indexOf(old),1,item);else array.push(item);leaveEmptyPreview();renderLists();renderFrameTasks();$('#list-editor').close();toast('Saved to this demo list.')});
+$('#list-item-delete').addEventListener('click',()=>askRemove('Remove this item from its demo list?',()=>{const array=editingKind==='task'?demoTasks:currentStore().items;const i=array.findIndex(x=>x.id===editingItem);if(i>=0)array.splice(i,1);$('#list-editor').close();renderLists();renderFrameTasks()}));
+$('#store-list').addEventListener('change',()=>{activeStore=$('#store-list').value;renderLists()});
+function openStoreEditor(isNew=false){storeEditing=isNew?null:activeStore;$('#store-name').value=isNew?'':currentStore().name;$('#store-error').textContent='';$('#store-delete').hidden=isNew;$('#store-editor-title').textContent=isNew?'New shopping list':'Manage '+currentStore().name;openDialog('#store-editor');$('#store-name').focus()}
+$('#manage-lists').addEventListener('click',()=>openStoreEditor());$('#store-new').addEventListener('click',()=>{storeEditing=null;$('#store-name').value='';$('#store-delete').hidden=true;$('#store-editor-title').textContent='New shopping list';$('#store-error').textContent='';$('#store-name').focus()});
+$('#store-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#store-name').value.trim();if(!name){$('#store-error').textContent='Enter a list name.';return}if(storeLists.some(s=>s.id!==storeEditing&&s.name.toLowerCase()===name.toLowerCase())){$('#store-error').textContent='A list with that name already exists.';return}if(storeEditing){storeLists.find(s=>s.id===storeEditing).name=name}else{activeStore=newId();storeLists.push({id:activeStore,name,items:[]})}renderLists();$('#store-editor').close();toast('Shopping list saved for this session.')});
+$('#store-delete').addEventListener('click',()=>{if(storeLists.length===1){$('#store-error').textContent='Keep at least one shopping list. You can rename it.';return}const s=currentStore();askRemove(`Delete “${s.name}” and its ${s.items.length} sample items?`,()=>{storeLists=storeLists.filter(x=>x.id!==s.id);activeStore=storeLists[0].id;renderLists();$('#store-editor').close()})});
+// A basic ink palette. White backing is preserved on export.
+const penColors=[['Black','#17212b'],['Red','#c62828'],['Blue','#1753ba'],['Green','#16733b'],['Orange','#a54d00'],['Purple','#7735ac']];
+let penColor=penColors[0][1];
+penColors.forEach(([name,color])=>{const b=make('button');b.type='button';b.setAttribute('aria-label',name+' ink');b.setAttribute('aria-pressed',String(color===penColor));b.dataset.ink=color;const chip=make('span','ink-chip');chip.style.setProperty('--pen',color);b.append(chip);b.addEventListener('click',()=>{penColor=color;ctx.strokeStyle=color;$$('[data-ink]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ink===color)))});$('#ink-toolbar').append(b)});
+// Six simple, consistent weather symbols. All are sample conditions for now.
+const weatherNames={rain:'Rain',sun:'Sun',cloud:'Cloudy',partly:'Partly cloudy',snow:'Snow',sleet:'Sleet / ice'};
+const sunPaths='<circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>';
+const cloudPaths='<path d="M6 17a4 4 0 0 1-.6-8A6 6 0 0 1 17 7a5 5 0 0 1 1 10H6z"/>';
+function weatherIcon(kind){const p=kind==='sun'?sunPaths:kind==='partly'?'<circle cx="8" cy="7" r="4"/><path d="M8 1V0M2 2l1 1m11-1-1 1M1 7H0"/><path d="M8 21a4 4 0 0 1 0-8 5 5 0 0 1 9-2 5 5 0 0 1 1 10H8z"/>':cloudPaths+(kind==='rain'?'<path d="m7 20-1 3m7-3-1 3m7-3-1 3"/>':kind==='snow'?'<path d="M7 20v4m-2-2h4m7-2v4m-2-2h4"/>':kind==='sleet'?'<path d="m6 18 2 6 2-6m4 0 2 6 2-6"/>':'');return '<svg class="weather-icon" viewBox="0 0 24 26" role="img" aria-label="'+weatherNames[kind]+'">'+p+'</svg>'}
+function paintWeather(){const kind=$('#sample-weather').value;$('#frame-weather-icon').innerHTML=weatherIcon(kind);$('#house-weather-icon').innerHTML=weatherIcon(kind);$('#house-condition').textContent=weatherNames[kind]}
+$('#sample-weather').addEventListener('change',paintWeather);
+// Room/device browsing stays inside its own horizontal swipe surface.
+// Room-first quick controls, expanded room/type browsing and sample media.
+const deviceTypes={lights:'Lights & dimmers',fans:'Fans',climate:'Climate',media:'Media',other:'Other'};
+const sampleRooms=[
+ {name:'Kitchen',devices:[{name:'Ceiling lights',type:'lights',dim:true,on:true,level:70,pinned:true},{name:'Sink lights',type:'lights',dim:true,on:false,level:30,pinned:true},{name:'Pendant lights',type:'lights',on:true},{name:'Ventilation fan',type:'fans',on:false,speed:'Low'},{name:'Kitchen speaker',type:'media',on:false,volume:35},{name:'Thermostat',type:'climate',target:69}]},
+ {name:'Living room',devices:[{name:'Lamps',type:'lights',dim:true,on:true,level:55,pinned:true},{name:'Ceiling fan',type:'fans',on:false,speed:'Low',pinned:true},{name:'Television',type:'media',on:false,volume:30},{name:'Sound system',type:'media',on:false,volume:40},{name:'Thermostat',type:'climate',target:70},{name:'Window shades',type:'other',on:false}]},
+ {name:'Entry',devices:[{name:'Entry lights',type:'lights',dim:true,on:false,level:50,pinned:true},{name:'Porch lights',type:'lights',on:true,pinned:true},{name:'Entry speaker',type:'media',on:false,volume:25},{name:'Motion sensor',type:'other',sensor:true},{name:'Window shade',type:'other',on:false}]},
+ {name:'Dining room',devices:[{name:'Pendant lights',type:'lights',dim:true,on:true,level:60,pinned:true},{name:'Accent lights',type:'lights',on:false,pinned:true},{name:'Ceiling fan',type:'fans',on:false,speed:'Low'},{name:'Dining speaker',type:'media',on:false,volume:30},{name:'Thermostat',type:'climate',target:68}]}
+];
+function deviceSummary(d){if(d.type==='climate')return d.target+'°F';if(d.sensor)return 'No motion · sample';if(d.type==='media')return d.on?'Playing':'Paused';if(d.type==='other')return d.on?'Open':'Closed';return d.on?(d.dim?'On · '+d.level+'%':d.type==='fans'?'On · '+d.speed:'On'):'Off'}
+function refreshHouseViews(){const left=$('#house-strip').scrollLeft;renderHouse();$('#house-strip').scrollLeft=left;if($('#device-browser').open)renderDeviceBrowser()}
+function deviceButton(d,room){const b=make('button','',d.name);b.setAttribute('aria-label',room+' '+d.name);if(d.type!=='climate'&&!d.sensor)b.setAttribute('aria-pressed',String(Boolean(d.on)));b.append(make('span','',deviceSummary(d)));b.addEventListener('click',()=>{if(d.type==='climate'||d.sensor){openDeviceBrowser(room,d.type);return}d.on=!d.on;refreshHouseViews()});return b}
+function renderHouse(){const strip=$('#house-strip');strip.replaceChildren();sampleRooms.forEach(room=>{const card=make('article','room-card');card.append(make('h3','',room.name),make('p','',room.devices.length+' devices · quick controls'));const controls=make('div','device-control');room.devices.filter(d=>d.pinned).slice(0,2).forEach(d=>controls.append(deviceButton(d,room.name)));if(!controls.children.length)controls.append(make('p','prototype-note','Choose quick controls in the room’s full view.'));card.append(controls);const expand=make('button','primary','View all '+room.devices.length+' devices');expand.setAttribute('aria-label','View all devices in '+room.name);expand.addEventListener('click',()=>openDeviceBrowser(room.name,'all'));card.append(expand);strip.append(card)})}
+function openDeviceBrowser(room='all',type='all'){hideTouchKeyboard();$('#device-room-filter').value=room;$('#device-type-filter').value=type;renderDeviceBrowser();openDialog('#device-browser')}
+const roomSelect=$('#device-room-filter');sampleRooms.forEach(r=>{const o=make('option','',r.name);o.value=r.name;roomSelect.append(o)});
+$('#device-room-filter').addEventListener('change',renderDeviceBrowser);$('#device-type-filter').addEventListener('change',renderDeviceBrowser);
+function renderDeviceBrowser(){
+ const roomFilter=$('#device-room-filter').value,type=$('#device-type-filter').value,grid=$('#device-browser-grid');grid.replaceChildren();let index=0;
+ sampleRooms.filter(r=>roomFilter==='all'||r.name===roomFilter).forEach(room=>room.devices.filter(d=>type==='all'||d.type===type).forEach(d=>{
+  const card=make('article','expanded-device'),head=make('div');head.append(make('h3','',d.name),make('p','prototype-note',room.name+' · '+deviceTypes[d.type]));card.append(head);
+  card.append(deviceButton(d,room.name));
+  function rangeControl(label,value,min,max,save){const wrapper=make('label','device-field'),output=make('span','',label+' · '+value+'%'),slider=make('input');slider.type='range';slider.min=String(min);slider.max=String(max);slider.value=String(value);slider.setAttribute('aria-label',room.name+' '+d.name+' '+label);slider.addEventListener('input',()=>{output.textContent=label+' · '+slider.value+'%';save(Number(slider.value))});slider.addEventListener('change',()=>{const left=$('#house-strip').scrollLeft;renderHouse();$('#house-strip').scrollLeft=left});wrapper.append(output,slider);card.append(wrapper)}
+  if(d.dim)rangeControl('Brightness',d.level,1,100,v=>{d.level=v;d.on=true});
+  if(d.type==='fans'){const label=make('label','device-field','Fan speed'),select=make('select');['Low','Medium','High'].forEach(s=>{const o=make('option','',s);o.value=s;select.append(o)});select.value=d.speed;select.addEventListener('change',()=>{d.speed=select.value;d.on=true;refreshHouseViews()});label.append(select);card.append(label)}
+  if(d.type==='climate'){const label=make('label','device-field','Target temperature · °F'),field=make('input');field.type='number';field.min='50';field.max='85';field.step='1';field.value=String(d.target);field.id='device-temperature-'+index;field.addEventListener('change',()=>{if(field.checkValidity()&&field.value){d.target=Number(field.value);const left=$('#house-strip').scrollLeft;renderHouse();$('#house-strip').scrollLeft=left;card.querySelector('button span').textContent=deviceSummary(d)}});label.append(field);card.append(label)}
+  if(d.type==='media'){rangeControl('Volume',d.volume,0,100,v=>d.volume=v);const source=make('label','device-field','Source'),select=make('select');['Favorites','Radio','Music','TV / HDMI'].forEach(s=>{const o=make('option','',s);o.value=s;select.append(o)});select.value=d.source||'Favorites';select.addEventListener('change',()=>d.source=select.value);source.append(select);card.append(source);const mute=make('button','',d.muted?'Unmute':'Mute');mute.addEventListener('click',()=>{d.muted=!d.muted;mute.textContent=d.muted?'Unmute':'Mute'});card.append(mute)}
+  const pin=make('button','quiet',d.pinned?'Quick control ✓':'Add to quick controls');pin.setAttribute('aria-pressed',String(Boolean(d.pinned)));pin.setAttribute('aria-label','Quick control: '+room.name+' '+d.name);pin.addEventListener('click',()=>{if(!d.pinned&&room.devices.filter(x=>x.pinned).length>=2){toast('Unpin a quick control first. Each room card shows two.');return}d.pinned=!d.pinned;refreshHouseViews()});card.append(pin);grid.append(card);index++;
+ }));if(!index)grid.append(make('p','notice','No sample devices match this selection.'));$('#device-browser-count').textContent=index+' sample devices';
+}
+$$('[data-device-shortcut]').forEach(b=>b.addEventListener('click',()=>openDeviceBrowser('all',b.dataset.deviceShortcut)));
+$('#manage-house-devices').addEventListener('click',()=>openDeviceBrowser('all','all'));
+$('#rooms-prev').addEventListener('click',()=>$('#house-strip').scrollBy({left:-$('#house-strip').clientWidth*.7,behavior:'smooth'}));$('#rooms-next').addEventListener('click',()=>$('#house-strip').scrollBy({left:$('#house-strip').clientWidth*.7,behavior:'smooth'}));
+
+// Every N photos, show a non-interactive task reminder. Touch always exits.
+let taskPhotoInterval=5,taskCardSeconds=12,photosSinceTasks=1,frameTaskVisible=false;
+try{const s=JSON.parse(localStorage.getItem('cribbiler.frame.v1')||'null');if(s&&[0,3,5,10,20].includes(s.every))taskPhotoInterval=s.every;if(s&&[8,12,20,30].includes(s.seconds))taskCardSeconds=s.seconds}catch{}
+function saveFrameOptions(){try{localStorage.setItem('cribbiler.frame.v1',JSON.stringify({every:taskPhotoInterval,seconds:taskCardSeconds}))}catch{}}
+function syncFrameOptions(){['task-photo-interval','parent-task-photo-interval'].forEach(id=>$('#'+id).value=String(taskPhotoInterval));['task-card-seconds','parent-task-card-seconds'].forEach(id=>$('#'+id).value=String(taskCardSeconds))}
+['task-photo-interval','parent-task-photo-interval'].forEach(id=>$('#'+id).addEventListener('change',()=>{taskPhotoInterval=Number($('#'+id).value);saveFrameOptions();syncFrameOptions();photosSinceTasks=1}));
+['task-card-seconds','parent-task-card-seconds'].forEach(id=>$('#'+id).addEventListener('change',()=>{taskCardSeconds=Number($('#'+id).value);saveFrameOptions();syncFrameOptions()}));
+function renderFrameTasks(){const box=$('#frame-task-rows');box.replaceChildren();const list=document.body.dataset.empty==='true'?[]:demoTasks.filter(t=>!t.done);if(!list.length)box.append(make('div','frame-task-empty','All caught up. Enjoy your photos.'));else{list.slice(0,5).forEach(t=>{const row=make('div','frame-task-row');row.append(memberAvatar(t.memberId),make('span','',t.title),make('small','',t.detail));box.append(row)});if(list.length>5)box.append(make('p','',`+ ${list.length-5} more in Tasks & shopping`))}}
+function hideFrameTasks(){frameTaskVisible=false;$('#frame-tasks').hidden=true;$('#frame').classList.remove('showing-tasks')}
+function resetFrameRotation(){photosSinceTasks=1;hideFrameTasks()}
+function advancePhoto(){photoIndex=(photoIndex+1)%photos.length;paintPhoto()}
+function nextFrameSlide(){
+ if(!$('#frame').classList.contains('visible')){advancePhoto();return}
+ if(frameTaskVisible){hideFrameTasks();advancePhoto();photosSinceTasks=1}
+ else if(taskPhotoInterval>0&&photosSinceTasks>=taskPhotoInterval){renderFrameTasks();frameTaskVisible=true;$('#frame-tasks').hidden=false;$('#frame').classList.add('showing-tasks')}
+ else{advancePhoto();photosSinceTasks++}
+}
+$('#empty-state').addEventListener('click',()=>{renderHomeAgenda();renderCalendar();renderLists();renderFrameTasks();renderFrameAgenda()});
+
+
+// Touch-first editing, display identities and time-aware calendar.
+const memberById=id=>householdMembers.find(m=>m.id===id)||{id:'anyone',name:'Anyone',initial:'A',photo:''};
+function memberInitial(m){return (m.initial||[...m.name.trim()][0]||'?').toLocaleUpperCase()}
+function memberAvatar(id){const m=memberById(id),box=make('span','member-avatar');box.setAttribute('aria-label',m.name);if(m.photo){const img=make('img');img.src=m.photo;img.alt='';box.append(img)}else box.textContent=memberInitial(m);return box}
+function fillMemberChoices(selected='anyone'){const select=$('#task-member');select.replaceChildren();[{id:'anyone',name:'Anyone'},...householdMembers].forEach(m=>{const o=make('option','',m.name);o.value=m.id;select.append(o)});select.value=selected; if(!select.value)select.value='anyone'}
+let editingMember=null,memberDraftPhoto='',memberPhotoLoading=false,memberPhotoReadSequence=0;
+function renderMemberPreview(){const name=$('#member-name').value.trim()||'?',initial=$('#member-initial').value.trim();const box=make('span','member-avatar');box.setAttribute('aria-label',name);if(memberDraftPhoto){const img=make('img');img.src=memberDraftPhoto;img.alt='';box.append(img)}else box.textContent=memberInitial({name,initial});$('#member-avatar-preview').replaceChildren(box)}
+function renderMembers(){const host=$('#household-people');host.replaceChildren();householdMembers.forEach((m,i)=>{const row=make('div','member-row');row.append(memberAvatar(m.id));const text=make('div','member-name');text.append(make('strong','',m.name),make('p','',m.photo?'Picture selected':'Bold initial · '+memberInitial(m)));row.append(text);const edit=make('button','','Edit');edit.setAttribute('aria-label','Edit member '+m.name);edit.addEventListener('click',()=>openMember(m));row.append(edit);const order=make('div','member-order');for(const [delta,label,arrow] of [[-1,'earlier','↑'],[1,'later','↓']]){const b=make('button','',arrow);b.setAttribute('aria-label','Move '+m.name+' '+label);b.disabled=i+delta<0||i+delta>=householdMembers.length;b.addEventListener('click',()=>{[householdMembers[i],householdMembers[i+delta]]=[householdMembers[i+delta],householdMembers[i]];renderMembers();fillMemberChoices();renderLists();renderFrameTasks()});order.append(b)}row.append(order);host.append(row)})}
+function openMember(m=null){memberPhotoReadSequence++;editingMember=m?.id||null;memberDraftPhoto=m?.photo||'';memberPhotoLoading=false;$('#member-name').value=m?.name||'';$('#member-initial').value=m?.initial||'';$('#member-remove').hidden=!m;$('#member-photo-help').textContent='PNG, JPEG or WebP · up to 5 MB · stays in this browser session';renderMemberPreview();openDialog('#member-editor');$('#member-name').focus()}
+$('#member-add').addEventListener('click',()=>openMember());
+['member-name','member-initial'].forEach(id=>$('#'+id).addEventListener('input',()=>{ $('#'+id).setCustomValidity('');renderMemberPreview()}));
+$('#member-photo-choose').addEventListener('click',()=>{hideTouchKeyboard();$('#member-photo-file').value='';$('#member-photo-file').click()});
+$('#member-photo-clear').addEventListener('click',()=>{memberPhotoReadSequence++;memberPhotoLoading=false;memberDraftPhoto='';renderMemberPreview();$('#member-photo-help').textContent='The bold initial will be used.'});
+$('#member-photo-file').addEventListener('change',()=>{const file=$('#member-photo-file').files[0];if(!file)return;const sequence=++memberPhotoReadSequence;memberPhotoLoading=false;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024){$('#member-photo-help').textContent='Choose a PNG, JPEG or WebP image no larger than 5 MB.';return}memberPhotoLoading=true;$('#member-photo-help').textContent='Reading your picture…';const reader=new FileReader();reader.onload=()=>{if(!$('#member-editor').open||sequence!==memberPhotoReadSequence)return;memberPhotoLoading=false;memberDraftPhoto=String(reader.result);renderMemberPreview();$('#member-photo-help').textContent='Picture selected locally. Nothing was uploaded.'};reader.onerror=()=>{if(sequence!==memberPhotoReadSequence)return;memberPhotoLoading=false;$('#member-photo-help').textContent='The picture could not be read. Try another file.'};reader.readAsDataURL(file)});
+$('#member-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#member-name').value.trim();if(!name){$('#member-name').setCustomValidity('Enter a display name.');$('#member-name').reportValidity();return}if(memberPhotoLoading){$('#member-photo-help').textContent='Wait for the picture to finish loading.';return}const member={id:editingMember||newId(),name,initial:$('#member-initial').value.trim(),photo:memberDraftPhoto};const i=householdMembers.findIndex(m=>m.id===editingMember);if(i>=0)householdMembers.splice(i,1,member);else householdMembers.push(member);renderMembers();fillMemberChoices();renderLists();renderFrameTasks();$('#member-editor').close();toast('Display identity saved for this session.')});
+$('#member-remove').addEventListener('click',()=>askRemove('Remove this display identity? Their demo tasks will be assigned to Anyone.',()=>{householdMembers=householdMembers.filter(m=>m.id!==editingMember);demoTasks.forEach(t=>{if(t.memberId===editingMember)t.memberId='anyone'});renderMembers();fillMemberChoices();renderLists();renderFrameTasks();$('#member-editor').close()}));
+// One current event and the earliest next event, bounded to the next 24 hours.
+function eventTimes(e){const start=fromKey(e.date),[h,m]=e.time.split(':').map(Number);start.setHours(h,m,0,0);return {start,end:new Date(start.getTime()+(e.duration||60)*60000)}}
+function temporalEvents(now=new Date()){
+ if(document.body.dataset.empty==='true')return {current:null,next:null};
+ const timed=events.map(event=>({event,...eventTimes(event)}));
+ const current=timed.filter(x=>x.start<=now&&now<x.end).sort((a,b)=>a.end-b.end)[0]?.event||null;
+ const next=timed.filter(x=>x.start>now&&x.start-now<=86400000).sort((a,b)=>a.start-b.start)[0]?.event||null;
+ return {current,next};
+}
+function eventState(e){const state=temporalEvents();return state.current?.id===e.id?'current':state.next?.id===e.id?'next':''}
+function highlightEvent(button,e){const state=eventState(e);if(!state)return;button.classList.add('event-'+state);button.append(make('span','event-state',state==='current'?'Current':'Next'))}
+function renderFrameAgenda(){const state=temporalEvents(),host=$('#frame-agenda');host.replaceChildren();if(state.current)host.append(make('p','', 'Current – '+state.current.title));if(state.next)host.append(make('p','', 'Next – '+state.next.title));host.hidden=!state.current&&!state.next}
+function refreshTemporalUI(){renderFrameAgenda();renderHomeAgenda();renderCalendar()}
+setInterval(refreshTemporalUI,30000);
+// Universal in-page keyboard. It is moved into the active modal's top layer.
+let touchTarget=null,touchBuffer='',touchSelection=false,touchShift=false,touchMode='letters',touchWriting=false,touchCaret=0,touchSelectionEnd=0;
+const touchKeyboard=$('#touch-keyboard');
+function editableTouchField(el){return el instanceof HTMLTextAreaElement||el instanceof HTMLInputElement&&!['hidden','file','range','checkbox','radio','color','button','submit','reset'].includes(el.type)}
+function targetLabel(el){return el.labels?.[0]?.textContent.trim()||el.getAttribute('aria-label')||el.placeholder||'Text'}
+function isStructuredField(){return touchTarget&&['date','time','number'].includes(touchTarget.type)}
+function paintTouchPreview(){const preview=$('#touch-keyboard-preview');preview.textContent=touchBuffer||' ';preview.classList.toggle('selected',touchSelection);$('#touch-keyboard-label').textContent=targetLabel(touchTarget).slice(0,70);$('#touch-keyboard-format').textContent=touchTarget.type==='date'?'YYYY-MM-DD':touchTarget.type==='time'?'24-hour HH:MM':touchTarget.type==='number'?'Number':''}
+function paintTouchKeys(){const host=$('#touch-keyboard-keys');host.replaceChildren();const numeric=['123','456','789','0-:.'];const symbols=['1234567890','!@#$%&*()','-_:;,.?/','+=[]\'"'];const letters=['qwertyuiop','asdfghjkl','zxcvbnm'];const rows=isStructuredField()?numeric:touchMode==='symbols'?symbols:letters;rows.forEach(chars=>{const row=make('div','touch-key-row');[...chars].forEach(char=>{const value=touchShift?char.toLocaleUpperCase():char,b=make('button','',value);b.type='button';b.dataset.touchChar=value;b.setAttribute('aria-label','Type '+value);b.addEventListener('click',()=>touchInsert(value));row.append(b)});host.append(row)});$$('[data-key-action="shift"],[data-key-action="mode"],[data-key-action="space"]').forEach(b=>b.hidden=isStructuredField());$('[data-key-action="shift"]').setAttribute('aria-pressed',String(touchShift));$('[data-key-action="mode"]').textContent=touchMode==='letters'?'123 / symbols':'ABC'}
+function openTouchKeyboard(target){if(!editableTouchField(target)||target.readOnly||target.disabled)return;target.setAttribute('inputmode','none');if(touchTarget!==target){touchTarget=target;touchBuffer=target.value;touchSelection=isStructuredField();touchCaret=target.selectionStart??touchBuffer.length;touchSelectionEnd=target.selectionEnd??touchCaret;touchMode=isStructuredField()?'symbols':'letters';$('#touch-keyboard-error').textContent=''}const modal=target.closest('dialog[open]');(modal||$('#parent-settings')).append(touchKeyboard);touchKeyboard.hidden=false;paintTouchKeys();paintTouchPreview()}
+function hideTouchKeyboard(){touchKeyboard.hidden=true;touchTarget=null;touchSelection=false}
+function commitTouchBuffer(){if(!touchTarget)return true;const target=touchTarget,value=touchBuffer;touchWriting=true;
+ if(isStructuredField()){
+  let normalized=value.trim();if(target.type==='time'&&/^\d{1,2}:\d{2}$/.test(normalized))normalized=normalized.padStart(5,'0');
+  target.value=normalized;const valid=normalized!==''?target.value===normalized:!target.required;
+  target.setCustomValidity(valid?'':'Enter a valid '+(target.type==='date'?'date as YYYY-MM-DD':target.type==='time'?'time as HH:MM':'number')+'.');
+  if(!valid){$('#touch-keyboard-error').textContent=target.validationMessage;touchWriting=false;return false}
+ }else{target.value=value;if(typeof target.setSelectionRange==='function'){try{target.setSelectionRange(touchCaret,touchSelectionEnd)}catch{}}}
+ target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));touchWriting=false;return true;
+}
+function touchInsert(char){if(!touchTarget)return;const max=touchTarget.maxLength>=0?touchTarget.maxLength:1000;const start=touchSelection?0:touchCaret,end=touchSelection?touchBuffer.length:touchSelectionEnd;const proposed=touchBuffer.slice(0,start)+char+touchBuffer.slice(end);if(proposed.length>max)return;touchBuffer=proposed;touchCaret=start+char.length;touchSelectionEnd=touchCaret;touchSelection=false;commitTouchBuffer();paintTouchPreview();if(touchShift&&!isStructuredField()){touchShift=false;paintTouchKeys()}}
+function touchAction(action){if(!touchTarget)return;
+ if(action==='done'){if(commitTouchBuffer()){if(!touchTarget.checkValidity()){$('#touch-keyboard-error').textContent=touchTarget.validationMessage;return}hideTouchKeyboard()}return}
+ if(action==='shift'){touchShift=!touchShift;paintTouchKeys();return}
+ if(action==='mode'){touchMode=touchMode==='letters'?'symbols':'letters';paintTouchKeys();return}
+ if(action==='select'){touchSelection=true;paintTouchPreview();return}
+ if(action==='clear'){touchBuffer='';touchCaret=0;touchSelectionEnd=0;touchSelection=false;commitTouchBuffer();paintTouchPreview();return}
+ if(action==='space'){touchInsert(' ');return}
+ if(action==='backspace'){const start=touchSelection?0:touchCaret,end=touchSelection?touchBuffer.length:touchSelectionEnd;const before=touchBuffer.slice(0,start),removeAt=start===end?before.length-[...before].slice(-1).join('').length:start;touchBuffer=touchBuffer.slice(0,removeAt)+touchBuffer.slice(end);touchCaret=removeAt;touchSelectionEnd=removeAt;touchSelection=false;commitTouchBuffer();paintTouchPreview()}
+}
+touchKeyboard.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$$('[data-key-action]').forEach(b=>b.addEventListener('click',()=>touchAction(b.dataset.keyAction)));
+document.addEventListener('focusin',e=>{if(editableTouchField(e.target))openTouchKeyboard(e.target)});
+document.addEventListener('pointerdown',e=>{if(editableTouchField(e.target))openTouchKeyboard(e.target);else if(!touchKeyboard.contains(e.target))hideTouchKeyboard()});
+document.addEventListener('input',e=>{if(e.target===touchTarget&&!touchWriting){touchBuffer=touchTarget.value;touchCaret=touchTarget.selectionStart??touchBuffer.length;touchSelectionEnd=touchTarget.selectionEnd??touchCaret;touchSelection=false;paintTouchPreview()}});
+document.addEventListener('click',e=>{if(e.target===touchTarget&&!isStructuredField()){touchCaret=touchTarget.selectionStart??touchBuffer.length;touchSelectionEnd=touchTarget.selectionEnd??touchCaret;touchSelection=false;paintTouchPreview()}});
+$$('dialog').forEach(dialog=>dialog.addEventListener('close',()=>{if(touchTarget&&dialog.contains(touchTarget))hideTouchKeyboard()}));
+document.addEventListener('submit',()=>{hideTouchKeyboard()});
+// Attach the keyboard to any future editable input through delegation.
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!touchKeyboard.hidden){e.preventDefault();hideTouchKeyboard()}});
+renderMembers();fillMemberChoices();renderHomeAgenda();renderCalendar();renderLists();renderHouse();paintWeather();syncFrameOptions();renderFrameTasks();renderFrameAgenda();
+
+</script></body></html>
+

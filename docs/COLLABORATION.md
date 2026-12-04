@@ -40,6 +40,6 @@ Do not put credentials, personal data, or private host addresses in handoff note
 
 ## Home-session starting prompt
 
-"Continue Cribbiler using https://github.com/kermyb123/Cribbiler/blob/codex/cribbiler-color-themes-20261203/CONTINUE_HERE.md. Read that handoff, AGENTS.md, the project brief, collaboration guide and current open PRs before making changes. Start from the user-confirmed Preview 3 and use a separate task branch. Preserve both sessions' work, keep previews visibly versioned, and save a handoff before stopping."
+"Continue Cribbiler from https://github.com/kermyb123/Cribbiler/blob/codex/cribbiler-preview7-20261204/CONTINUE_HERE.md and read docs/handoffs/2026-12-04-pi-home-transfer.md plus AGENTS.md, the current brief, collaboration guide and active PRs. This is a continuation on the same Pi 5, which I am bringing home from work. First help reconnect it to my home network; do not reflash. Trixie 64-bit Desktop and ReSpeaker v1 raw audio already work. HDMI remains the intended speaker output. The Pi itself will host the app; no additional Cribbiler server is required. Continue from approved Preview 7, preserve all prior work, use a separate branch for new changes and save a handoff. Backups to my NAS plus encrypted Google Drive copies and an SD restore test still need implementation."
 
-Read the branch explicitly while PRs remain unmerged; main alone does not contain the custom work at the time of this handoff.
+Read the explicit current branch while PRs remain unmerged; main alone does not contain the custom work. Fetch latest refs before continuing. Private network/account information belongs in private configuration/chat, not this public repository.

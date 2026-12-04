@@ -2,11 +2,13 @@
 
 Cribbiler is a personal family dashboard based on [The Burrow](https://github.com/theNetworkChuck/the-burrow). Retain the useful functionality while replacing the original graphics, theme, terminology, and layout. Preserve upstream license and attribution.
 
-## Confirmed decisions — December 3, 2026
+## Confirmed decisions — updated December 4, 2026
 
 - 27-inch landscape touch monitor. 1920 × 1080 is the initial design canvas; actual monitor model and native resolution remain unconfirmed.
-- Existing Raspberry Pi 5 with 8GB RAM will drive the browser, touch, microphone, speakers, and voice satellite.
-- Plan to host the Cribbiler application on a home server. Exact host and installation method remain to be confirmed.
+- Existing Raspberry Pi 5 with 8GB RAM and a 128GB microSD will host the Cribbiler backend, SQLite database and cache, as well as the browser/touch/voice satellite. A separate application server is optional and is not the selected plan.
+- Standard Raspberry Pi OS 64-bit Desktop / Trixie is installed. User confirmed aarch64 and kernel 6.18.65+rpt-rpi-2712. ReSpeaker 2-Mic HAT v1.0 direct ALSA recording/playback works with Seeed's v1-specific overlay.
+- HDMI is the intended default playback output for the audio-capable home/final monitor; HAT jack playback was a temporary workbench test. Microphone input is the HAT. Headphone-jack volume reset after reboot is unresolved/deferred; manual ALSA restore works.
+- User is moving the same Pi from work to home. Reconnect using its newly assigned home address; do not reflash. See docs/handoffs/2026-12-04-pi-home-transfer.md.
 - Home Assistant Cloud currently supplies speech-to-text.
 - Pocket TTS already runs on the Home Assistant server.
 - An existing LLM is connected for general requests. Its exact integration/pipeline configuration has not been inspected.
@@ -16,7 +18,7 @@ Cribbiler is a personal family dashboard based on [The Burrow](https://github.co
 ## Design status
 
 Clean modern styling with warm minimalist colors; explicit day/light and night/dark modes. UI references supplied December 3 favor clear card headers, readable status and weather, and large controls. Borrow their clarity without their dense all-in-one layouts.
-The current user-confirmed standalone prototype is `design/cribbiler/cribbiler-preview-3.html`. The user confirmed its note-contrast fix with "That worked." Earlier `home-draft.html` and `kitchen-hub-v2.html` are older iterations. Latest review is Preview 6 on `codex/cribbiler-preview6-20261204`; continue from that file while retaining Preview 3 as the earlier confirmed visual baseline. Read root `CONTINUE_HERE.md` for branch/PR status and the full work-to-home handoff.
+The user accepted `design/cribbiler/cribbiler-preview-7.html` as the beta design baseline. It is still a standalone prototype; the React production interface has not been ported or deployed. Preview 3 remains the earlier user-confirmed white-paper note fix. Earlier `home-draft.html` and `kitchen-hub-v2.html` are older iterations. Latest review is Preview 7 on `codex/cribbiler-preview7-20261204`; continue from that file while retaining Preview 3 as the earlier confirmed visual baseline. Read root `CONTINUE_HERE.md` for branch/PR status and the full work-to-home handoff.
 Primary use is an Immich photo display in the kitchen, shared by multiple household members. Core features: HA controls, calendar, tasks, shopping lists, voice, household information, and typed/finger-written messages.
 Navigation uses five labeled tabs; horizontal touch swipes are an additional path. Keep controls at least 64 × 64 CSS pixels at the 1920 × 1080 canvas, with 20px or larger body text. Prefer separate pages over crowding the home view.
 Idle behavior: full-screen photo slideshow, touch to return to the home page; adjustable idle and slide intervals. Suspend idle takeover while composing or using dialogs.
@@ -27,11 +29,11 @@ The user liked the clean prototype. Retain its current light/dark palette as Eve
 
 ## Next decisions
 
-1. Review the home prototype: hierarchy, palette, cards, and navigation.
-2. Confirm screen dimensions and main-screen priorities.
-3. Confirm app host and installation method.
-4. Inspect the existing HA Assist pipeline and selected microphone/speaker hardware.
-5. Implement the approved interface in React, then validate touch and voice on the Pi.
+1. Reconnect the existing Pi to the home network; verify SSH, HAT capture and actual HDMI speaker playback.
+2. Establish a recovery checkpoint and configure/test the agreed NAS/off-site backup plan.
+3. Confirm native/service installation details and inspect installed tools; selected host is the Pi 5 itself.
+4. Implement the approved Preview 7 interface in React with persistent data and parent authentication; follow AGENTS.md gates.
+5. Connect Immich, HA weather/devices and calendar individually; inspect/reuse existing Assist for voice. Validate the final monitor, touch and behind-screen acoustics.
 
 ## Scope boundaries
 
@@ -41,7 +43,7 @@ Do not reseed a real database or modify HA services as part of a visual change.
 
 ## Latest direction
 
-UI references have arrived, along with confirmed 27-inch size, day/night, touch-friendly navigation and idle slideshow requirements. Review the updated kitchen-hub prototype before wiring production React.
+Preview 7 is the accepted beta design baseline. The Pi OS and raw ReSpeaker audio setup have started; user is bringing the device home and continuing on another computer. Preserve current work and continue toward a Pi-hosted working app, not a separate-server requirement. Read the Pi transfer handoff before further setup.
 
 ## Color-theme prototype
 
@@ -73,3 +75,23 @@ Latest source: `design/cribbiler/cribbiler-preview-6.html`. The user likes the g
 These now work against browser-session demo data. Reminder cadence/duration joins palette/appearance in local preference persistence, but content still resets on reload. No production app wiring, authentication, live services, data reseeding or Pi setup. All earlier preview files remain unchanged.
 
 Fourteen isolated DOM interaction checks passed, including calendar/list CRUD, boundary/empty cases, frame cadence, Settings synchronization and palette selections; syntax and HTML ID/label checks passed. They used jsdom with canvas/dialog/timing shims and do not verify browser geometry or physical touch. Browser access failed in this environment. Review Preview 6 visually before porting to React. See `docs/handoffs/2026-12-04-preview-6.md`.
+
+
+## Touchscreen and household feedback — Preview 7
+
+Current source: `design/cribbiler/cribbiler-preview-7.html`. User requires an on-screen keyboard for editable fields. A shared in-page keyboard now handles text, numbers, date and time, inside the active modal or parent view; selects/sliders/file selection use their native touch controls. Physical/native touch behavior needs review.
+
+Task avatars represent people only. Parent Settings → Household manages display names, browser-local pictures, bold initial fallback/optional override and ordering. Assignments select those people or Anyone. Sample profiles are generic and session-only; display identities do not create login accounts. No real family images/data are committed.
+
+Current/next calendar items are highlighted and shown below frame weather. Events have a selectable duration, defaulting to one hour for existing demo data. Current is start-inclusive/end-exclusive; next is the earliest future start within 24 hours. Missing entries produce no frame line. If current events overlap, primary current is the one ending first. Local-clock preview logic refreshes every 30 seconds; live calendar timezone/all-day/recurrence semantics remain production work.
+
+House is room-first. Each room has two configurable quick controls and an expanded all-device view. Compact sidebar shortcuts filter devices by type across rooms; expanded controls demonstrate dimmers, fans, thermostats, media and other devices, including rooms with 5+ devices. No real HA commands or mappings.
+
+Fourteen local DOM checks and source/HTML validation pass; no rendered browser/Pi/physical-touch audit. Earlier versions remain intact. User should review keyboard geometry, profile setup and House hierarchy before production wiring. See `docs/handoffs/2026-12-04-preview-7.md`.
+
+
+## Performance, recovery and mounting — December 4
+
+Start with the working standard Trixie Desktop image, then measure responsiveness and trim unnecessary applications/startup services without breaking touch/browser/audio support. User wants smooth/fast operation and a clean monitor face. Pi/HAT will mount behind the screen; discreet mic openings/edge placement and possible separate positioning are proposals requiring real acoustic testing. No enclosure or far-field/echo/fan-noise measurements are complete.
+
+Home NAS is the planned daily backup destination; encrypted Google Drive copies provide off-site recovery, with milestone offline SD images and a restore test on a spare card. These are requirements/plans only: no backup automation, NAS/Drive configuration, image or restore validation exists yet. Keep private credentials/data/recordings out of Git. Full Pi transfer details are in `docs/handoffs/2026-12-04-pi-home-transfer.md`.
