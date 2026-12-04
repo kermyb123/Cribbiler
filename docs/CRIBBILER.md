@@ -16,7 +16,7 @@ Cribbiler is a personal family dashboard based on [The Burrow](https://github.co
 ## Design status
 
 Clean modern styling with warm minimalist colors; explicit day/light and night/dark modes. UI references supplied December 3 favor clear card headers, readable status and weather, and large controls. Borrow their clarity without their dense all-in-one layouts.
-The current user-confirmed standalone prototype is `design/cribbiler/cribbiler-preview-3.html`. The user confirmed its note-contrast fix with "That worked." Earlier `home-draft.html` and `kitchen-hub-v2.html` are older iterations; start further fine-tuning from Preview 3. Read root `CONTINUE_HERE.md` for branch/PR status and the full work-to-home handoff.
+The current user-confirmed standalone prototype is `design/cribbiler/cribbiler-preview-3.html`. The user confirmed its note-contrast fix with "That worked." Earlier `home-draft.html` and `kitchen-hub-v2.html` are older iterations. Latest review is Preview 6 on `codex/cribbiler-preview6-20261204`; continue from that file while retaining Preview 3 as the earlier confirmed visual baseline. Read root `CONTINUE_HERE.md` for branch/PR status and the full work-to-home handoff.
 Primary use is an Immich photo display in the kitchen, shared by multiple household members. Core features: HA controls, calendar, tasks, shopping lists, voice, household information, and typed/finger-written messages.
 Navigation uses five labeled tabs; horizontal touch swipes are an additional path. Keep controls at least 64 × 64 CSS pixels at the 1920 × 1080 canvas, with 20px or larger body text. Prefer separate pages over crowding the home view.
 Idle behavior: full-screen photo slideshow, touch to return to the home page; adjustable idle and slide intervals. Suspend idle takeover while composing or using dialogs.
@@ -64,3 +64,12 @@ Only palette/appearance persist. Connection samples, household choices and timin
 ## Photo frame refinement — Preview 5
 
 Latest review source is `design/cribbiler/cribbiler-preview-5.html`, derived from Preview 4. Requested clock/date reduction is 30% (105 → 73.5px clock; 27 → 18.9px date). Photo-frame daily high/low is below the date, currently explicitly labeled sample weather (36°F / 24°F), pending live HA weather. The touch hint is 50% smaller in text/padding and 40% more transparent (opacity 0.6); full-frame touch/click behavior remains. Prior previews, notes, palettes and Parent Settings are retained. Static checks pass; browser appearance and physical touch remain unverified.
+
+
+## Everyday tools — Preview 6, December 4
+
+Latest source: `design/cribbiler/cribbiler-preview-6.html`. The user likes the general home layout; preserve it. New requested prototype features: brighter Bright Morning; smaller bold photo-frame clock above date and six weather condition icons after high/low; glance items open Day calendar; Day/Week/Month calendar with editable events; task icon selection and editing; independently named store shopping lists; pending-task cards after a selectable number of photos; six handwriting colors; swipeable room/device cards with an approximately 80/20 controls/weather split.
+
+These now work against browser-session demo data. Reminder cadence/duration joins palette/appearance in local preference persistence, but content still resets on reload. No production app wiring, authentication, live services, data reseeding or Pi setup. All earlier preview files remain unchanged.
+
+Fourteen isolated DOM interaction checks passed, including calendar/list CRUD, boundary/empty cases, frame cadence, Settings synchronization and palette selections; syntax and HTML ID/label checks passed. They used jsdom with canvas/dialog/timing shims and do not verify browser geometry or physical touch. Browser access failed in this environment. Review Preview 6 visually before porting to React. See `docs/handoffs/2026-12-04-preview-6.md`.
