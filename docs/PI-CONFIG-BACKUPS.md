@@ -6,7 +6,7 @@ Run `tools/Backup-CribbilerPi.ps1` from an interactive PowerShell terminal on th
 
 - Windows OpenSSH `ssh.exe` and `scp.exe`, and `tar.exe`.
 - The PC must be able to SSH to the Pi. Use the actual home address privately as a parameter; do not put it in Git.
-- The normal Pi account must be able to run the collector through `sudo -n`. If it requires a password, the script fails clearly; do not change sudo permissions as a shortcut.
+- The normal Pi account must be allowed to run sudo. Collection requests an SSH terminal so sudo can prompt for the Pi account password. Do not enable Windows sudo or change Pi sudo permissions. Collector metadata is redirected on the Pi and downloaded separately, keeping password prompts visible.
 - Writable backup destination, default `D:\\Cribbiler-Backups`. A UNC share can be supplied instead.
 - Interactive SSH passwords are prompted as needed, never saved in the helper. Normal host-key checking remains in effect.
 

@@ -4,7 +4,7 @@ Creates and verifies a selected boot/audio configuration checkpoint from a Pi.
 .DESCRIPTION
 Run on your own Windows PC in an interactive PowerShell terminal. Requires
 OpenSSH ssh/scp and tar. Passwords are prompted by SSH, never stored here.
-The Pi account must be able to run the read-only collector with sudo -n.
+The Pi account must be allowed to run sudo; its password is prompted on the Pi.
 This is NOT a whole-card image or an application/database backup.
 .EXAMPLE
 .\Backup-CribbilerPi.ps1 -PiHost YOUR_PI_ADDRESS -BackupRoot D:\Cribbiler-Backups
@@ -152,10 +152,14 @@ try {
 
     $phase = 'collecting selected Pi configuration'
     Write-Host 'Collecting selected boot/audio files; this does not change their settings.'
-    & ssh.exe -p $Port $target "sudo -n bash ~/$remoteName" > $resultFile
+    Write-Host 'Enter the Pi password again at the sudo prompt if requested.'
+    & ssh.exe -tt -p $Port $target "sudo bash ~/$remoteName > ~/$remoteName.result"
     if ($LASTEXITCODE -ne 0) {
-        throw 'Collector failed. If sudo requested a password, stop and report that error; do not change sudo permissions.'
+        throw 'Collector failed. Check the Pi sudo error above; do not change sudo permissions.'
     }
+    $phase = 'downloading collector result'
+    & scp.exe -P $Port ('{0}:{1}.result' -f $target, $remoteName) $resultFile
+    if ($LASTEXITCODE -ne 0) { throw 'Collector result download failed.' }
     $result = Get-Content -LiteralPath $resultFile -Raw
     $archiveMatch = [regex]::Match($result, '(?m)^CRIBBILER_ARCHIVE=(/[^\r\n]+)\r?$')
     $hashMatch = [regex]::Match($result, '(?m)^CRIBBILER_SHA256=([a-fA-F0-9]{64})\r?$')
