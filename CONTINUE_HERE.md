@@ -1,6 +1,6 @@
 # Continue Cribbiler here
 
-Updated December 3, 2026, at the work-to-home handoff.
+Updated December 3, 2026, after the home-session parent Settings prototype.
 
 ## Important: choose the right branch
 
@@ -15,7 +15,17 @@ Read this file from **codex/cribbiler-color-themes-20261203** and fetch the curr
 Reading only main will show the upstream app and miss our work. PR #2 contains PR #1's work by ancestry.
 When integration is appropriate, integrate kickoff first, then retarget #2 to main and inspect the resulting diff. Merging does not deploy anything.
 
-## Start with the confirmed working preview
+## Latest review preview: Preview 4
+
+[design/cribbiler/cribbiler-preview-4.html](design/cribbiler/cribbiler-preview-4.html) adds the agreed unified parent Settings concept on `codex/cribbiler-home-continuation-20261203`, based on color-themes commit `f379bfd37a56e735d4c077aa680f2050d7606d6d`. Preview 3 remains the last user-confirmed visual baseline and is unchanged. Continue Settings iteration from Preview 4; do not treat its layout as user-approved yet.
+
+Access: top-right gear opens Quick display settings; Parent settings opens Connections, Household and Display. The same file supports a direct `#parent-settings/connections` address and responsive parent layout. Production will require a signed-in parent; this standalone prototype is explicitly open and has no authentication.
+
+Connections demonstrate sample setup and success/unavailable/access-denied test outcomes for HA, Immich, Google Calendar and existing HA voice. Tests are simulations with no network calls or credentials. Household choices are session-only and do not change the wall data. Display settings update the preview; only palette/appearance persist in this browser. Settings suspend idle slideshow entry. No live integrations or production changes.
+
+Validation: JavaScript syntax, unique IDs, label references, network-dependency scan and parent idle guard passed. Preview 3 source compared unchanged. Browser policy blocked opening the local HTML file; Preview 4 has not been visually or interactively browser-tested. Phone/touch and production verification also remain unrun. See [the Settings handoff](docs/handoffs/2026-12-03-parent-settings-preview-4.md).
+
+## Last user-confirmed working preview
 
 **Current source: [design/cribbiler/cribbiler-preview-3.html](design/cribbiler/cribbiler-preview-3.html).**
 
@@ -67,7 +77,7 @@ Production Bun checks were not run because the source changes are standalone pro
 1. Read AGENTS.md, docs/CRIBBILER.md, docs/COLLABORATION.md and relevant docs/handoffs/ on the current branch. Inspect open PRs/current commits.
 2. Start further visual fine-tuning from **cribbiler-preview-3.html**. Do not rebuild the look from upstream.
 3. Use a new task branch based on the latest color-themes branch (or main after it has actually integrated). Preserve other sessions' work; do not force-push or overwrite remote changes.
-4. Make the next delivered preview a distinct filename/version (e.g. Preview 4), with visible version identification. Update this entry point and the project brief to the new canonical preview.
+4. Make the next delivered preview a distinct filename/version (next: Preview 5), with visible version identification. Update this entry point and the project brief to the new canonical preview.
 5. Keep changes reviewable. The user is not experienced with Git; manage routine branch/PR work and explain outcomes simply.
 6. Continue visual iteration with the user. Before connecting services, confirm installation host and inspect available HA/Immich/calendar interfaces. Do not reseed real data or publish credentials.
 7. Commit/push checkpoints and a uniquely named handoff before switching computers.
