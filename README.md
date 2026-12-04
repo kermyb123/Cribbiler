@@ -1,6 +1,6 @@
 # Cribbiler
 
-**Continuing from another computer? Start with [CONTINUE_HERE.md](CONTINUE_HERE.md). Latest Settings review: [Preview 4](design/cribbiler/cribbiler-preview-4.html), on `codex/cribbiler-home-continuation-20261203`. Last user-confirmed visual baseline: [Preview 3](design/cribbiler/cribbiler-preview-3.html). Custom work is on the color-themes branch until PRs #1 and #2 integrate.**
+**Continuing from another computer? Start with [CONTINUE_HERE.md](CONTINUE_HERE.md). Latest review: [Preview 5](design/cribbiler/cribbiler-preview-5.html) (photo-frame refinements and Parent Settings), on `codex/cribbiler-home-continuation-20261203`. Last user-confirmed visual baseline: [Preview 3](design/cribbiler/cribbiler-preview-3.html). Custom work is on the color-themes branch until PRs #1 and #2 integrate.**
 
 A personal family wall dashboard, built on [The Burrow](https://github.com/theNetworkChuck/the-burrow).
 

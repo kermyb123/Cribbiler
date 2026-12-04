@@ -59,3 +59,8 @@ The user agreed to one parent Settings area with Connections, Household and Disp
 Latest review source: `design/cribbiler/cribbiler-preview-4.html`, derived from unchanged Preview 3 on `codex/cribbiler-home-continuation-20261203`. Preview 3 remains the last user-confirmed visual baseline. Parent Settings has responsive phone/desktop CSS, sample service setup and simulated test outcomes, sample household visibility choices, and synchronized display controls. Real album discovery, credentials, Google authorization, HA entity discovery, voice pairing and authentication remain production work. Do not assume the underlying integrations are wired to the new screen.
 
 Only palette/appearance persist. Connection samples, household choices and timing controls reset on reload; household choices do not alter wall content. No service calls, microphone access or secrets are used. Preview 4 passed static checks but local browser navigation was blocked by browser policy, so visual/interactive validation remains pending.
+
+
+## Photo frame refinement — Preview 5
+
+Latest review source is `design/cribbiler/cribbiler-preview-5.html`, derived from Preview 4. Requested clock/date reduction is 30% (105 → 73.5px clock; 27 → 18.9px date). Photo-frame daily high/low is below the date, currently explicitly labeled sample weather (36°F / 24°F), pending live HA weather. The touch hint is 50% smaller in text/padding and 40% more transparent (opacity 0.6); full-frame touch/click behavior remains. Prior previews, notes, palettes and Parent Settings are retained. Static checks pass; browser appearance and physical touch remain unverified.

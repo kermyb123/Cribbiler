@@ -15,7 +15,13 @@ Read this file from **codex/cribbiler-color-themes-20261203** and fetch the curr
 Reading only main will show the upstream app and miss our work. PR #2 contains PR #1's work by ancestry.
 When integration is appropriate, integrate kickoff first, then retarget #2 to main and inspect the resulting diff. Merging does not deploy anything.
 
-## Latest review preview: Preview 4
+## Latest review preview: Preview 5
+
+[design/cribbiler/cribbiler-preview-5.html](design/cribbiler/cribbiler-preview-5.html) continues Preview 4 with the requested photo-frame refinement: time and date at 70% of their prior font size, a clearly labeled sample daily high/low, and a touch hint at half its prior font/padding size and 60% opacity. The whole frame remains the return-to-home target. Real daily temperatures require Home Assistant weather integration; none is configured. Prior previews remain unchanged.
+
+JavaScript syntax and static size/opacity/ID/handler checks passed. No browser visual or physical touch validation completed; the earlier local-file browser restriction still applies. See [the photo-frame handoff](docs/handoffs/2026-12-03-photo-frame-preview-5.md). Next delivered revision should be Preview 6.
+
+## Parent Settings baseline: Preview 4
 
 [design/cribbiler/cribbiler-preview-4.html](design/cribbiler/cribbiler-preview-4.html) adds the agreed unified parent Settings concept on `codex/cribbiler-home-continuation-20261203`, based on color-themes commit `f379bfd37a56e735d4c077aa680f2050d7606d6d`. Preview 3 remains the last user-confirmed visual baseline and is unchanged. Continue Settings iteration from Preview 4; do not treat its layout as user-approved yet.
 
@@ -77,7 +83,7 @@ Production Bun checks were not run because the source changes are standalone pro
 1. Read AGENTS.md, docs/CRIBBILER.md, docs/COLLABORATION.md and relevant docs/handoffs/ on the current branch. Inspect open PRs/current commits.
 2. Start further visual fine-tuning from **cribbiler-preview-3.html**. Do not rebuild the look from upstream.
 3. Use a new task branch based on the latest color-themes branch (or main after it has actually integrated). Preserve other sessions' work; do not force-push or overwrite remote changes.
-4. Make the next delivered preview a distinct filename/version (next: Preview 5), with visible version identification. Update this entry point and the project brief to the new canonical preview.
+4. Make the next delivered preview a distinct filename/version (next: Preview 6), with visible version identification. Update this entry point and the project brief to the new canonical preview.
 5. Keep changes reviewable. The user is not experienced with Git; manage routine branch/PR work and explain outcomes simply.
 6. Continue visual iteration with the user. Before connecting services, confirm installation host and inspect available HA/Immich/calendar interfaces. Do not reseed real data or publish credentials.
 7. Commit/push checkpoints and a uniquely named handoff before switching computers.
