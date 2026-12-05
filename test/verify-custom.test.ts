@@ -52,6 +52,19 @@ describe('ISC-27, ISC-48, ISC-50 verify-custom customization & documentation val
     }
   });
 
+  test('public Pi templates do not allow private deployment files beside them', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'verify-pi-templates-'));
+    try {
+      const dir = join(tmp, 'deploy', 'raspberry-pi');
+      mkdirSync(dir, {recursive:true});
+      for (const name of ['README.md','KIOSK.md','cribbiler-kiosk.sh','cribbiler.service','labwc-autostart'])
+        writeFileSync(join(dir,name), 'generic public template');
+      expect(verifyMediaClean(tmp)).toEqual([]);
+      writeFileSync(join(dir, 'private.env'), 'not public');
+      expect(verifyMediaClean(tmp).some(issue => issue.message.includes('deploy'))).toBe(true);
+    } finally { rmSync(tmp, {recursive:true,force:true}); }
+  });
+
   test('verifyFamilyJson validates data/family.local.json when present and accepts parent/child roles', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'verify-family-local-'));
     try {

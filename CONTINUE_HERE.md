@@ -1,5 +1,15 @@
 # Continue Cribbiler here
 
+## Latest application checkpoint: Preview 7 integration review
+
+Continue from `codex/preview7-integration-20261204`, based on the complete Pi kiosk/profile branch at `5855bc962450790db16e80f450662b1f8894a569`. The React review screen is `/panel/cribbiler`; the running Pi still uses the original `/panel`. Do not change the kiosk URL or reseed its database as part of fetching this branch.
+
+Read [the integration handoff](docs/handoffs/2026-12-04-preview7-integration.md) for implemented features, verification limitations, the remaining HA/voice work and safe Pi review steps. All earlier previews and deployment/audio work are retained. The new household module exports/restores its persistent lists, messages and presentation profiles; it reuses original tasks/PINs, calendar and mapped-device APIs.
+
+The latest user direction is recorded in [the project brief](docs/CRIBBILER.md): demo the dashboard first, then agree a core-feature inventory and remove unused inherited subsystems/tests/dependencies and consolidate Git work. Preserve per-person task PINs, On this day memories and birthday countdowns. Optional holiday/birthday animations are future review items. Aim for a dependable Christmas 2026 beta.
+
+This is a review checkpoint, not a claim that live integrations or deployment are complete. Direct assistant SSH remains blocked. A Linux/Pi verification run and physical touchscreen review remain necessary before switching the kiosk.
+
 ## Latest Pi checkpoint: automatic startup confirmed
 
 User confirmed the configured Pi rebooted successfully into the full-screen dashboard without the keyring prompt after applying `codex/pi-kiosk-profile-20261204`. Continue from this branch (stacked above service/kiosk/motion/backup branches), rather than main or the older Preview 7 branch alone. All earlier preview work remains preserved.

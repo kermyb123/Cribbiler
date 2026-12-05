@@ -313,11 +313,22 @@ function mediaHasCameraExifOrGps(filePath: string): string | null {
   return null;
 }
 
+function publicPiTemplatesOnly(dir: string): boolean {
+  if (!existsSync(dir)) return false;
+  const children = readdirSync(dir, {withFileTypes:true});
+  if (children.length !== 1 || children[0]?.name !== 'raspberry-pi' || !children[0].isDirectory()) return false;
+  const allowed = new Set(['README.md','KIOSK.md','cribbiler-kiosk.sh','cribbiler.service','labwc-autostart']);
+  const files = readdirSync(join(dir, 'raspberry-pi'), {withFileTypes:true});
+  return files.length === allowed.size && files.every(file => file.isFile() && allowed.has(file.name));
+}
+
 export function verifyMediaClean(rootDir = REPO_ROOT): VerifyIssue[] {
   const issues: VerifyIssue[] = [];
 
   for (const rel of FORBIDDEN_PRIVATE_PATHS) {
     const full = join(rootDir, rel);
+    // The fork tracks five generic Pi install templates; every other deployment path remains private.
+    if (rel === 'deploy' && publicPiTemplatesOnly(full)) continue;
     if (existsSync(full) && statSync(full)) {
       issues.push({
         check: 'media',

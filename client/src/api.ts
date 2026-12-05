@@ -2163,6 +2163,7 @@ export type PensieveWallYearDay = { status: PensieveStatus; date: string; year: 
 
 /** Every module's home widget, keyed by module id. A missing key is a module this person cannot read. */
 export type HomeWidgets = {
+  cribbiler?: { messages: number };
   christmas?: ChristmasWidget;
   pensieve?: PensieveWidget;
   gringotts?: GringottsWidget | null;

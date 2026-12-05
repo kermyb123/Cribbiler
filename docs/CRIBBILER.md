@@ -1,5 +1,17 @@
 # Cribbiler project brief
 
+## Planned cleanup after the designed dashboard is integrated
+
+First deliver the approved dashboard with persistent data, parent access controls and the existing Pi setup preserved. Then restate the core product: Home/photo frame, Day/Week/Month calendar, people-assigned tasks, named shopping lists, typed/drawn messages, room-first home/media controls, voice, parent/display settings and recovery. Review inherited capabilities with the user before retiring them. Remove obsolete code, screens, tests and dependencies together, consolidate superseded previews/docs and simplify the stacked branch/PR chain after integration. Retain useful Git history, upstream attribution and verified recovery points. Do not delete features or restructure the repository during the dashboard port.
+
+## Remember for the next product review — December 4
+
+Target a dependable household beta for Christmas 2026. User wants to consider these after demoing the integrated dashboard: retain per-person PINs for task check-off; an explicit On this day photo view restricted to the same calendar day in past years; countdowns to the next important family birthdays; and optional animated themes for Christmas, New Year, Easter, July 4, Halloween, Thanksgiving and birthdays. Preserve the inherited PIN/photo-history/birthday-countdown capabilities during cleanup. Seasonal animations should be opt-in, respect reduced-motion preferences and be measured on the Pi. These theme requests are recorded future work, not claims of implemented themes or authorization to guess real birthdays/household data.
+
+## Current integration review
+
+`codex/preview7-integration-20261204` adds the React review route `/panel/cribbiler`, persistent store lists/messages/household presentation profiles and parent settings, using the existing calendar, task PIN and mapped-device APIs. Original `/panel`, previews, data and installed Pi startup are retained. This checkpoint is not installed on the Pi. HA discovery/advanced device controls, external service pairing and voice pairing are still work ahead. See the [integration handoff](handoffs/2026-12-04-preview7-integration.md); older prototype-only status below is historical.
+
 Cribbiler is a personal family dashboard based on [The Burrow](https://github.com/theNetworkChuck/the-burrow). Retain the useful functionality while replacing the original graphics, theme, terminology, and layout. Preserve upstream license and attribution.
 
 ## Confirmed decisions — updated December 4, 2026
