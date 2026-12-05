@@ -1,0 +1,7 @@
+#!/bin/sh
+# Retain the distribution's desktop startup rather than replacing its contents.
+if [ -r /etc/xdg/labwc/autostart ]; then
+    /bin/sh /etc/xdg/labwc/autostart
+fi
+# Cribbiler backend is a separate system service.
+"$HOME/.local/bin/cribbiler-kiosk" >> "$HOME/.config/cribbiler/kiosk.log" 2>&1 &
