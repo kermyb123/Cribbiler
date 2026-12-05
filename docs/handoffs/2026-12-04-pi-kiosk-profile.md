@@ -1,0 +1,15 @@
+# Dedicated wall browser profile without keyring
+
+Branch codex/pi-kiosk-profile-20261204, based on ec6989f25d159bfd130a8ca023d8b41bdcfc040e. Prior work preserved. Backend service remains active/enabled and previously passed disconnect/reboot checks. User reported kiosk browser opened after reboot but requested keyring unlock; they unlocked it, then explicitly stated they do not need keyring for this device.
+
+Updated the tracked kiosk launcher to use ~/.config/cribbiler/kiosk-profile and --password-store=basic. Password saving and credential auto-sign-in initially disabled via first-run Preferences JSON; normal browser profile/passwords/cookies are not copied, modified or deleted. Basic is Chromium's plain-text password backend, not keyring encryption; directory/private-file permissions protect the kiosk profile. No managed global policy or desktop keyring removal. Pi SSH/login credentials and app authentication are unchanged. Browser-local display preferences start fresh in the new profile; backend data is unchanged.
+
+Added a guarded updater for the existing installed launcher. It syntax-checks the candidate, requires the normal pi account/known checkout, refuses symlinks and unrelated installed changes, compares against the original immutable Git snapshot, saves a unique backup then installs the new launcher without sudo. User/system labwc startup unchanged. Fresh installs also use the new tracked launcher through the existing installer.
+
+Validation: official Chromium Linux password storage docs confirm --password-store=basic; current preference source confirms credentials_enable_service=false disables password saving. First-run JSON parsed successfully and both credential flags verified false in the assistant runtime. Runtime shell syntax check runs on Pi before update. No Chromium/Pi execution by assistant; no password-free reboot success yet claimed. Full unchanged application suite already passed 3507 tests and need not rerun for this deployment-only revision.
+
+Next: user fast-forwards the profile branch onto clean Pi branch; bash tools/update-pi-kiosk-profile.sh; reboot. Confirm dashboard appears without keyring prompt and touch works. If a prompt remains, identify the requesting process/profile rather than removing all keyrings. Keep project and installed launcher aligned via tracked updater. Record the observed result. Production UI still original; Preview 7 integration, screen resolution, final acoustics and scheduled private backups remain outstanding.
+
+## Device verification complete
+
+After the profile update and reboot, user reported it worked perfectly. Full-screen browser startup without the keyring prompt is now user-confirmed on this Pi. Backend service/desktop kiosk are operational. This confirms startup, not exhaustive touch/graphics/acoustics validation or integration of Preview 7. Root CONTINUE_HERE.md now leads with this checkpoint and the correct continuation branch. No repeated application suite was run for this deployment-only confirmation.
