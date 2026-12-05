@@ -41,21 +41,43 @@ try {
     const inputFrames = frames(input);
     if (inputFrames !== seconds * 30) throw new Error('Unexpected synthetic source length.');
     console.log(`Source: ${seconds}s, ${inputFrames} frames; expected loop: ${inputFrames * 2 - 2}.`);
-    for (const normalize of [false, true]) {
-      const output = join(dir, `output-${seconds}-${normalize}.mp4`);
+    const base = ffmpegArgs(ffmpeg, input, join(dir, 'unused.mp4'));
+    const filterIndex = base.indexOf('-vf') + 1;
+    const codecIndex = base.indexOf('-c:v');
+    const graph = base[filterIndex]!;
+    const splitIndex = graph.indexOf(',split[forward][back]');
+    if (filterIndex < 1 || codecIndex < 0 || splitIndex < 0 ||
+        !graph.endsWith('concat=n=2:v=1:a=0')) {
+      throw new Error('App graph changed; stopping diagnostic.');
+    }
+    const pre = graph.slice(0, splitIndex);
+    // Count raw frames before H.264/MP4 or automatic output frame dropping.
+    for (const [label, filter] of [
+      ['FPS stage', pre],
+      ['Reverse interior', pre + ',trim=start_frame=1,setpts=PTS-STARTPTS,reverse,trim=start_frame=1,setpts=PTS-STARTPTS'],
+      ['Joined filter', graph],
+    ]) {
+      const argv = base.slice(0, codecIndex);
+      argv[filterIndex] = filter!;
+      argv.push('-c:v', 'rawvideo', '-fps_mode', 'passthrough', '-f', 'framehash', '-');
+      const lines = run(argv).split('\n').filter(line => line.trim() && !line.startsWith('#'));
+      console.log(`  ${label}: ${lines.length} raw frames`);
+    }
+    const variants = [
+      { label: 'Current app', suffix: '', options: [] },
+      { label: 'Even timestamps', suffix: ',setpts=N/(30*TB)', options: [] },
+      { label: 'Passthrough', suffix: '', options: ['-fps_mode', 'passthrough'] },
+      { label: 'Explicit CFR 30', suffix: '', options: ['-r', '30', '-fps_mode', 'cfr'] },
+      { label: 'Exact clock + passthrough', suffix: ',settb=1/30,setpts=N',
+        options: ['-r', '30', '-enc_time_base', '1:30', '-fps_mode', 'passthrough'] },
+    ];
+    for (const [index, variant] of variants.entries()) {
+      const output = join(dir, `output-${seconds}-${index}.mp4`);
       const argv = ffmpegArgs(ffmpeg, input, output);
-      if (normalize) {
-        const filterIndex = argv.indexOf('-vf') + 1;
-        const suffix = 'concat=n=2:v=1:a=0';
-        if (filterIndex < 1 || !argv[filterIndex]?.endsWith(suffix)) {
-          throw new Error('Filter differs from the reviewed source; stopping diagnostic.');
-        }
-        // The candidate exists only in this subprocess argument array.
-        // Count-based PTS leaves the forward/reverse frame order untouched.
-        argv[filterIndex] += ',setpts=N/(30*TB)';
-      }
+      argv[filterIndex] += variant.suffix;
+      argv.splice(argv.length - 1, 0, ...variant.options);
       run(argv);
-      console.log(`  ${normalize ? 'Even timestamps' : 'Current app'}: ${frames(output)} frames`);
+      console.log(`  ${variant.label}: ${frames(output)} encoded frames`);
     }
   }
 } finally {
