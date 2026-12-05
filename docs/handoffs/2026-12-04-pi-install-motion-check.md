@@ -20,3 +20,7 @@ Added tools/check-motion-timestamps.ts. Uses the app's ffmpegArgs with synthetic
 Assistant has not run this diagnostic: Bun/FFmpeg are unavailable in this Windows execution environment, and direct SSH remains unavailable. User should fast-forward the clean Pi branch from this diagnostic branch and run bun tools/check-motion-timestamps.ts. If the working tree has changes or fast-forward fails, stop and inspect; never reset/discard. No production verification gates are claimed for this diagnostic-only change.
 
 Next: inspect the two variant counts; if candidate is correct, propose a minimal production change, retain frame order/count regression tests, run focused motion tests and normal gates. Then continue initial app startup and approved Preview 7 integration. Main and PRs #1-6 remain unchanged/unmerged.
+
+## First device diagnostic result
+
+The user ran the diagnostic on the Pi. Current and setpts-only variants both produced 57 frames for the 30-frame source and 177 for the 90-frame source. This rules out the proposed timestamp-only repair as sufficient; no production change was made. Extended the same diagnostic to count frames after fps/scale, in the reversed interior and after concat via raw framehash output, then compare H.264 output sync modes (default, passthrough, explicit CFR and exact clock/passthrough). This expanded device check remains pending. No full-suite rerun is needed until there is a justified production repair.
