@@ -1,5 +1,12 @@
 # Continue Cribbiler here
 
+## New canonical project: Cribbiler Core
+
+Continue new development in [Cribbiler-Core](https://github.com/kermyb123/Cribbiler-Core), foundation branch `codex/core-foundation-20261205` / [PR #1](https://github.com/kermyb123/Cribbiler-Core/pull/1). This fork remains the reference and working Pi rollback. The user created the new repository and approved fresh household setup after verified recovery. Read the new project's continuation notes and delivery plan before work.
+
+The required work is tracked in [core issues #2–#8](https://github.com/kermyb123/Cribbiler-Core/issues). One custom animated Christmas theme is REQUIRED, superseding earlier notes that deferred all holiday effects. Copilot was successfully assigned [the isolated Christmas mockup](https://github.com/kermyb123/Cribbiler-Core/issues/8); no React integration before visual approval. The new foundation passed local tests/build and Linux CI. PIN enrollment, UI extraction and feature setup are still implementation work. Nothing has been cleared or deployed on the Pi.
+
+
 ## Latest direction: clean Cribbiler core
 
 The user approved a new repository, keeping this fork as reference, and a fresh household after a verified backup and restore test. Use [the core delivery plan](docs/CRIBBILER-CORE-PLAN.md): photos, messages/voice memos, calendar, tasks/shopping, usable settings and UI polish are the beta core; HA and LLM are secondary. PIN-based household/parent access replaces inherited usernames/passwords in the new core. No live data has been reset.
