@@ -1,5 +1,20 @@
 # Continue Cribbiler here
 
+## Latest Pi checkpoint: automatic startup confirmed
+
+User confirmed the configured Pi rebooted successfully into the full-screen dashboard without the keyring prompt after applying `codex/pi-kiosk-profile-20261204`. Continue from this branch (stacked above service/kiosk/motion/backup branches), rather than main or the older Preview 7 branch alone. All earlier preview work remains preserved.
+
+- Native backend `cribbiler.service` runs as pi from /home/pi/Cribbiler, survives SSH disconnect and starts at boot.
+- labwc startup preserves the system desktop startup and launches Chromium after the local API is ready.
+- Dedicated kiosk profile uses the basic password backend with password saving initially off; existing normal Chromium profile/keyring and OS/SSH credentials retained. See [profile handoff](docs/handoffs/2026-12-04-pi-kiosk-profile.md).
+- Bun 1.4.5, Chromium 156 on Trixie. Frozen dependencies and initial verify-custom/build passed. Full app suite after the FFmpeg output-cadence fix: **3507 pass, 0 fail**, 478.95 seconds. Both real video-loop regressions and frame ordering passed.
+- Selected configuration backup verified on PC. User reports offline SD image created; explicit full-image verification/spare-card restore remains unestablished. NAS/off-site/scheduled app-data backups are still pending.
+- Current smaller monitor supports touch. Native resolution, detailed touch workflows, final monitor/readability and behind-screen microphone acoustics still need checking.
+- The running production interface is **the original Burrow UI**. Approved Preview 7 remains the Cribbiler design baseline awaiting React/persistent-data/auth integration; automatic startup is not completion of that integration.
+
+See [backend service](docs/handoffs/2026-12-04-pi-backend-service.md), [kiosk startup](docs/handoffs/2026-12-04-pi-kiosk-startup.md), [motion repair](docs/handoffs/2026-12-04-pi-motion-cfr.md) and [Pi runtime/test investigation](docs/handoffs/2026-12-04-pi-install-motion-check.md). User favors practical product progress and proportional testing; avoid repeated full-suite runs for deployment-only edits. Keep future changes on a separate branch and update the actual Pi through Git and reviewed installed-file updates.
+
+
 Updated December 4, 2026, at the Pi work-to-home transfer.
 
 ## Home backup preparation — December 4
