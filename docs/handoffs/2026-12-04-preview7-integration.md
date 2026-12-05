@@ -13,7 +13,7 @@ Open `/panel/cribbiler` on an instance built from this branch. The accepted Prev
 - Shopping supports independently named store lists. The virtual Groceries list bridges canonical `grocery_items` for existing voice/household integrations; check-off retains its history. Store-specific lists own separate items. Removing a store removes its own items only.
 - Typed messages and six-color vector drawings persist. White note paper remains fixed across all themes. Household settings store display names, initials, cropped pictures, order and two room quick selections without renaming login accounts. Pictures are resized locally and validated by media magic bytes on the server.
 - Frame has a compact bold clock above the date, high/low and condition glyph, current/next lines only when present, a faint small touch hint and configurable task reminders between photos. Display preferences remain local to each browser.
-- New `cribbiler` module owns five additive tables. Every owned table participates in export/restore, with rollback on malformed input. Parent settings remain family-only/admin-gated; wall writes use the existing trusted-network fence and audited mutations.
+- New `cribbiler` module owns five additive tables. Every owned table participates in export/restore, with rollback on malformed input. Parent settings remain family-only/admin-gated; household reads containing messages/pictures and all wall writes use the existing trusted-network fence, with audited mutations.
 
 ## Deliberate limits / next work
 

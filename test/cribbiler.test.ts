@@ -58,6 +58,16 @@ test('empty household reads never insert demo data and preserve the original gro
   await h.ask('/items/' + item.id, 'PATCH', { done: false });
   expect(h.app.db.query('SELECT state FROM grocery_items').get()).toEqual({ state: 'active' });
 });
+test('household pictures and messages are not readable outside the trusted wall network', async () => {
+  const h = fixture();
+  await h.ask('/messages','POST',{text:'Private household fixture',strokes:[]});
+  expect((await h.ask('/state','GET',undefined,'198.51.100.20')).status).toBe(404);
+  expect((await h.ask('/state','GET',undefined,'192.0.2.150',{'x-forwarded-for':'192.0.2.150'})).status).toBe(404);
+  const inside = await h.ask('/state');
+  expect(inside.status).toBe(200);
+  expect((await inside.json()).messages[0].text).toBe('Private household fixture');
+});
+
 test('same item can belong to two independent stores and list deletion is scoped', async () => {
   const h = fixture();
   await h.ask('/lists', 'POST', { name: 'Hardware' });

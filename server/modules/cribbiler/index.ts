@@ -217,7 +217,11 @@ function cap(db: DB, table: string, max: number) {
 }
 async function panelApi(ctx: PanelApiCtx): Promise<Response | null> {
   const { db, method, subPath } = ctx;
-  if (method === 'GET' && subPath === '/state') return json(householdState(db));
+  if (method === 'GET' && subPath === '/state') {
+    // This payload includes household messages and pictures, like the original wall's wider photo reads.
+    if (!inNets(ctx.ip, process.env.BURROW_WALL_NETS)) throw notFound('No such panel route.');
+    return json(householdState(db));
+  }
   if (!['POST', 'PATCH', 'DELETE'].includes(method)) return null;
   if (!inNets(ctx.ip, process.env.BURROW_WALL_NETS))
     throw forbidden('Changes are available only on the trusted wall network.');
