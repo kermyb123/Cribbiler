@@ -21,6 +21,7 @@ const offlineWebSocket = class {
 
 const MEMBER_NAV = [
   { label: 'Home', glyph: '🏠', href: '/', order: 10 },
+  { label: 'Cribbiler', glyph: '\u2302', href: '/panel/cribbiler', order: 11 },
   { label: 'The Calendar', glyph: '🗓', href: '/calendar', order: 18 },
   { label: 'Remembrall', glyph: '📖', href: '/remembrall', order: 20 },
   { label: 'The Owlery', glyph: '✉', href: '/owlery', order: 40 },
@@ -40,6 +41,7 @@ const BRANDING = {
 };
 
 const MEMBER_WIDGETS = {
+  cribbiler: { messages: 0 },
   scriptorium: {
     due: 0,
     mastered: 0,

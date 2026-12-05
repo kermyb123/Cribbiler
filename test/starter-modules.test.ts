@@ -6,7 +6,7 @@ import { MODULES } from '../server/modules/index.ts';
 const ROOT = join(import.meta.dir, '..');
 
 describe('ISC-9 starter module registry', () => {
-  test('registers exactly the 8 starter modules in canonical order', () => {
+  test('preserves the 8 starter modules and adds the Cribbiler household module', () => {
     expect(MODULES.map((m) => m.id)).toEqual([
       'scriptorium',
       'owlery',
@@ -16,6 +16,7 @@ describe('ISC-9 starter module registry', () => {
       'pensieve',
       'tasks',
       'map',
+      'cribbiler',
     ]);
   });
 

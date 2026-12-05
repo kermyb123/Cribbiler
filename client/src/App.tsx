@@ -30,6 +30,7 @@ import { makeSessionReader } from './live-session.ts';
 import { Family } from './screens/Family.tsx';
 import { Profile } from './screens/Profile.tsx';
 import { Panel } from './screens/Panel.tsx';
+import { Cribbiler } from './cribbiler/Cribbiler.tsx';
 import { Shelf } from './screens/Shelf.tsx';
 import { DeckBrowser } from './screens/DeckBrowser.tsx';
 import { Stats } from './screens/Stats.tsx';
@@ -392,6 +393,7 @@ export function App() {
     });
   }
 
+  if (path === '/panel/cribbiler') return <Cribbiler me={me} onSessionChange={loadSession} />;
   if (path === '/panel') return <Panel />;
   if (path === '/panel/tasks') return <TasksWall />;
 

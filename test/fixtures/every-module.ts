@@ -34,6 +34,16 @@ export function populateEveryModule(db: DB, exportDir: string): void {
   populateTasks(db);
   populateMap(db);
   populateCalendarWall(db);
+  populateCribbiler(db);
+}
+
+function populateCribbiler(db: DB): void {
+  db.query('INSERT INTO cribbiler_lists VALUES(?,?,?)').run('fixture_store', 'Fixture store', AT);
+  db.query('INSERT INTO cribbiler_items VALUES(?,?,?,0,?)').run('fixture_item', 'fixture_store', 'Fixture item', AT);
+  const strokes = JSON.stringify([{color:'blue',points:[[10,20],[30,40]]}]);
+  db.query('INSERT INTO cribbiler_messages VALUES(?,?,?,?)').run('fixture_message', 'Fixture message', strokes, AT);
+  db.query('INSERT INTO cribbiler_profiles VALUES(?,?,?,?,?)').run(nora(), 'N', null, 0, 'Fixture name');
+  db.query('INSERT INTO cribbiler_quick VALUES(?,?)').run('kitchen', JSON.stringify(['light.zz_fixture_light']));
 }
 
 const AT = '2026-09-01T10:00:00.000Z';

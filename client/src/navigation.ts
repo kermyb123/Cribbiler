@@ -844,6 +844,13 @@ function onPanel(): boolean {
   return typeof window !== 'undefined' && window.location.pathname.startsWith('/panel');
 }
 
+/** Remember only a wall page name, preserving the shell's history stamp across sign-in reloads. */
+export function replaceWallPage(page: string): void {
+  const history = usableHistory();
+  if (!history || !onPanel() || !/^[a-z]+$/.test(page)) return;
+  history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}#${page}`);
+}
+
 /** `before`: the list's offset read while it still showed (useOpened's render), since this runs after the commit
  *  that replaced it, when a shorter opened view may already have clamped the page (ISC-45). */
 function openLevel(kind: OpenedKind, value: OpenedIdentity, before: number | null, queuedOpen = false): void {

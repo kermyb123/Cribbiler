@@ -89,6 +89,13 @@ export function Home({ me, go }: Props) {
             <HomeKeepers items={plan.keepers} go={go} />
           </div>
           <div className="home-right">
+            {widgets.cribbiler ? (
+              <section className="home-sheet">
+                <h2>Cribbiler</h2>
+                <p>{widgets.cribbiler.messages} household messages</p>
+                <button className="btn" onClick={() => go('/panel/cribbiler')}>Open household dashboard</button>
+              </section>
+            ) : null}
             {widgets.tasks ? <TasksTodayCard key={me.id} initial={widgets.tasks} phoneTitle="Tasks" hideZones={zoneCountdown} /> : null}
             {widgets.music ? (
               <MusicHomeCard initial={widgets.music} go={go} measure={(el) => recordFootprint('today.music', el)} />

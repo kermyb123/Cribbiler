@@ -53,6 +53,7 @@ const MAX_FAILS_PER_IP = 20;
  * label in `server/admin.ts` beside it.
  */
 export const KEEPER_SCOPES: readonly string[] = [
+  'cribbiler:keeper', // Household display profiles and room shortcuts, for a parent only.
   'scriptorium:keeper', // The Remembrall — the deck shelf, drafts, bulk edits.
   'owlery:keeper', // The Owlery — a child's owl, tended for her.
   'grocery:keeper', // Groceries — no grown-up routes today; parity.
@@ -65,7 +66,7 @@ export const KEEPER_SCOPES: readonly string[] = [
 
 export const PARENTS_ONLY_MODULES: ReadonlySet<string> = new Set();
 // Parents-only always implies family-only, including stale guest grants.
-export const FAMILY_ONLY_MODULES: ReadonlySet<string> = new Set(['music', 'pensieve', 'tasks']);
+export const FAMILY_ONLY_MODULES: ReadonlySet<string> = new Set(['music', 'pensieve', 'tasks', 'cribbiler']);
 
 /** Grants a guest may retain; family-only modules never enter this lane. */
 export function familyGrants(ids: readonly string[]): string[] {

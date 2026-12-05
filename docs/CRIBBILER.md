@@ -1,10 +1,22 @@
 # Cribbiler project brief
 
+## Planned cleanup after the designed dashboard is integrated
+
+First deliver the approved dashboard with persistent data, parent access controls and the existing Pi setup preserved. Then restate the core product: Home/photo frame, Day/Week/Month calendar, people-assigned tasks, named shopping lists, typed/drawn messages, room-first home/media controls, voice, parent/display settings and recovery. Review inherited capabilities with the user before retiring them. Remove obsolete code, screens, tests and dependencies together, consolidate superseded previews/docs and simplify the stacked branch/PR chain after integration. Retain useful Git history, upstream attribution and verified recovery points. Do not delete features or restructure the repository during the dashboard port.
+
+## Remember for the next product review — December 4
+
+Target an installed, usable household beta by Friday, December 11, 2026 (user moved the deadline forward on December 5). Leave time to stabilize and finish setup before Christmas. User wants to consider these after demoing the integrated dashboard: retain per-person PINs for task check-off; an explicit On this day photo view restricted to the same calendar day in past years; countdowns to the next important family birthdays; and optional animated themes for Christmas, New Year, Easter, July 4, Halloween, Thanksgiving and birthdays. Preserve the inherited PIN/photo-history/birthday-countdown capabilities during cleanup. Seasonal animations should be opt-in, respect reduced-motion preferences and be measured on the Pi. These theme requests are recorded future work, not claims of implemented themes or authorization to guess real birthdays/household data. Prioritize touch/startup, persistent core family tools, real service connections, essential home controls and recovery for the beta; optional animations and major cleanup follow the beta.
+
+## Current integration review
+
+`codex/preview7-integration-20261204` adds the React review route `/panel/cribbiler`, persistent store lists/messages/household presentation profiles and parent settings, using the existing calendar, task PIN and mapped-device APIs. On December 5 the user installed the review on the Pi, reported 11 feature tests passing and confirmed PC access after configuring the trusted-network allowance. Original `/panel`, previews, data and installed Pi startup are retained; the kiosk still launches the original route. HA discovery/advanced device controls, external service pairing and voice pairing are still work ahead. See the [integration handoff](handoffs/2026-12-04-preview7-integration.md) and [Pi review/display checkpoint](handoffs/2026-12-05-pi-review-display.md); older prototype-only status below is historical.
+
 Cribbiler is a personal family dashboard based on [The Burrow](https://github.com/theNetworkChuck/the-burrow). Retain the useful functionality while replacing the original graphics, theme, terminology, and layout. Preserve upstream license and attribution.
 
-## Confirmed decisions — updated December 4, 2026
+## Confirmed decisions - updated December 5, 2026
 
-- 27-inch landscape touch monitor. 1920 × 1080 is the initial design canvas; actual monitor model and native resolution remain unconfirmed.
+- Final 27-inch landscape touch monitor: native resolution confirmed as 2560 x 1440 (16:9). The 1920 x 1080 logical design canvas remains; its existing fit-to-viewport scale is 4/3 at a 2560 x 1440 CSS viewport. Actual monitor model, desktop/browser scaling, refresh rate and physical touch/readability remain to be checked. The current smaller review display also supports touch; its native resolution is unconfirmed.
 - Existing Raspberry Pi 5 with 8GB RAM and a 128GB microSD will host the Cribbiler backend, SQLite database and cache, as well as the browser/touch/voice satellite. A separate application server is optional and is not the selected plan.
 - Standard Raspberry Pi OS 64-bit Desktop / Trixie is installed. User confirmed aarch64 and kernel 6.18.65+rpt-rpi-2712. ReSpeaker 2-Mic HAT v1.0 direct ALSA recording/playback works with Seeed's v1-specific overlay.
 - HDMI is the intended default playback output for the audio-capable home/final monitor; HAT jack playback was a temporary workbench test. Microphone input is the HAT. Headphone-jack volume reset after reboot is unresolved/deferred; manual ALSA restore works.
