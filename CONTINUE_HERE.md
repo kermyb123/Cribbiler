@@ -1,5 +1,13 @@
 # Continue Cribbiler here
 
+## December 5: Pi review installed; beta deadline moved forward
+
+Target an installed, usable beta by **Friday, December 11, 2026**, leaving time for stabilization and setup before Christmas. Prioritize Pi touch/startup, persistent core family tools, real service connections, essential home controls and recovery. Optional animations and major cleanup follow the beta.
+
+The user installed application commit `fd715beec6b720f7992914835639c9e1a67e4ff5` on a separate Pi review branch, reported **11 pass, 0 fail**, restarted the backend and confirmed PC access. The [Linux CI run](https://github.com/kermyb123/Cribbiler/actions/runs/47474848355) passed install, typecheck, verify-custom, full tests and build. An application snapshot was copied to the PC and its database SHA-256 matched. No restore test of that actual backup has been performed.
+
+The kiosk still opens original `/panel`; physical review of `/panel/cribbiler` is next. Keep the dedicated browser profile and installed startup intact. The final monitor is **2560 x 1440**, also 16:9; the smaller review screen's resolution remains unknown. See [the latest Pi/display handoff](docs/handoffs/2026-12-05-pi-review-display.md). Older pending-deployment/Linux-check statements below are historical.
+
 ## Latest application checkpoint: Preview 7 integration review
 
 Continue from `codex/preview7-integration-20261204`, based on the complete Pi kiosk/profile branch at `5855bc962450790db16e80f450662b1f8894a569`. The React review screen is `/panel/cribbiler`; the running Pi still uses the original `/panel`. Do not change the kiosk URL or reseed its database as part of fetching this branch.
