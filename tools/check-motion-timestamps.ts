@@ -68,12 +68,16 @@ try {
       { label: 'Even timestamps', suffix: ',setpts=N/(30*TB)', options: [] },
       { label: 'Passthrough', suffix: '', options: ['-fps_mode', 'passthrough'] },
       { label: 'Explicit CFR 30', suffix: '', options: ['-r', '30', '-fps_mode', 'cfr'] },
-      { label: 'Exact clock + passthrough', suffix: ',settb=1/30,setpts=N',
-        options: ['-r', '30', '-enc_time_base', '1:30', '-fps_mode', 'passthrough'] },
     ];
     for (const [index, variant] of variants.entries()) {
       const output = join(dir, `output-${seconds}-${index}.mp4`);
       const argv = ffmpegArgs(ffmpeg, input, output);
+      // Keep the default-mode comparison reproducible after the app pins CFR.
+      for (let i = argv.length - 2; i >= 0; i--) {
+        if (argv[i] === '-r' || argv[i] === '-fps_mode' || argv[i] === '-enc_time_base') {
+          argv.splice(i, 2);
+        }
+      }
       argv[filterIndex] += variant.suffix;
       argv.splice(argv.length - 1, 0, ...variant.options);
       run(argv);
