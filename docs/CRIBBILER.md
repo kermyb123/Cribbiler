@@ -1,5 +1,10 @@
 # Cribbiler project brief
 
+## December 5 scope decision — supersedes older cleanup timing
+
+Build a new focused Cribbiler repository and keep this Burrow fork as reference. User chose fresh household setup after a verified backup/restore, PINs instead of inherited username/password accounts, and practical on-device administration plus UI polish. Photos, calendar, tasks/shopping and typed/drawn/voice messages are primary; HA and LLM are secondary. See [core plan](CRIBBILER-CORE-PLAN.md) and [current fixes](handoffs/2026-12-05-month-photo-refinements.md). No live data/accounts have been cleared. New-core creation and these replacement setup/auth flows remain implementation work.
+
+
 ## Planned cleanup after the designed dashboard is integrated
 
 First deliver the approved dashboard with persistent data, parent access controls and the existing Pi setup preserved. Then restate the core product: Home/photo frame, Day/Week/Month calendar, people-assigned tasks, named shopping lists, typed/drawn messages, room-first home/media controls, voice, parent/display settings and recovery. Review inherited capabilities with the user before retiring them. Remove obsolete code, screens, tests and dependencies together, consolidate superseded previews/docs and simplify the stacked branch/PR chain after integration. Retain useful Git history, upstream attribution and verified recovery points. Do not delete features or restructure the repository during the dashboard port.

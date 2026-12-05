@@ -1,0 +1,17 @@
+# December 5 compact month, frame controls and core direction
+
+Branch: `codex/month-photo-refinements-20261205`, based on `1eda5f3b772df178dea0383ccf04161bbf864313` from integration PR #12. Preserve prior previews and installed Pi configuration.
+
+User approved compact month instead of scrolling larger cells. New MonthCalendar uses full-day touch targets, 2/3/4 one-line event previews for six/five/four-week months, header overflow counts and Day agenda navigation. Clock labels abbreviated, full titles retained; current/next classes retained. No event data/schema changes.
+
+Photo settings now retain existing intervals and add 5 seconds and 5/15/30 minutes. Hold this photo replaces the hint. Continue starts a full interval for that same photo, without advancing task reminders during the hold. Clock/weather remain live. Holding retains the exact photo across source reorder; hold clears on exit or when that source disappears. Background photo touch still returns Home.
+
+Removed original dashboard, original connection settings and original household portal links from Cribbiler menus. Original routes, modules and data remain. This does not implement replacement connection setup or account CRUD. User identified this gap and explicitly changed project direction: new clean repository, retain fork as reference, fresh household after verified backup, PIN-based access rather than inherited usernames/passwords. See [core plan](../CRIBBILER-CORE-PLAN.md), which supersedes earlier beta priorities. Photos, messages including voice memos, calendar, tasks/shopping plus usable admin/UI are core. HA/LLM are secondary.
+
+Validation: direct TypeScript check; verify-custom --no-tsc; production build; focused Cribbiler tests 16 pass, 0 fail. Full Linux CI is pending publication. Build retains existing large-bundle warning. Windows Bun package-runner limitation requires direct tsc/Vite invocation; no dependency changes. No storage migration requires export parity reruns for this patch; household export regression is included in focused tests.
+
+Isolated headless Edge used the actual MonthCalendar component and actual CSS at 1920x1080, 2560x1440 and 1280x800, each with four/five/six-week months, long titles, busy/empty days. Nine scenarios passed: full grid fits without page overflow, previews not clipped, logical day targets >=64, day callbacks selected correct date. Inspected six-week screenshot. Frame timing/hold/reminder behavior tested through pure rotation helpers; actual Pi interaction remains to be reviewed. Approved standalone mockup screenshot retained under design/cribbiler/reviews/.
+
+Pi: user successfully opened /panel/cribbiler on touchscreen using a one-off launch. Original /panel startup remains installed and should not be silently changed. The new branch is not installed by publishing it. Preserve .env, existing app data, dedicated kiosk profile and working audio. No names/PINs/passwords cleared or changed in this patch. User wants backup plus tested restore before fresh setup; prior snapshot SHA comparison alone is not that restore test.
+
+Next: review/install current fixes if desired, create clean repository (GitHub connector cannot create repositories), build bootable empty core with first-run household/PIN/config. Do not transplant all legacy routes/migrations/tests. Keep existing Pi service available during new-core development and require explicit cutover review.

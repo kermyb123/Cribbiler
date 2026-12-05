@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, changeHousehold, household, monthEvents, saveEvent, saveHousehold } from './api.ts';
-import type { Person, MapDevice, TaskItem, TaskInput } from '../api.ts';
+import type { Person, MapDevice, TaskItem, TaskInput, PensieveSlide } from '../api.ts';
 import type { WallPanel } from '../wall/contract.ts';
 import type { HouseholdState, DisplayPerson, InkStroke, ShoppingItem } from '../../../shared/cribbiler.ts';
 import { pensieveSrc } from '../pensieve.ts';
@@ -13,12 +13,15 @@ import {
   deviceType,
   displayPrefs,
   PALETTES,
+  SLIDE_INTERVALS,
   shiftDay,
   weatherSymbol,
   type DisplayPrefs,
   type WallEvent,
 } from './model.ts';
 import { Drawing, Field, InkPicture, Sheet, TouchKeyboard } from './Touch.tsx';
+import { MonthCalendar } from './MonthCalendar.tsx';
+import { advanceFrame, continueFrame } from './frame.ts';
 import './cribbiler.css';
 
 type Page = 'home' | 'calendar' | 'lists' | 'messages' | 'house' | 'settings';
@@ -74,6 +77,8 @@ const clockOf = (iso: string | null, zone?: string) =>
     : '09:00';
 function Icon({ name }: { name: string }) {
   const marks: Record<string, ReactNode> = {
+    pause: <path d="M8 4v16M16 4v16" />,
+    play: <path d="m8 4 12 8-12 8z" />,
     check: <path d="m4 12 5 5L20 6" />,
     home: <path d="m3 10 9-7 9 7v10H4V10m5 10v-7h6v7" />,
     cal: (
@@ -152,6 +157,7 @@ export function Cribbiler({
     [offline, setOffline] = useState(false);
   const [frame, setFrame] = useState(false),
     [rotation, setRotation] = useState({ index: 0, photos: 0, reminder: false, at: Date.now() });
+  const [heldPhoto, setHeldPhoto] = useState<PensieveSlide | null>(null);
   const [listId, setListId] = useState('household'),
     [room, setRoom] = useState('all'),
     [kind, setKind] = useState('all');
@@ -214,7 +220,7 @@ export function Cribbiler({
     ),
     pending = tasks.filter((t) => !t.item.done);
   const photos = (panel?.blocks.pensieve?.slides ?? []).filter((p) => pensieveSrc(p.src)),
-    photo = photos.length ? photos[rotation.index % photos.length] : null;
+    photo = heldPhoto ?? (photos.length ? photos[rotation.index % photos.length] : null);
   const weather = panel?.blocks.map?.weather,
     forecast = weather?.forecast.find((d) => d.day === today),
     currentWeather = weather?.now;
@@ -230,6 +236,25 @@ export function Cribbiler({
     setPassword('');
     activity.current = Date.now();
   };
+  function openFrame() {
+    const at = Date.now();
+    setHeldPhoto(null);
+    setFrame(true);
+    setRotation((r) => ({ ...r, at, reminder: false, photos: 0 }));
+  }
+  function closeFrame() {
+    setHeldPhoto(null);
+    setFrame(false);
+    go('home');
+  }
+  function togglePhotoHold() {
+    if (heldPhoto) {
+      const at = Date.now(),
+        index = photos.findIndex((p) => p.src === heldPhoto.src);
+      setRotation((r) => continueFrame(r, at, index));
+      setHeldPhoto(null);
+    } else if (photo) setHeldPhoto(photo);
+  }
   const go = (next: Page) => {
     setPage(next);
     setModal(null);
@@ -303,26 +328,22 @@ export function Cribbiler({
       prefs.idle > 0 &&
       now.getTime() - activity.current >= prefs.idle * 1000
     ) {
-      setFrame(true);
-      setRotation((r) => ({ ...r, at: Date.now(), reminder: false, photos: 0 }));
+      openFrame();
     }
   }, [now, frame, modal, page, prefs.idle]);
   useEffect(() => {
     if (!frame) return;
-    const elapsed = now.getTime() - rotation.at;
-    if (rotation.reminder) {
-      if (elapsed >= prefs.taskSeconds * 1000)
-        setRotation({ ...rotation, reminder: false, at: now.getTime() });
-    } else if (elapsed >= prefs.slide * 1000) {
-      const count = rotation.photos + 1;
-      setRotation({
-        index: rotation.index + 1,
-        photos: count,
-        at: now.getTime(),
-        reminder: prefs.taskEvery > 0 && count % prefs.taskEvery === 0 && pending.length > 0,
-      });
-    }
-  }, [frame, now, rotation, prefs, pending.length]);
+    const at = now.getTime(),
+      hasTasks = pending.length > 0,
+      held = heldPhoto !== null;
+    setRotation((r) => advanceFrame(r, at, prefs, hasTasks, held));
+  }, [frame, now, prefs, pending.length, heldPhoto]);
+  useEffect(() => {
+    if (!heldPhoto || photos.some((p) => p.src === heldPhoto.src)) return;
+    const at = Date.now();
+    setHeldPhoto(null);
+    setRotation((r) => ({ ...r, at }));
+  }, [heldPhoto, panel?.blocks.pensieve]);
   async function act(action: () => Promise<unknown>, message = 'Saved', keepOpen = false) {
     if (busy) return;
     setBusy(true);
@@ -596,15 +617,7 @@ export function Cribbiler({
               [600, '10 minutes'],
             ],
           ],
-          [
-            'slide',
-            'Change photo every',
-            [
-              [15, '15 seconds'],
-              [30, '30 seconds'],
-              [60, '1 minute'],
-            ],
-          ],
+          ['slide', 'Change photo every', SLIDE_INTERVALS.map(([seconds, label]) => [seconds, label])],
           [
             'taskEvery',
             'Show tasks between photos',
@@ -691,13 +704,7 @@ export function Cribbiler({
               <p>Your home, together.</p>
             </div>
           </div>
-          <button
-            className="cb-with-icon cb-quiet"
-            onClick={() => {
-              setFrame(true);
-              setRotation({ ...rotation, reminder: false, photos: 0, at: Date.now() });
-            }}
-          >
+          <button className="cb-with-icon cb-quiet" onClick={openFrame}>
             <Icon name="photo" />
             Photo frame
           </button>
@@ -775,7 +782,7 @@ export function Cribbiler({
                         : 'Your plans, people and little things, together.'}
                     </p>
                   </div>
-                  <button onClick={() => setFrame(true)}>View photos</button>
+                  <button onClick={openFrame}>View photos</button>
                 </div>
               </div>
               <div className="cb-home-side">
@@ -914,46 +921,60 @@ export function Cribbiler({
                   ))}
                 </div>
               </div>
-              <div className={'cb-calendar cb-' + view} data-scroll>
-                {calendarDays(selected, view).map((day) => (
-                  <article
-                    key={day}
-                    className={'cb-card cb-calendar-day' + (day === today ? ' cb-today' : '')}
-                  >
-                    <button
-                      className="cb-calendar-date"
-                      aria-label={'Open ' + day}
-                      onClick={() => {
-                        setSelected(day);
-                        setView('day');
-                      }}
+              {view === 'month' ? (
+                <MonthCalendar
+                  selected={selected}
+                  today={today}
+                  eventsFor={dayEvents}
+                  labelFor={eventLabel}
+                  classFor={eventClass}
+                  onDay={(day) => {
+                    setSelected(day);
+                    setView('day');
+                  }}
+                />
+              ) : (
+                <div className={'cb-calendar cb-' + view} data-scroll>
+                  {calendarDays(selected, view).map((day) => (
+                    <article
+                      key={day}
+                      className={'cb-card cb-calendar-day' + (day === today ? ' cb-today' : '')}
                     >
-                      {new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', {
-                        timeZone: 'UTC',
-                        weekday: 'short',
-                        day: 'numeric',
-                      })}
-                    </button>
-                    {dayEvents(day).map((event) =>
-                      view === 'day' ? (
-                        eventRow(event)
-                      ) : (
-                        <button
-                          key={event.id}
-                          className={'cb-calendar-entry' + eventClass(event)}
-                          onClick={() => openEvent(event)}
-                        >
-                          <small>{eventLabel(event)}</small>
-                          <strong>{event.title}</strong>
-                        </button>
-                      ),
-                    )}
-                    {!dayEvents(day).length && view === 'day' && (
-                      <p className="cb-empty">Nothing planned. Leave some room for the good things.</p>
-                    )}
-                  </article>
-                ))}
-              </div>
+                      <button
+                        className="cb-calendar-date"
+                        aria-label={'Open ' + day}
+                        onClick={() => {
+                          setSelected(day);
+                          setView('day');
+                        }}
+                      >
+                        {new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', {
+                          timeZone: 'UTC',
+                          weekday: 'short',
+                          day: 'numeric',
+                        })}
+                      </button>
+                      {dayEvents(day).map((event) =>
+                        view === 'day' ? (
+                          eventRow(event)
+                        ) : (
+                          <button
+                            key={event.id}
+                            className={'cb-calendar-entry' + eventClass(event)}
+                            onClick={() => openEvent(event)}
+                          >
+                            <small>{eventLabel(event)}</small>
+                            <strong>{event.title}</strong>
+                          </button>
+                        ),
+                      )}
+                      {!dayEvents(day).length && view === 'day' && (
+                        <p className="cb-empty">Nothing planned. Leave some room for the good things.</p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           )}
           {page === 'lists' && (
@@ -1336,14 +1357,6 @@ export function Cribbiler({
                           </span>
                         </article>
                       ))}
-                      <article className="cb-card cb-parent-box cb-wide">
-                        <h3>Connection setup</h3>
-                        <p>
-                          The new dashboard reads your existing integrations. Live service pairing is the next
-                          setup step.
-                        </p>
-                        <a href="/wall-settings">Open existing integration settings →</a>
-                      </article>
                     </div>
                   )}
                   {section === 'household' && (
@@ -1401,8 +1414,6 @@ export function Cribbiler({
                             </div>
                           </div>
                         ))}
-                        <p className="cb-muted">Sign-in accounts are managed separately.</p>
-                        <a href="/family">Manage household accounts →</a>
                       </article>
                       <article className="cb-card cb-parent-box">
                         <h3>Room quick controls</h3>
@@ -1479,57 +1490,65 @@ export function Cribbiler({
           </div>
         )}
         {frame && (
-          <button
-            className="cb-frame"
-            aria-label="Photo frame. Touch anywhere to open home."
-            onClick={() => {
-              setFrame(false);
-              activity.current = Date.now();
-              go('home');
-            }}
-          >
-            {photo && <img className="cb-frame-photo" src={pensieveSrc(photo.src)!} alt="" />}
-            <span className="cb-frame-overlay" />
-            <span className="cb-night-dim" />
-            <span className="cb-frame-tag">CRIBBILER · {photo ? 'FAMILY MOMENTS' : 'YOUR HOME'}</span>
-            <span className="cb-frame-info">
-              <time>{hour(now, zone)}</time>
-              <span>
-                {now.toLocaleDateString('en-US', {
-                  timeZone: zone,
-                  weekday: 'long',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </span>
-              <span className="cb-frame-weather">{weatherLine}</span>
-              {currentAgenda.current && (
-                <span className="cb-frame-agenda">
-                  <strong>Current</strong> — {currentAgenda.current.title}
+          <>
+            <button
+              className="cb-frame"
+              aria-label="Photo frame. Touch the photo to open home."
+              onClick={closeFrame}
+            >
+              {photo && <img className="cb-frame-photo" src={pensieveSrc(photo.src)!} alt="" />}
+              <span className="cb-frame-overlay" />
+              <span className="cb-night-dim" />
+              <span className="cb-frame-tag">CRIBBILER · {photo ? 'FAMILY MOMENTS' : 'YOUR HOME'}</span>
+              <span className="cb-frame-info">
+                <time>{hour(now, zone)}</time>
+                <span>
+                  {now.toLocaleDateString('en-US', {
+                    timeZone: zone,
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
                 </span>
-              )}
-              {currentAgenda.next && (
-                <span className="cb-frame-agenda">
-                  <strong>Next</strong> — {currentAgenda.next.title}
-                </span>
-              )}
-            </span>
-            {rotation.reminder && (
-              <span className="cb-frame-tasks">
-                <h2>A little reminder</h2>
-                {pending.slice(0, 5).map(({ person, item }) => (
-                  <span className="cb-frame-task" key={person.id + item.id}>
-                    {avatar(person.id, person.name)}
-                    <span>
-                      <strong>{item.name}</strong>
-                      <small>{person.name}</small>
-                    </span>
+                <span className="cb-frame-weather">{weatherLine}</span>
+                {currentAgenda.current && (
+                  <span className="cb-frame-agenda">
+                    <strong>Current</strong> — {currentAgenda.current.title}
                   </span>
-                ))}
+                )}
+                {currentAgenda.next && (
+                  <span className="cb-frame-agenda">
+                    <strong>Next</strong> — {currentAgenda.next.title}
+                  </span>
+                )}
               </span>
+              {rotation.reminder && (
+                <span className="cb-frame-tasks">
+                  <h2>A little reminder</h2>
+                  {pending.slice(0, 5).map(({ person, item }) => (
+                    <span className="cb-frame-task" key={person.id + item.id}>
+                      {avatar(person.id, person.name)}
+                      <span>
+                        <strong>{item.name}</strong>
+                        <small>{person.name}</small>
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </button>
+            {photo && !rotation.reminder && (
+              <button
+                className="cb-frame-hold"
+                onClick={togglePhotoHold}
+                aria-pressed={heldPhoto !== null}
+                aria-label={heldPhoto ? 'Continue photo slideshow' : 'Hold this photo'}
+              >
+                <Icon name={heldPhoto ? 'play' : 'pause'} />
+                {heldPhoto ? 'Continue' : 'Hold this photo'}
+              </button>
             )}
-            <span className="cb-frame-hint">Touch anywhere to open your home</span>
-          </button>
+          </>
         )}
         {/* Editors share one keyboard and the same server API as every other client. */}
         {modal && (
@@ -1575,9 +1594,6 @@ export function Cribbiler({
                   </button>
                 </div>
                 {displaySettings()}
-                <p>
-                  <a href="/panel">Original dashboard</a>
-                </p>
               </>
             )}
             {modal === 'message' && (

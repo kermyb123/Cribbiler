@@ -22,6 +22,15 @@ export const PALETTES = [
   ['bright-morning', 'Bright Morning'],
   ['sunset', 'Sunset'],
 ] as const;
+export const SLIDE_INTERVALS = [
+  [5, '5 seconds'],
+  [15, '15 seconds'],
+  [30, '30 seconds'],
+  [60, '1 minute'],
+  [300, '5 minutes'],
+  [900, '15 minutes'],
+  [1800, '30 minutes'],
+] as const;
 export function displayPrefs(raw: unknown): DisplayPrefs {
   const p = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   return {
@@ -32,7 +41,8 @@ export function displayPrefs(raw: unknown): DisplayPrefs {
       ? (p.appearance as DisplayPrefs['appearance'])
       : 'auto',
     idle: typeof p.idle === 'number' && [0, 5, 60, 120, 300, 600].includes(p.idle) ? p.idle : 120,
-    slide: typeof p.slide === 'number' && [15, 30, 60].includes(p.slide) ? p.slide : 30,
+    slide:
+      typeof p.slide === 'number' && SLIDE_INTERVALS.some(([seconds]) => seconds === p.slide) ? p.slide : 30,
     taskEvery: typeof p.taskEvery === 'number' && [0, 3, 5, 10, 20].includes(p.taskEvery) ? p.taskEvery : 5,
     taskSeconds:
       typeof p.taskSeconds === 'number' && [8, 12, 20, 30].includes(p.taskSeconds) ? p.taskSeconds : 12,
