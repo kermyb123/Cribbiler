@@ -1,5 +1,12 @@
 # Continue Cribbiler here
 
+## Latest direction: clean Cribbiler core
+
+The user approved a new repository, keeping this fork as reference, and a fresh household after a verified backup and restore test. Use [the core delivery plan](docs/CRIBBILER-CORE-PLAN.md): photos, messages/voice memos, calendar, tasks/shopping, usable settings and UI polish are the beta core; HA and LLM are secondary. PIN-based household/parent access replaces inherited usernames/passwords in the new core. No live data has been reset.
+
+Current fixes are on codex/month-photo-refinements-20261205: approved compact month, added photo intervals, Hold/Continue and removal of legacy-menu escape links. See [the refinement handoff](docs/handoffs/2026-12-05-month-photo-refinements.md). The user has opened the new dashboard on the Pi touchscreen; persistent startup still uses the original route. Earlier statements below describe historical checkpoints.
+
+
 ## December 5: Pi review installed; beta deadline moved forward
 
 Target an installed, usable beta by **Friday, December 11, 2026**, leaving time for stabilization and setup before Christmas. Prioritize Pi touch/startup, persistent core family tools, real service connections, essential home controls and recovery. Optional animations and major cleanup follow the beta.
