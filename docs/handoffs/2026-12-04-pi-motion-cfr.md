@@ -21,3 +21,11 @@ From the clean Pi home/pi-install-20261204 branch: git fetch origin; git merge -
 ## Focused validation confirmed on the configured Pi
 
 User applied the GitHub change to the Pi and ran bun test test/wall-motion-server.test.ts --timeout 30000. Result: 25 pass, 0 fail, 228 expectations, 12.90 seconds on Bun 1.4.5 / FFmpeg 7.1.5. The 178-frame three-second test including mirrored frame signatures passed; portrait 4K conversion/58-frame loop and 2400-wide codec/faststart test also passed. Background worker, retry, cache bounds, silence, LAN/security and range checks all passed. This verifies the targeted repair on the Pi, with the same production source saved in GitHub. Broader verify-custom, direct tsc, build, full suite and isolated export/restore/roundtrip gates remain pending after the repair. Do not claim full-release verification or a deployed integrated Preview 7.
+
+## Full Pi suite confirmed after repair
+
+User reports bun test --timeout 30000 completed with 3507 pass, 0 fail, 385074 expectations, 273 files, 478.95 seconds. This supersedes the earlier failing full-suite result. Focused motion validation and the full test suite now pass on the Pi. Post-change verify-custom/direct tsc/build were instructed in the same sequence but their output has not been explicitly supplied; isolated export/restore/roundtrip remains pending. No further full-suite repetition is needed without a new code change or failure.
+
+User requests proportionate prioritization: launch the dashboard, integrate approved Preview 7 and connect household services; defer minor visual issues while retaining data/security/reliability checks. Current temporary screen is smaller than the arriving final display and supports touch; test actual keyboard, drawing and touch navigation now. Native resolution remains unconfirmed. Final display/mount still needs readability, HDMI routing and behind-screen microphone acoustics validation.
+
+Next authorized step: preserve any existing database, seed only a fresh installation, start the unchanged baseline app and open localhost:7780/panel on Pi Chromium. App seed/startup remain unconfirmed until user output. Production React still uses original Burrow UI; Preview 7 is approved but not integrated. Keep that distinction clear during the first launch. Do not turn this into repeated full-suite testing before useful app progress.
